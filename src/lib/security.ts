@@ -26,7 +26,7 @@ export function buildCsp(apiOrigin: string, nonce: string): string {
       .replace(/\s+/g, " ")
       .trim(),
     "font-src 'self' data:",
-    "frame-src https://www.youtube-nocookie.com https://teamup.com",
+    "frame-src https://www.youtube-nocookie.com https://teamup.com https://osrsclans.cc",
     "base-uri 'none'",
     "object-src 'none'",
     "form-action 'self'",

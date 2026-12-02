@@ -18,6 +18,8 @@ export const homeRoute = createRoute({
   component: HomePage,
 });
 
+const CLAN_CARD_URL = "https://osrsclans.cc/embed/clans/ironfoundry/poster";
+
 const WHO_WE_ARE = [
   "Iron Foundry is a community of like-minded Ironmen/Ironwomen in Old School Runescape. We pride ourselves on the varying skill levels and progression levels of our players. Our focus is always creating a fun environment for everyone to relax and enjoy their time in-game.",
   "We have a progression system based on your achievements ingame, a mentorship program to help take any next steps for your account, a dedicated event team, and even just a nice place to bank stand and chat if thats more your style!",
@@ -76,8 +78,20 @@ function HomePage() {
       />
       <section className="rounded-xl border border-border bg-card p-6">
         <h2 className="mb-3 font-rs-bold text-3xl text-foreground">Who we are</h2>
-        <div className="space-y-3 leading-relaxed text-mk-body">
-          {WHO_WE_ARE.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+        <div className="lg:flex lg:items-start lg:gap-8">
+          <div className="min-w-0 flex-1">
+            <div className="space-y-3 leading-relaxed text-mk-body">
+              {WHO_WE_ARE.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+            </div>
+          </div>
+          <iframe
+            src={CLAN_CARD_URL}
+            width={480}
+            height={270}
+            title="Iron Foundry on OSRS Clans"
+            loading="lazy"
+            className="mt-6 block max-w-full shrink-0 border-0 lg:mt-0"
+          />
         </div>
       </section>
       <RankSection />

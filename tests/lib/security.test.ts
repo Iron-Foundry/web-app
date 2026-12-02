@@ -40,9 +40,11 @@ describe("buildCsp", () => {
     expect(csp).toContain("style-src 'self' 'unsafe-inline'");
   });
 
-  test("permits the youtube and teamup iframe embeds", () => {
+  test("permits the three iframe embed origins", () => {
     const csp = buildCsp("https://api.ironfoundry.cc", NONCE);
-    expect(csp).toContain("frame-src https://www.youtube-nocookie.com https://teamup.com");
+    expect(csp).toContain(
+      "frame-src https://www.youtube-nocookie.com https://teamup.com https://osrsclans.cc",
+    );
   });
 
   test("collapses whitespace when the API origin is empty", () => {
