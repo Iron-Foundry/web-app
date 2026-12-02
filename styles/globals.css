@@ -153,6 +153,18 @@
   background: var(--mk-wash), var(--background);
 }
 
+/* Frenzy card item icons: a blue rim, orange glow up-right, blue glow down-left.
+   Declared on .light too, because a token resolves its var() where it is declared. */
+:root, .light {
+  --frenzy-item-glow:
+    drop-shadow(0 0 1px var(--mk-blue))
+    drop-shadow(1.5px -1.5px 3px color-mix(in srgb, var(--primary) 60%, transparent))
+    drop-shadow(-1.5px 1.5px 3px color-mix(in srgb, var(--mk-blue) 55%, transparent));
+}
+@utility frenzy-item-glow {
+  filter: var(--frenzy-item-glow);
+}
+
 /* Row and page grids of the Monogram lists and pages */
 @utility grid-cols-avatar-row {
   grid-template-columns: 2rem minmax(0, 1fr);

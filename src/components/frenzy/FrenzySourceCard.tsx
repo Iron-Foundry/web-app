@@ -42,7 +42,7 @@ function ItemRow({ item, obtained }: { item: FrenzyItem; obtained: number }): Re
   const earned = calcItemPoints(item, obtained);
   return (
     <li className="flex items-center gap-2.5 rounded-md bg-muted/40 px-2 py-1.5 text-sm">
-      {item.icon_url ? <img src={item.icon_url} alt={item.name} className="h-6 w-6 object-contain shrink-0" /> : <span className="h-6 w-6 shrink-0" />}
+      {item.icon_url ? <img src={item.icon_url} alt={item.name} className="h-6 w-6 object-contain shrink-0 frenzy-item-glow" /> : <span className="h-6 w-6 shrink-0" />}
       <span className={`flex-1 min-w-0 truncate ${STATE_TEXT[state]}`}>{item.name}</span>
       <Pips total={item.required + Math.max(0, item.duplicate_required)} filled={obtained} />
       <span className={`w-12 text-right text-xs font-semibold tabular-nums ${earned > 0 ? STATE_TEXT[state] : "text-muted-foreground"}`}>
