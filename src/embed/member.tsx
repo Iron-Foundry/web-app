@@ -71,6 +71,7 @@ function Divider() {
 const BASE_STYLE = {
   width: 1200,
   height: 630,
+  boxSizing: "border-box" as const,
   background: "radial-gradient(ellipse at 25% 35%, #1c1710 0%, #111111 55%, #090909 100%)",
   display: "flex",
   flexDirection: "column" as const,

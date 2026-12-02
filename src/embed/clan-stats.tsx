@@ -20,6 +20,7 @@ export function ClanStatsCard({ wom, stats }: ClanStatsData) {
       style={{
         width: 1200,
         height: 630,
+        boxSizing: "border-box",
         background: "radial-gradient(ellipse at 25% 35%, #1c1710 0%, #111111 55%, #090909 100%)",
         display: "flex",
         flexDirection: "column",
