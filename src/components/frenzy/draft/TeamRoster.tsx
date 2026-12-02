@@ -9,6 +9,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { memberRank } from "@/lib/frenzyDraft";
 import { cn } from "@/lib/utils";
 import type { DraftMember, DraftTeam } from "@/types/frenzyDraft";
 import { RankText } from "./RankText";
@@ -74,7 +75,7 @@ export function TeamRoster({ team, target, pickingNow, moveTargets, viewer, onMo
                   <ZoneOffset zone={m.timezone} viewer={viewer} />
                   {m.pick_kind === "auto" && <span className="ml-1.5 text-xs text-muted-foreground">auto</span>}
                 </span>
-                {moveTargets ? <MoveMenu member={m} targets={moveTargets} onMove={onMove} /> : <RankText rank={m.rank} />}
+                {moveTargets ? <MoveMenu member={m} targets={moveTargets} onMove={onMove} /> : <RankText rank={memberRank(m)} />}
               </div>
             );
           })}

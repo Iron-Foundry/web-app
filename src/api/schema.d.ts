@@ -1941,7 +1941,7 @@ export interface paths {
         };
         /**
          * Get Active Signups
-         * @description Return the active event's signups with each member's clan rank and points.
+         * @description Return the active event's signups with each member's in-game rank and points.
          *
          *     The order matches the draft pool: highest ranking points first, and ties go to
          *     the earlier signup. Answers 404 with no active event.
@@ -6064,19 +6064,22 @@ export interface components {
         };
         /**
          * DraftMember
-         * @description One signup as the draft shows it; rank and points are null without a ranking.
+         * @description One signup as the draft shows it.
          *
-         *     `timezone` is the IANA zone the member signed up from, null when unknown.
+         *     `clan_rank` is the in-game clan rank from the WOM sync, such as "sapphire",
+         *     null for an RSN outside the clan. `points` is the ranking points, null without
+         *     a ranking. `timezone` is the IANA zone the member signed up from, null when
+         *     unknown.
          */
         DraftMember: {
+            /** Clan Rank */
+            clan_rank: string | null;
             /** Pick Kind */
             pick_kind: ("captain" | "drafted" | "auto") | null;
             /** Pick Number */
             pick_number: number | null;
             /** Points */
             points: number | null;
-            /** Rank */
-            rank: string | null;
             /** Rsn */
             rsn: string;
             /** Signup Id */

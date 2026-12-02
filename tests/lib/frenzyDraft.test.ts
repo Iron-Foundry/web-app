@@ -1,16 +1,16 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { filterPool, gridRounds, isBeforeDraft, pickAt, recentPicks, snakeSlot } from "@/lib/frenzyDraft";
+import { DRAFT_RANK_FILTER, filterPool, gridRounds, isBeforeDraft, pickAt, recentPicks, snakeSlot } from "@/lib/frenzyDraft";
 import type { DraftMember, DraftView } from "@/types/frenzyDraft";
 
 const FIXTURE = join(import.meta.dir, "../../../fixtures/frenzy_snake.json");
 
-const member = (rsn: string, pick: number | null, rank: string | null = "Ruby"): DraftMember => ({
+const member = (rsn: string, pick: number | null, clanRank: string | null = "ruby"): DraftMember => ({
   signup_id: pick ?? 0,
   rsn,
   timezone: null,
-  rank,
+  clan_rank: clanRank,
   points: 100,
   wants_captain: false,
   pick_number: pick,
@@ -78,8 +78,12 @@ describe("gridRounds", () => {
 });
 
 describe("filterPool", () => {
-  test("matches the search and the rank together", () => {
-    const pool = [member("Iron Lung", null), member("Iron Fist", null, "Onyx"), member("Slag", null)];
+  test("matches the search and the in-game rank together", () => {
+    const pool = [member("Iron Lung", null), member("Iron Fist", null, "onyx"), member("Iron Man", null, null), member("Slag", null)];
     expect(filterPool(pool, "iron", "Ruby").map((m) => m.rsn)).toEqual(["Iron Lung"]);
   });
+});
+
+test("the rank filter runs Sapphire to Zenyte", () => {
+  expect(DRAFT_RANK_FILTER).toEqual(["Sapphire", "Emerald", "Ruby", "Diamond", "Dragonstone", "Onyx", "Zenyte"]);
 });

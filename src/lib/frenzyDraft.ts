@@ -1,4 +1,14 @@
+import { GEM_RANKS } from "@/lib/leaderboardRanks";
+import { INGAME_TO_DISPLAY } from "@/lib/ranks";
 import type { DraftMember, DraftView } from "@/types/frenzyDraft";
+
+/** The in-game ranks the draft pool filters by, Sapphire to Zenyte in ladder order. */
+export const DRAFT_RANK_FILTER: readonly string[] = GEM_RANKS.slice(GEM_RANKS.indexOf("Sapphire"));
+
+/** A member's in-game clan rank by its display name, or null outside the clan. */
+export function memberRank(member: DraftMember): string | null {
+  return member.clan_rank ? (INGAME_TO_DISPLAY[member.clan_rank] ?? null) : null;
+}
 
 /** The drawn-order position whose turn it is at a 1-based pick number; mirrors the API's snake. */
 /** True once the draft is known to have no picks yet: no draft, or one still in setup or drawn. */
@@ -69,10 +79,10 @@ export function memberAtPick(view: DraftView, pick: number): DraftMember | null 
   return null;
 }
 
-/** A pool filtered by an RSN search and a rank; the order stays strongest first. */
+/** A pool filtered by an RSN search and an in-game rank; the order stays strongest first. */
 export function filterPool(pool: DraftMember[], search: string, rank: string | null): DraftMember[] {
   const needle = search.trim().toLowerCase();
-  return pool.filter((m) => (!needle || m.rsn.toLowerCase().includes(needle)) && (rank === null || m.rank === rank));
+  return pool.filter((m) => (!needle || m.rsn.toLowerCase().includes(needle)) && (rank === null || memberRank(m) === rank));
 }
 
 export interface TurnHeading {
@@ -102,9 +112,4 @@ export function turnHeading(view: DraftView): TurnHeading {
     ? `Top pick ${view.next_pick} of ${total} · Round ${round} of ${rounds} · the rest are handed out after round ${rounds}`
     : `Pick ${view.next_pick} of ${total} · Round ${round} of ${rounds}`;
   return { title: `${captain} is picking`, detail };
-}
-
-/** The ranks present in a pool, in first-seen order. */
-export function poolRanks(pool: DraftMember[]): string[] {
-  return [...new Set(pool.map((m) => m.rank).filter((r): r is string => r !== null))];
 }

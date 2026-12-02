@@ -12,8 +12,19 @@ component. Entries land under Unreleased until then.
 
 ## [Unreleased]
 
+### Changed
+
+- The item icons on a frenzy card carry a glow in the site's colours: a thin blue rim, orange to the upper right and blue to the lower left.
+- The frenzy draft pool and team rosters show each member's in-game clan rank, under the header "In-game rank", in place of the ranking tier. The rank filter lists Sapphire to Zenyte in ladder order. Points and the strongest-first order still come from the ranking.
+
+### Security
+
+- The embed cards render with satori 0.63, which escapes text in the SVG it writes. Each card root sets `boxSizing: "border-box"`, because satori now sizes boxes as `content-box`. Without it, the padding pushed the right edge and the footer off the card.
+- The DOM test environment uses happy-dom 21.0.4, which fixes a code execution advisory in the test tool.
+
 ### Added
 
+- Home shows the Iron Foundry poster card from OSRS Clans beside the Who we are text, and under it on narrow screens. The page policy lets `https://osrsclans.cc` load in a frame.
 - Until the draft starts picking, the frenzy event page lists the current signups, strongest first, with search, a rank filter, clan rank, points and each member's time offset.
 - While an active frenzy event has signups open, the event page shows the whole event board (all tiers and cards, activities, milestones and multipliers) in place of the standings, charts and leaderboards.
 - In the frenzy template editor, staff move tiers up and down, and the board, the team pages and the editor show the tiers in that order. Each tier has a points multiplier, such as 1.1 for Medium, that scales its items' points above the base.

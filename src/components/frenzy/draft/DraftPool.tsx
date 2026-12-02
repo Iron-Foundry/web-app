@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { filterPool, poolRanks } from "@/lib/frenzyDraft";
+import { DRAFT_RANK_FILTER, filterPool, memberRank } from "@/lib/frenzyDraft";
 import type { DraftMember } from "@/types/frenzyDraft";
 import { RankText } from "./RankText";
 import { ZoneOffset, type ViewerZone } from "./ZoneOffset";
@@ -27,7 +27,6 @@ interface Props {
 export function DraftPool({ pool, signupCount, pickLabel, busy, viewer, onPick, heading }: Props): React.ReactElement {
   const [search, setSearch] = useState("");
   const [rank, setRank] = useState(ALL_RANKS);
-  const ranks = useMemo(() => poolRanks(pool), [pool]);
   const shown = useMemo(() => filterPool(pool, search, rank === ALL_RANKS ? null : rank), [pool, search, rank]);
   const parentRef = useRef<HTMLDivElement>(null);
   const virtualizer = useVirtualizer({
@@ -53,7 +52,7 @@ export function DraftPool({ pool, signupCount, pickLabel, busy, viewer, onPick, 
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL_RANKS}>All ranks</SelectItem>
-            {ranks.map((r) => (
+            {DRAFT_RANK_FILTER.map((r) => (
               <SelectItem key={r} value={r}>{r}</SelectItem>
             ))}
           </SelectContent>
@@ -61,7 +60,7 @@ export function DraftPool({ pool, signupCount, pickLabel, busy, viewer, onPick, 
       </div>
       <div className="rounded-xl border border-border bg-card">
         <div className={`${ROW} border-b border-border px-4 py-2 text-xs uppercase tracking-wide text-muted-foreground`}>
-          <span>RSN</span><span>CC Rank</span><span className="text-right">Points</span><span />
+          <span>RSN</span><span>In-game rank</span><span className="text-right">Points</span><span />
         </div>
         <div ref={parentRef} className="max-h-104 overflow-y-auto">
           {shown.length === 0 && <p className="px-4 py-3 text-sm text-muted-foreground">No signups match.</p>}
@@ -80,7 +79,7 @@ export function DraftPool({ pool, signupCount, pickLabel, busy, viewer, onPick, 
                     {m.rsn}
                     <ZoneOffset zone={m.timezone} viewer={viewer} />
                   </span>
-                  <RankText rank={m.rank} />
+                  <RankText rank={memberRank(m)} />
                   <span className="text-right tabular-nums">{m.points === null ? "-" : m.points.toLocaleString()}</span>
                   {pickLabel ? (
                     <Button size="sm" disabled={busy} onClick={() => onPick(m)}>{pickLabel}</Button>
