@@ -153,10 +153,13 @@
   background: var(--mk-wash), var(--background);
 }
 
-/* Frenzy card item icons: a blue rim, orange glow up-right, blue glow down-left.
-   Declared on .light too, because a token resolves its var() where it is declared. */
+/* Frenzy card item icons: a hard 1px black outline, then a blue rim, orange glow
+   up-right, blue glow down-left. Declared on .light too, because a token
+   resolves its var() where it is declared. */
 :root, .light {
   --frenzy-item-glow:
+    drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000)
+    drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)
     drop-shadow(0 0 1px var(--mk-blue))
     drop-shadow(1.5px -1.5px 3px color-mix(in srgb, var(--primary) 60%, transparent))
     drop-shadow(-1.5px 1.5px 3px color-mix(in srgb, var(--mk-blue) 55%, transparent));
