@@ -2195,6 +2195,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frenzy/events/{event_id}/draft/subs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sub In
+         * @description Put a member onto a team, under their signup or else their primary RSN.
+         */
+        post: operations["sub_in_frenzy_events__event_id__draft_subs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/draft/subs/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Sub Candidates
+         * @description Members with a linked account and no team, signed-up members first.
+         *
+         *     `rsn` is the RSN the sub joins under: the signup's, else the primary account's.
+         */
+        get: operations["list_sub_candidates_frenzy_events__event_id__draft_subs_candidates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frenzy/events/{event_id}/signup": {
         parameters: {
             query?: never;
@@ -2235,6 +2277,55 @@ export interface paths {
          * @description The event's signups, oldest first, with the member's Discord name.
          */
         get: operations["list_signups_frenzy_events__event_id__signups_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/signups/{signup_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Drop Signup
+         * @description Remove a signup from the event, and from its team when it is drafted.
+         *
+         *     A chosen captain leaves the draft setup. After the draw a captain stays.
+         */
+        delete: operations["drop_signup_frenzy_events__event_id__signups__signup_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit Signup
+         * @description Move a signup to another linked account of its member, or change its opt-in.
+         *
+         *     The time zone changes too when the body names one. A drafted member's team
+         *     lists the new RSN at once.
+         */
+        patch: operations["edit_signup_frenzy_events__event_id__signups__signup_id__patch"];
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/signups/{signup_id}/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Signup Accounts
+         * @description The linked RSNs of the signup's member, primary first.
+         */
+        get: operations["list_signup_accounts_frenzy_events__event_id__signups__signup_id__accounts_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6075,7 +6166,7 @@ export interface components {
             /** Clan Rank */
             clan_rank: string | null;
             /** Pick Kind */
-            pick_kind: ("captain" | "drafted" | "auto") | null;
+            pick_kind: ("captain" | "drafted" | "auto" | "sub") | null;
             /** Pick Number */
             pick_number: number | null;
             /** Points */
@@ -6126,6 +6217,16 @@ export interface components {
              * @default 5
              */
             top_picks: number;
+        };
+        /**
+         * DraftSubBody
+         * @description Puts a member onto a team after the draft, under their signup or primary RSN.
+         */
+        DraftSubBody: {
+            /** Discord User Id */
+            discord_user_id: string;
+            /** Team Id */
+            team_id: number;
         };
         /** DraftTeam */
         DraftTeam: {
@@ -6243,6 +6344,20 @@ export interface components {
              * @enum {string}
              */
             type: "free_text";
+        };
+        /**
+         * FrenzySignupAccount
+         * @description One linked account of a signup's member; `in_use` marks the signup's account.
+         */
+        FrenzySignupAccount: {
+            /** Id */
+            id: number;
+            /** In Use */
+            in_use: boolean;
+            /** Is Primary */
+            is_primary: boolean;
+            /** Rsn */
+            rsn: string;
         };
         /**
          * FrenzySignupBody
@@ -7497,6 +7612,22 @@ export interface components {
         StaffRsnUpdate: {
             /** Rsn */
             rsn: string | null;
+        };
+        /**
+         * SubCandidate
+         * @description A member with a linked account and no team in the event.
+         *
+         *     `signed_up` marks a member who has a signup without a team.
+         */
+        SubCandidate: {
+            /** Discord User Id */
+            discord_user_id: string;
+            /** Discord Username */
+            discord_username: string;
+            /** Rsn */
+            rsn: string;
+            /** Signed Up */
+            signed_up: boolean;
         };
         /** SubmissionBody */
         SubmissionBody: {
@@ -13246,6 +13377,75 @@ export interface operations {
             };
         };
     };
+    sub_in_frenzy_events__event_id__draft_subs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftSubBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DraftView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sub_candidates_frenzy_events__event_id__draft_subs_candidates_get: {
+        parameters: {
+            query?: {
+                search?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubCandidate"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     sign_up_frenzy_events__event_id__signup_post: {
         parameters: {
             query?: never;
@@ -13364,6 +13564,102 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FrenzySignupList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drop_signup_frenzy_events__event_id__signups__signup_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+                signup_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_signup_frenzy_events__event_id__signups__signup_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+                signup_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FrenzySignupPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_signup_accounts_frenzy_events__event_id__signups__signup_id__accounts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+                signup_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrenzySignupAccount"][];
                 };
             };
             /** @description Validation Error */

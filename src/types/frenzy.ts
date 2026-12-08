@@ -4,6 +4,9 @@ import type { components } from "@/api/schema";
 
 export type FrenzySignupList = components["schemas"]["FrenzySignupList"];
 export type MyFrenzySignup = components["schemas"]["MyFrenzySignup"];
+export type FrenzySignupOut = components["schemas"]["FrenzySignupOut"];
+export type FrenzySignupAccount = components["schemas"]["FrenzySignupAccount"];
+export type FrenzySignupPatch = components["schemas"]["FrenzySignupPatch"];
 
 export interface FrenzyTeamSummary {
   id: number;

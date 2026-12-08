@@ -8,6 +8,7 @@ import { useTemplates } from "@/hooks/useFrenzyTemplates";
 import type { FrenzyEventSummary } from "@/types/frenzy";
 import { DraftSetup } from "./DraftSetup";
 import { EventDetailHeader } from "./EventDetailHeader";
+import { SignupManager } from "./SignupManager";
 import { TeamManager } from "./TeamManager";
 
 interface Props {
@@ -85,6 +86,8 @@ export function EventDetailEditor({ event, onBack }: Props): React.ReactElement 
           </div>
         </div>
       </div>
+
+      <SignupManager eventId={event.id} />
 
       <DraftSetup eventId={event.id} />
 

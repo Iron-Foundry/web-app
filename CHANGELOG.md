@@ -14,7 +14,7 @@ component. Entries land under Unreleased until then.
 
 ### Changed
 
-- The item icons on a frenzy card carry a glow in the site's colours: a thin blue rim, orange to the upper right and blue to the lower left.
+- The item icons on a frenzy card carry a hard 1px black outline inside a glow in the site's colours: a thin blue rim, orange to the upper right and blue to the lower left.
 - The frenzy draft pool and team rosters show each member's in-game clan rank, under the header "In-game rank", in place of the ranking tier. The rank filter lists Sapphire to Zenyte in ladder order. Points and the strongest-first order still come from the ranking.
 
 ### Security
@@ -24,6 +24,9 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The frenzy event page in the Control Panel lists all signups. Staff switch the RSN of a signup, set its captain wish, or drop it. After the draw, a captain cannot be dropped.
+- On the frenzy draft page, staff drop a drafted member from the event through the member's move menu, after the draft is complete.
+- Each team on the complete draft page has a sub button for staff. It searches members without a team and puts the chosen member onto the team. A sub shows a "sub" tag.
 - Home shows the Iron Foundry poster card from OSRS Clans beside the Who we are text, and under it on narrow screens. The page policy lets `https://osrsclans.cc` load in a frame.
 - Until the draft starts picking, the frenzy event page lists the current signups, strongest first, with search, a rank filter, clan rank, points and each member's time offset.
 - While an active frenzy event has signups open, the event page shows the whole event board (all tiers and cards, activities, milestones and multipliers) in place of the standings, charts and leaderboards.

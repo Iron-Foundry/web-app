@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DRAFT_RANK_FILTER, filterPool, gridRounds, isBeforeDraft, pickAt, recentPicks, snakeSlot } from "@/lib/frenzyDraft";
+import { DRAFT_RANK_FILTER, filterPool, gridRounds, isBeforeDraft, lockedCaptainIds, pickAt, recentPicks, snakeSlot } from "@/lib/frenzyDraft";
 import type { DraftMember, DraftView } from "@/types/frenzyDraft";
 
 const FIXTURE = join(import.meta.dir, "../../../fixtures/frenzy_snake.json");
@@ -74,6 +74,23 @@ describe("recentPicks", () => {
 describe("gridRounds", () => {
   test("a full draft draws a round per team slot left", () => {
     expect(gridRounds(view([[member("A", 1)], []], [member("B", null), member("C", null)]))).toBe(2);
+  });
+
+  test("a sub adds no round", () => {
+    const sub: DraftMember = { ...member("S", null), pick_kind: "sub" };
+    expect(gridRounds(view([[member("A", 1), sub], [member("B", 2)]]))).toBe(1);
+  });
+});
+
+describe("lockedCaptainIds", () => {
+  const withCaptain = (state: DraftView["state"]): DraftView => ({ ...view([]), state, captains: [{ ...member("Cap", null), signup_id: 7 }] });
+  test.each([
+    ["no draft", null, []],
+    ["setup", withCaptain("setup"), []],
+    ["drawn", withCaptain("drawn"), [7]],
+    ["complete", withCaptain("complete"), [7]],
+  ])("%s locks %p", (_label, draft, expected) => {
+    expect([...lockedCaptainIds(draft)]).toEqual(expected);
   });
 });
 

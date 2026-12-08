@@ -17,6 +17,12 @@ export function isBeforeDraft(draft: DraftView | null | undefined): boolean {
   return draft === null || draft.state === "setup" || draft.state === "drawn";
 }
 
+/** The signup ids staff cannot drop: the captains, once the draft order is drawn. */
+export function lockedCaptainIds(draft: DraftView | null | undefined): Set<number> {
+  if (!draft || draft.state === "setup") return new Set();
+  return new Set(draft.captains.map((c) => c.signup_id));
+}
+
 export function snakeSlot(pick: number, teamCount: number): number {
   const round = Math.floor((pick - 1) / teamCount);
   const pos = (pick - 1) % teamCount;
@@ -61,7 +67,8 @@ export function gridRounds(view: DraftView): number {
   const teams = view.teams.length;
   if (teams === 0) return 0;
   if (view.mode === "top_picks") return view.top_picks;
-  const signups = view.pool.length + view.teams.reduce((sum, t) => sum + t.members.length, 0);
+  const drafted = view.teams.reduce((sum, t) => sum + t.members.filter((m) => m.pick_kind !== "sub").length, 0);
+  const signups = view.pool.length + drafted;
   return Math.ceil(signups / teams);
 }
 
@@ -102,8 +109,9 @@ export function turnHeading(view: DraftView): TurnHeading {
   }
   if (view.state === "complete") {
     const members = view.teams.flatMap((t) => t.members);
+    const picks = members.filter((m) => m.pick_kind === "drafted").length;
     const handed = members.filter((m) => m.pick_kind === "auto").length;
-    return { title: "The draft is complete", detail: `${members.length - handed} picks · ${handed} handed out · ${teams} teams` };
+    return { title: "The draft is complete", detail: `${picks} picks · ${handed} handed out · ${teams} teams` };
   }
   const captain = view.teams.find((t) => t.team_id === view.picking_team_id)?.captain.rsn ?? "";
   const round = roundOf(view.next_pick, teams);

@@ -1,5 +1,5 @@
 import { apiFetch, ApiRequestError } from "@/api/client";
-import type { DraftSetupBody, DraftView } from "@/types/frenzyDraft";
+import type { DraftSetupBody, DraftView, SubCandidate } from "@/types/frenzyDraft";
 
 const draftPath = (eventId: number): string => `/frenzy/events/${eventId}/draft`;
 
@@ -26,6 +26,12 @@ export const frenzyDraftApi = {
   move: (eventId: number, signupId: number, teamId: number) =>
     post(`${draftPath(eventId)}/moves`, { signup_id: signupId, team_id: teamId }),
   reset: (eventId: number) => apiFetch<void>(draftPath(eventId), { method: "DELETE" }),
+  subCandidates: (eventId: number, search: string) => {
+    const query = new URLSearchParams(search ? { search } : {});
+    return apiFetch<SubCandidate[]>(`${draftPath(eventId)}/subs/candidates?${query}`);
+  },
+  subIn: (eventId: number, teamId: number, discordUserId: string) =>
+    post(`${draftPath(eventId)}/subs`, { team_id: teamId, discord_user_id: discordUserId }),
 };
 
 export function draftSocketUrl(apiUrl: string): string {
