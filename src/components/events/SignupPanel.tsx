@@ -18,6 +18,8 @@ interface SignupPanelProps {
   currentAccountId: number | null;
   wantsCaptain: boolean;
   busy?: boolean;
+  /** A status line beside the button and in the dialog, such as a backup list place. */
+  note?: string | null;
   onSignUp: (accountId: number, wantsCaptain: boolean) => void;
   onChange: (accountId: number, wantsCaptain: boolean) => void;
   onRescind: () => void;
@@ -30,6 +32,7 @@ export function SignupPanel({
   currentAccountId,
   wantsCaptain,
   busy = false,
+  note = null,
   onSignUp,
   onChange,
   onRescind,
@@ -63,6 +66,8 @@ export function SignupPanel({
   }
 
   return (
+    <>
+    {note && <p className="text-sm text-muted-foreground">{note}</p>}
     <Dialog open={dialogOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button size="sm" variant={signedUp ? "outline" : "default"}>
@@ -73,7 +78,7 @@ export function SignupPanel({
         <DialogHeader>
           <DialogTitle>{signedUp ? "Manage Signup" : "Sign Up"}</DialogTitle>
           <DialogDescription>
-            Choose which account to compete with. You can change it any time.
+            {note ? `${note} ` : ""}Choose which account to compete with. You can change it any time.
           </DialogDescription>
         </DialogHeader>
 
@@ -105,5 +110,6 @@ export function SignupPanel({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+    </>
   );
 }

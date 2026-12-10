@@ -4,7 +4,9 @@ import { toast } from "sonner";
 import { rootRoute } from "../__root";
 import { Button } from "@/components/ui/button";
 import { PageHead } from "@/components/layout/PageHead";
+import { DraftClockBar } from "@/components/frenzy/draft/DraftClockBar";
 import { DraftPool } from "@/components/frenzy/draft/DraftPool";
+import { DraftSpotlight } from "@/components/frenzy/draft/DraftSpotlight";
 import { RecentPicks } from "@/components/frenzy/draft/RecentPicks";
 import { SnakeGrid } from "@/components/frenzy/draft/SnakeGrid";
 import { DraftTeams } from "@/components/frenzy/draft/DraftTeams";
@@ -12,8 +14,9 @@ import { useAuth } from "@/context/AuthContext";
 import { useEffectiveRoles } from "@/context/ViewAsContext";
 import { usePermissions } from "@/context/PermissionsContext";
 import { useActiveEvent } from "@/hooks/useFrenzy";
-import { useFrenzyDraft, useFrenzyDraftSocket, usePickMember } from "@/hooks/useFrenzyDraft";
+import { useFreshPick, useFrenzyDraft, useFrenzyDraftSocket, usePickMember } from "@/hooks/useFrenzyDraft";
 import { recentPicks, turnHeading } from "@/lib/frenzyDraft";
+import type { MadePick } from "@/lib/frenzyDraftTurn";
 import { browserTimeZone } from "@/lib/timeZones";
 import type { ViewerZone } from "@/components/frenzy/draft/ZoneOffset";
 import type { DraftView } from "@/types/frenzyDraft";
@@ -45,6 +48,7 @@ function FrenzyDraftPage(): React.ReactElement {
   const { data: view, isLoading } = useFrenzyDraft(event?.id);
   useFrenzyDraftSocket(event?.id);
   const pick = usePickMember(event?.id ?? 0);
+  const fresh = useFreshPick(view);
 
   const mode = view?.mode === "top_picks" ? "Top Picks" : "Full draft";
   return (
@@ -67,6 +71,8 @@ function FrenzyDraftPage(): React.ReactElement {
         <DraftBody
           view={view}
           label={pickLabel(view, user?.discord_user_id, isStaff)}
+          yours={isOnTheClock(view, user?.discord_user_id)}
+          fresh={fresh}
           isStaff={isStaff}
           viewer={user ? { zone: browserTimeZone(), at: new Date() } : null}
           busy={pick.isPending}
@@ -77,32 +83,46 @@ function FrenzyDraftPage(): React.ReactElement {
   );
 }
 
+/** True when the viewer is the captain whose turn it is. */
+function isOnTheClock(view: DraftView, viewerId: string | undefined): boolean {
+  if (view.state !== "picking" || !viewerId) return false;
+  return view.teams.find((t) => t.team_id === view.picking_team_id)?.captain_discord_user_id === viewerId;
+}
+
 interface BodyProps {
   view: DraftView;
   label: string | null;
+  yours: boolean;
+  fresh: MadePick | null;
   isStaff: boolean;
   viewer: ViewerZone;
   busy: boolean;
   onPick: (signupId: number) => void;
 }
 
-function DraftBody({ view, label, isStaff, viewer, busy, onPick }: BodyProps): React.ReactElement {
+function DraftBody({ view, label, yours, fresh, isStaff, viewer, busy, onPick }: BodyProps): React.ReactElement {
   const heading = turnHeading(view);
   const signupCount = view.pool.length + view.teams.reduce((sum, t) => sum + t.members.length + 1, 0);
+  const freshPick = fresh?.pick ?? null;
   return (
     <>
-      <section className="rounded-xl border border-border bg-card p-5" aria-label="Current pick">
-        <p className="font-rs-bold text-2xl text-primary">{heading.title}</p>
-        <p className="text-mk-body">{heading.detail}</p>
-      </section>
-      {view.teams.length > 0 && <SnakeGrid view={view} viewer={viewer} />}
+      {fresh && <DraftSpotlight key={fresh.pick} made={fresh} />}
+      {view.state === "picking" ? (
+        <DraftClockBar view={view} yours={yours} fresh={fresh} />
+      ) : (
+        <section className="rounded-xl border border-border bg-card p-5" aria-label="Current pick">
+          <p className="font-rs-bold text-2xl text-primary">{heading.title}</p>
+          <p className="text-mk-body">{heading.detail}</p>
+        </section>
+      )}
+      {view.teams.length > 0 && <SnakeGrid view={view} viewer={viewer} freshPick={freshPick} />}
       {view.state !== "complete" && (
         <div className="grid gap-5 lg:grid-cols-main-side">
           <DraftPool pool={view.pool} signupCount={signupCount} pickLabel={label} busy={busy} viewer={viewer} onPick={(m) => onPick(m.signup_id)} />
-          <RecentPicks picks={recentPicks(view, 10)} />
+          <RecentPicks picks={recentPicks(view, 10)} freshPick={freshPick} />
         </div>
       )}
-      {view.teams.length > 0 && <DraftTeams view={view} isStaff={isStaff} signupCount={signupCount} viewer={viewer} />}
+      {view.teams.length > 0 && <DraftTeams view={view} isStaff={isStaff} signupCount={signupCount} viewer={viewer} freshPick={freshPick} />}
     </>
   );
 }

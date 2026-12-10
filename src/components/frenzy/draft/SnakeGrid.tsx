@@ -15,8 +15,15 @@ function visibleRounds(view: DraftView): number[] {
   return Array.from({ length: WINDOW }, (_, i) => first + i);
 }
 
+interface Props {
+  view: DraftView;
+  viewer: ViewerZone;
+  /** The pick that just landed; its cell flashes. */
+  freshPick?: number | null;
+}
+
 /** The snake draft as a table: one row per round, one column per captain in drawn order. */
-export function SnakeGrid({ view, viewer }: { view: DraftView; viewer: ViewerZone }): React.ReactElement {
+export function SnakeGrid({ view, viewer, freshPick = null }: Props): React.ReactElement {
   const teams = view.teams.length;
   const rounds = gridRounds(view);
   const picking = view.state === "picking" ? view.next_pick : null;
@@ -50,7 +57,12 @@ export function SnakeGrid({ view, viewer }: { view: DraftView; viewer: ViewerZon
                   return (
                     <td
                       key={team.team_id}
-                      className={cn("px-3 py-2", !made && "text-muted-foreground", now && "font-semibold text-primary ring-2 ring-inset ring-primary/60")}
+                      className={cn(
+                        "px-3 py-2",
+                        !made && "text-muted-foreground",
+                        now && "font-semibold text-primary ring-2 ring-inset ring-primary/60",
+                        pick === freshPick && "draft-flash draft-shine font-semibold text-foreground",
+                      )}
                     >
                       {made ? made.rsn : now ? `${pick} · picking` : pick}
                     </td>

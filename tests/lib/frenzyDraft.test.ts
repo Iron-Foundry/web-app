@@ -1,7 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DRAFT_RANK_FILTER, filterPool, gridRounds, isBeforeDraft, lockedCaptainIds, pickAt, recentPicks, snakeSlot } from "@/lib/frenzyDraft";
+import {
+  backupListNote,
+  DRAFT_RANK_FILTER,
+  filterPool,
+  gridRounds,
+  isBeforeDraft,
+  lockedCaptainIds,
+  pickAt,
+  recentPicks,
+  snakeSlot,
+} from "@/lib/frenzyDraft";
 import type { DraftMember, DraftView } from "@/types/frenzyDraft";
 
 const FIXTURE = join(import.meta.dir, "../../../fixtures/frenzy_snake.json");
@@ -45,6 +55,18 @@ describe("isBeforeDraft", () => {
     ["complete", { ...view([]), state: "complete" as const }, false],
   ])("%s gives %p", (_label, draft, expected) => {
     expect(isBeforeDraft(draft)).toBe(expected);
+  });
+});
+
+describe("backupListNote", () => {
+  const complete = { ...view([]), state: "complete" as const };
+  test.each([
+    ["picking, unplaced", view([]), { team_id: null }, null],
+    ["complete, not signed up", complete, null, "The draft is done. Signing up puts you on the backup list."],
+    ["complete, unplaced", complete, { team_id: null }, "The draft is done. You are on the backup list."],
+    ["complete, on a team", complete, { team_id: 3 }, null],
+  ])("%s gives %p", (_label, draft, mine, expected) => {
+    expect(backupListNote(draft, mine)).toBe(expected);
   });
 });
 

@@ -323,3 +323,58 @@
   filter: blur(16px);
   opacity: 0.4;
 }
+
+/* The frenzy draft turn and pick motion. The operator ruled that it plays under
+   prefers-reduced-motion too, so no reduced-motion block follows. */
+.draft-clock { display: grid; gap: 1rem; }
+@media (min-width: 768px) { .draft-clock { grid-template-columns: minmax(0, 1fr) 14rem; } }
+.draft-yours { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
+.draft-name {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--mk-orange), var(--mk-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.draft-clock-pulse { animation: draft-breathe 1.6s ease-in-out infinite; }
+.draft-flash, .draft-shine { overflow: hidden; }
+/* Unlayered, so a `position` here beats Tailwind's `sticky`: the sticky turn bar keeps its own. */
+.draft-flash:not(.sticky), .draft-shine:not(.sticky) { position: relative; }
+.draft-flash::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+  animation: draft-flash 1.8s ease-out;
+}
+.draft-shine::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #fff 55%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: draft-sweep 0.9s ease-in-out 0.2s 2;
+}
+.draft-enter { animation: draft-enter 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.draft-pop { display: inline-block; animation: draft-pop 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.draft-spot {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  animation: draft-spot 3.2s ease-in-out forwards;
+}
+.draft-spot-card { position: relative; text-align: center; animation: draft-pop 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.draft-burst {
+  position: absolute; left: 50%; top: 50%; width: 22rem; height: 22rem; margin: -11rem 0 0 -11rem;
+  border-radius: 9999px; border: 6px solid var(--mk-orange); opacity: 0;
+  animation: draft-burst 1.1s ease-out 0.15s 2;
+}
+.draft-burst-blue { border-color: var(--mk-blue); animation-delay: 0.45s; }
+
+@keyframes draft-flash { 0%, 30%, 60% { opacity: 1; } 15%, 45% { opacity: 0.2; } 100% { opacity: 0; } }
+@keyframes draft-sweep { to { transform: translateX(120%); } }
+@keyframes draft-enter { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes draft-pop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-4deg); }
+  60% { opacity: 1; transform: scale(1.12) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes draft-spot { 0% { opacity: 0; visibility: visible; } 8%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes draft-burst { from { opacity: 0.9; transform: scale(0.2); } to { opacity: 0; transform: scale(1.6); } }
+@keyframes draft-breathe { 50% { transform: scale(1.05); opacity: 0.85; } }

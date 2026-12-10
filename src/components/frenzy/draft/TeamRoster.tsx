@@ -20,6 +20,8 @@ interface Props {
   team: DraftTeam;
   target: number;
   pickingNow: number | null;
+  /** The pick that just landed; its row flashes. */
+  freshPick: number | null;
   moveTargets: DraftTeam[] | null;
   viewer: ViewerZone;
   onMove: (member: DraftMember, teamId: number) => void;
@@ -30,7 +32,7 @@ interface Props {
 const ROW = "grid grid-cols-roster-row items-center gap-2 py-1 text-sm";
 
 /** One team's captain and every member, in a virtual list; after the draft staff move, drop and sub members. */
-export function TeamRoster({ team, target, pickingNow, moveTargets, viewer, onMove, onDrop, headerAction }: Props): React.ReactElement {
+export function TeamRoster({ team, target, pickingNow, freshPick, moveTargets, viewer, onMove, onDrop, headerAction }: Props): React.ReactElement {
   const parentRef = useRef<HTMLDivElement>(null);
   const virtualizer = useVirtualizer({
     count: team.members.length,
@@ -72,7 +74,7 @@ export function TeamRoster({ team, target, pickingNow, moveTargets, viewer, onMo
                 key={m.signup_id}
                 data-index={item.index}
                 ref={virtualizer.measureElement}
-                className={ROW}
+                className={cn(ROW, m.pick_number !== null && m.pick_number === freshPick && "draft-flash draft-shine")}
                 style={{ position: "absolute", top: 0, left: 0, width: "100%", transform: `translateY(${item.start}px)` }}
               >
                 <span className="text-xs tabular-nums text-muted-foreground">{m.pick_number}</span>

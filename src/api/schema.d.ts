@@ -2186,7 +2186,7 @@ export interface paths {
         put?: never;
         /**
          * Start Draft
-         * @description Open pick 1.
+         * @description Open pick 1, or complete the draft at once when the pool is empty.
          */
         post: operations["start_draft_frenzy_events__event_id__draft_start_post"];
         delete?: never;
@@ -6828,6 +6828,8 @@ export interface components {
         /**
          * MyFrenzySignup
          * @description The caller's own signup, as the public event view shows it.
+         *
+         *     `team_id` is the team the signup is on, null while it is unplaced.
          */
         MyFrenzySignup: {
             /** Account Id */
@@ -6839,6 +6841,8 @@ export interface components {
              * Format: date-time
              */
             signed_up_at: string;
+            /** Team Id */
+            team_id: number | null;
             /** Timezone */
             timezone: string | null;
             /** Wants Captain */

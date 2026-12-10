@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useSubmissions, usePatchSubmission, useDeleteSubmission } from "@/hooks/useFrenzySubmissions";
 import { useSubmissionFilters, PAGE_SIZE } from "@/hooks/useSubmissionFilters";
+import { SOURCE_OPTIONS, payloadSummary, sourceLabel } from "@/lib/frenzySubmission";
 import type { FrenzySubmission, FrenzySubmissionStatus } from "@/types/frenzySubmission";
 
 const STATUS_COLORS: Record<FrenzySubmissionStatus, string> = {
@@ -13,28 +14,9 @@ const STATUS_COLORS: Record<FrenzySubmissionStatus, string> = {
   rejected: "bg-red-500/20 text-red-600 border-red-500/30",
 };
 
-const SOURCE_LABELS: Record<string, string> = {
-  trackscape: "Trackscape",
-  discord_ocr: "Discord OCR",
-  discord_manual: "Discord Manual",
-  web: "Web",
-};
-
 interface Props {
   eventId: number;
   teams: Array<{ id: number; name: string; slug: string }>;
-}
-
-function payloadSummary(sub: FrenzySubmission): string {
-  const p = sub.payload as Record<string, unknown>;
-  if (sub.submission_type === "item") {
-    const qty = p.quantity != null ? ` x${p.quantity}` : "";
-    return `${p.tier} / ${p.source_name} / ${p.item_name}${qty}`;
-  }
-  if (sub.submission_type === "activity" || sub.submission_type === "milestone") {
-    return `${p.name}: ${p.value}`;
-  }
-  return JSON.stringify(p);
 }
 
 function FilterSelect({
@@ -151,7 +133,7 @@ export function FrenzySubmissionFeed({ eventId, teams }: Props) {
             options={[{ value: "item", label: "Item" }, { value: "activity", label: "Activity" }, { value: "milestone", label: "Milestone" }]} />
           <FilterSelect label="Source" value={f.sourceFilter}
             onChange={(v) => { f.setSourceFilter(v); f.resetPage(); }}
-            options={[{ value: "trackscape", label: "Trackscape" }, { value: "discord_ocr", label: "Discord OCR" }, { value: "discord_manual", label: "Discord Manual" }, { value: "web", label: "Web" }]} />
+            options={SOURCE_OPTIONS} />
           <FilterSelect label="Auto-approved" value={f.autoApprovedFilter}
             onChange={(v) => { f.setAutoApprovedFilter(v); f.resetPage(); }}
             options={[{ value: "true", label: "Yes" }, { value: "false", label: "No" }]} />
@@ -173,7 +155,7 @@ export function FrenzySubmissionFeed({ eventId, teams }: Props) {
           {f.teamFilter && <Chip label={`Team: ${teamMap[f.teamFilter] ?? f.teamFilter}`} onRemove={() => { f.setTeamFilter(""); f.resetPage(); }} />}
           {f.statusFilter && <Chip label={`Status: ${f.statusFilter}`} onRemove={() => { f.setStatusFilter(""); f.resetPage(); }} />}
           {f.typeFilter && <Chip label={`Type: ${f.typeFilter}`} onRemove={() => { f.setTypeFilter(""); f.resetPage(); }} />}
-          {f.sourceFilter && <Chip label={`Source: ${SOURCE_LABELS[f.sourceFilter] ?? f.sourceFilter}`} onRemove={() => { f.setSourceFilter(""); f.resetPage(); }} />}
+          {f.sourceFilter && <Chip label={`Source: ${sourceLabel(f.sourceFilter)}`} onRemove={() => { f.setSourceFilter(""); f.resetPage(); }} />}
           {f.debouncedPlayerRsn && <Chip label={`Player: ${f.debouncedPlayerRsn}`} onRemove={() => { f.setPlayerRsn(""); f.resetPage(); }} />}
           {f.autoApprovedFilter && <Chip label={`Auto-approved: ${f.autoApprovedFilter === "true" ? "Yes" : "No"}`} onRemove={() => { f.setAutoApprovedFilter(""); f.resetPage(); }} />}
           {f.submittedAfter && <Chip label={`After: ${f.submittedAfter}`} onRemove={() => { f.setSubmittedAfter(""); f.resetPage(); }} />}
@@ -210,7 +192,7 @@ export function FrenzySubmissionFeed({ eventId, teams }: Props) {
                   <td className="px-3 py-2 text-muted-foreground max-w-xs truncate">{payloadSummary(sub)}</td>
                   <td className="px-3 py-2">
                     <span className="text-xs text-muted-foreground">
-                      {SOURCE_LABELS[sub.source] ?? sub.source}
+                      {sourceLabel(sub.source)}
                       {sub.auto_approved && <span className="ml-1 text-green-600">(auto)</span>}
                     </span>
                   </td>

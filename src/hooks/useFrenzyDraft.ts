@@ -1,13 +1,33 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { draftSocketUrl, frenzyDraftApi } from "@/api/frenzyDraft";
 import { frenzySignupsApi } from "@/api/frenzySignups";
 import { API_URL } from "@/context/AuthContext";
+import { newDraftedPick, type MadePick } from "@/lib/frenzyDraftTurn";
 import { queryKeys } from "@/lib/queryKeys";
 import type { DraftSetupBody, DraftView } from "@/types/frenzyDraft";
 
 const FIRST_RETRY_MS = 1_000;
 const MAX_RETRY_MS = 30_000;
+/** Matches the `draft-spot` animation in globals.css. */
+const FRESH_PICK_MS = 3_200;
+
+/** The captain pick that just landed in the view, for as long as the spotlight shows it. */
+export function useFreshPick(view: DraftView | null | undefined): MadePick | null {
+  const previous = useRef(view);
+  const [fresh, setFresh] = useState<MadePick | null>(null);
+  useEffect(() => {
+    const made = newDraftedPick(previous.current, view);
+    previous.current = view;
+    if (made !== null) setFresh(made);
+  }, [view]);
+  useEffect(() => {
+    if (fresh === null) return;
+    const timer = setTimeout(() => setFresh(null), FRESH_PICK_MS);
+    return () => clearTimeout(timer);
+  }, [fresh]);
+  return fresh;
+}
 
 export function useFrenzyDraft(eventId: number | undefined) {
   return useQuery({
@@ -55,12 +75,13 @@ export function useFrenzyDraftSocket(eventId: number | undefined): void {
   }, [eventId, qc]);
 }
 
-/** A draft mutation that writes the returned view straight into the cache. */
+/** A draft mutation that writes the returned view into the cache, and refetches it when refused. */
 function useDraftMutation<A>(eventId: number, run: (args: A) => Promise<DraftView>) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: run,
     onSuccess: (view) => qc.setQueryData(queryKeys.frenzy.draft(eventId), view),
+    onError: () => qc.invalidateQueries({ queryKey: queryKeys.frenzy.draft(eventId) }),
   });
 }
 

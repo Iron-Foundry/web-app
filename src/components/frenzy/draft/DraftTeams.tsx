@@ -11,6 +11,7 @@ interface Props {
   isStaff: boolean;
   signupCount: number;
   viewer: ViewerZone;
+  freshPick: number | null;
 }
 
 const toastError = (err: unknown): void => {
@@ -18,7 +19,7 @@ const toastError = (err: unknown): void => {
 };
 
 /** Every team's full roster side by side; once the draft is complete staff move, drop and sub members. */
-export function DraftTeams({ view, isStaff, signupCount, viewer }: Props): React.ReactElement {
+export function DraftTeams({ view, isStaff, signupCount, viewer, freshPick }: Props): React.ReactElement {
   const move = useMoveMember(view.event_id);
   const drop = useDropSignup(view.event_id);
   const target = Math.ceil(signupCount / view.teams.length);
@@ -39,6 +40,7 @@ export function DraftTeams({ view, isStaff, signupCount, viewer }: Props): React
             team={team}
             target={target}
             pickingNow={view.state === "picking" && view.picking_team_id === team.team_id ? view.next_pick : null}
+            freshPick={freshPick}
             moveTargets={canEdit ? view.teams.filter((t) => t.team_id !== team.team_id) : null}
             viewer={viewer}
             onMove={(member, teamId) => move.mutate({ signupId: member.signup_id, teamId }, { onError: toastError })}

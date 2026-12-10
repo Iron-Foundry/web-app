@@ -79,7 +79,7 @@ function FrenzyPage() {
               </Badge>
             )}
             <div className="flex items-center gap-2">
-              {user && activeEvent && <FrenzySignup event={activeEvent} />}
+              {user && activeEvent && <FrenzySignup event={activeEvent} draft={draft} />}
               {activeEvent && !activeEvent.signups_open && (
                 <Button asChild size="sm" variant="outline">
                   <Link to="/activities/frenzy/board">Board</Link>

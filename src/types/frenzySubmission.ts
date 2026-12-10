@@ -1,4 +1,4 @@
-export type FrenzySubmissionSource = "trackscape" | "discord_ocr" | "discord_manual" | "web";
+export type FrenzySubmissionSource = "trackscape" | "discord_ocr" | "discord_manual" | "web" | "clansocket";
 export type FrenzySubmissionType = "item" | "activity" | "milestone";
 export type FrenzySubmissionStatus = "pending" | "approved" | "rejected";
 

@@ -12,6 +12,16 @@ component. Entries land under Unreleased until then.
 
 ## [Unreleased]
 
+### Added
+
+- The frenzy submission feed labels ClanSocket submissions and can filter by them.
+- While frenzy draft picks run, a bar stays at the top of the draft page with the captain on the clock in large gradient text that pulses, the next three captains, and the last pick. The captain on the clock sees "Your pick". Each captain pick takes the whole screen for three seconds with the player's name, and flashes the pick in the snake grid, Recent picks and the team roster.
+- After the frenzy draft completes, the signup field tells a member that signing up, or their unplaced signup, puts them on the backup list. The line goes away once staff place them on a team.
+
+### Fixed
+
+- A refused frenzy draft action, such as a pick on a stale view, now reloads the draft at once instead of keeping the stale view.
+
 ### Changed
 
 - The item icons on a frenzy card carry a hard 1px black outline inside a glow in the site's colours: a thin blue rim, orange to the upper right and blue to the lower left.

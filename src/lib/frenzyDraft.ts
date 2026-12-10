@@ -10,11 +10,17 @@ export function memberRank(member: DraftMember): string | null {
   return member.clan_rank ? (INGAME_TO_DISPLAY[member.clan_rank] ?? null) : null;
 }
 
-/** The drawn-order position whose turn it is at a 1-based pick number; mirrors the API's snake. */
 /** True once the draft is known to have no picks yet: no draft, or one still in setup or drawn. */
 export function isBeforeDraft(draft: DraftView | null | undefined): boolean {
   if (draft === undefined) return false;
   return draft === null || draft.state === "setup" || draft.state === "drawn";
+}
+
+/** The signup field's backup list line once the draft is complete; null before it and once placed on a team. */
+export function backupListNote(draft: DraftView | null | undefined, mine: { team_id: number | null } | null): string | null {
+  if (draft?.state !== "complete") return null;
+  if (mine === null) return "The draft is done. Signing up puts you on the backup list.";
+  return mine.team_id === null ? "The draft is done. You are on the backup list." : null;
 }
 
 /** The signup ids staff cannot drop: the captains, once the draft order is drawn. */
@@ -23,6 +29,7 @@ export function lockedCaptainIds(draft: DraftView | null | undefined): Set<numbe
   return new Set(draft.captains.map((c) => c.signup_id));
 }
 
+/** The drawn-order position whose turn it is at a 1-based pick number; mirrors the API's snake. */
 export function snakeSlot(pick: number, teamCount: number): number {
   const round = Math.floor((pick - 1) / teamCount);
   const pos = (pick - 1) % teamCount;
