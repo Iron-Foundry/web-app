@@ -6,8 +6,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { FrenzyDiscordAction } from "@/api/frenzyDiscord";
 import { useFrenzyDiscordStatus, useQueueFrenzyDiscord, useRefreshDiscordStatus } from "@/hooks/useFrenzyDiscord";
 
-const POLL_MS = 2000;
-const MAX_POLLS = 15;
+// Discord rate limits make a large setup take minutes. The bot reports after each team.
+const POLL_MS = 3000;
+const MAX_POLLS = 100;
 
 interface Props {
   eventId: number;
@@ -22,22 +23,24 @@ export function FrenzyDiscordCard({ eventId }: Props): React.ReactElement {
   const [error, setError] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const provisioned = status?.provisioned ?? false;
+  const complete = provisioned && (status?.provisioned_team_count ?? 0) >= (status?.team_count ?? 0);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
 
   useEffect(() => {
-    if (waitingFor !== null && provisioned === waitingFor) {
+    const settled = waitingFor === true ? complete : !provisioned;
+    if (waitingFor !== null && settled) {
       if (timer.current) clearTimeout(timer.current);
       setWaitingFor(null);
     }
-  }, [provisioned, waitingFor]);
+  }, [complete, provisioned, waitingFor]);
 
   function pollUntilSettled(attempt = 0): void {
     if (attempt >= MAX_POLLS) {
       setWaitingFor(null);
-      setError("The bot has not reported back. Check that discord-server is up.");
+      setError("The bot has not finished. Reload the page to see its progress.");
       return;
     }
     timer.current = setTimeout(() => {

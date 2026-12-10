@@ -14,6 +14,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The frenzy Discord Channels card waits up to five minutes for a setup, and until every team has its channels. It stopped after 30 seconds, before a rate-limited setup reported back.
 - The frenzy staff event editor shows the start and end times in the browser's time zone. The boxes showed UTC after a save and reopen.
 
 ### Added
