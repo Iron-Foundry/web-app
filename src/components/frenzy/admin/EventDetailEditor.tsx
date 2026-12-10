@@ -5,9 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useDeleteEvent, useEvent, usePatchEvent } from "@/hooks/useFrenzyEvents";
 import { useTemplates } from "@/hooks/useFrenzyTemplates";
+import { localInputToIso, toLocalInput } from "@/lib/localDateTime";
 import type { FrenzyEventSummary } from "@/types/frenzy";
 import { DraftSetup } from "./DraftSetup";
 import { EventDetailHeader } from "./EventDetailHeader";
+import { FrenzyDiscordCard } from "./FrenzyDiscordCard";
+import { FrenzyRulesEditor } from "./FrenzyRulesEditor";
 import { SignupManager } from "./SignupManager";
 import { TeamManager } from "./TeamManager";
 
@@ -16,8 +19,6 @@ interface Props {
   onBack: () => void;
 }
 
-const toLocalInput = (iso: string | null): string => (iso ? iso.slice(0, 16) : "");
-const toIso = (local: string): string | null => (local ? new Date(local).toISOString() : null);
 
 /** One frenzy event's settings, teams and deletion. */
 export function EventDetailEditor({ event, onBack }: Props): React.ReactElement {
@@ -33,7 +34,7 @@ export function EventDetailEditor({ event, onBack }: Props): React.ReactElement 
 
   function save(): void {
     patchEvent.mutate(
-      { id: event.id, data: { name: name || undefined, wom_comp_id: wom ? Number(wom) : null, starts_at: toIso(startsAt), ends_at: toIso(endsAt) } },
+      { id: event.id, data: { name: name || undefined, wom_comp_id: wom ? Number(wom) : null, starts_at: localInputToIso(startsAt), ends_at: localInputToIso(endsAt) } },
       { onSuccess: () => toast.success("Event saved."), onError: (err) => toast.error(String(err)) },
     );
   }
@@ -92,6 +93,10 @@ export function EventDetailEditor({ event, onBack }: Props): React.ReactElement 
       <DraftSetup eventId={event.id} />
 
       {isLoading ? <p className="text-sm text-muted-foreground">Loading teams...</p> : detail ? <TeamManager event={detail} /> : null}
+
+      {detail && <FrenzyRulesEditor eventId={event.id} rules={detail.rules} />}
+
+      <FrenzyDiscordCard eventId={event.id} />
 
       <div className="border-t pt-3">
         <Button variant="destructive" size="sm" onClick={remove} disabled={event.is_active || deleteEvent.isPending}>

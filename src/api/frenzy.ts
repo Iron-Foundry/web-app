@@ -45,6 +45,7 @@ export const frenzyApi = {
       trusted_sources?: string[];
       starts_at?: string | null;
       ends_at?: string | null;
+      rules?: string;
     },
   ) =>
     apiFetch<{ ok: boolean }>(`/frenzy/events/${id}`, {

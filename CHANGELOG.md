@@ -12,8 +12,13 @@ component. Entries land under Unreleased until then.
 
 ## [Unreleased]
 
+### Fixed
+
+- The frenzy staff event editor shows the start and end times in the browser's time zone. The boxes showed UTC after a save and reopen.
+
 ### Added
 
+- The frenzy staff event page has a Rules field and a Discord Channels card. The card creates, re-syncs and tears down the event's Discord categories, roles and channels, and shows how many teams have channels.
 - The frenzy submission feed labels ClanSocket submissions and can filter by them.
 - While frenzy draft picks run, a bar stays at the top of the draft page with the captain on the clock in large gradient text that pulses, the next three captains, and the last pick. The captain on the clock sees "Your pick". Each captain pick takes the whole screen for three seconds with the player's name, and flashes the pick in the snake grid, Recent picks and the team roster.
 - After the frenzy draft completes, the signup field tells a member that signing up, or their unplaced signup, puts them on the backup list. The line goes away once staff place them on a team.

@@ -141,6 +141,7 @@ export const queryKeys = {
     submissions: (eventId: number, params?: string) => ["frenzy", "submissions", eventId, params ?? ""] as const,
     draft: (eventId: number) => ["frenzy", "draft", eventId] as const,
     signups: (eventId: number) => ["frenzy", "signups", eventId] as const,
+    discord: (eventId: number) => ["frenzy", "discord", eventId] as const,
     signupAccounts: (eventId: number, signupId: number) => ["frenzy", "signups", eventId, signupId, "accounts"] as const,
     subCandidates: (eventId: number, search: string) => ["frenzy", "draft", eventId, "subs", search] as const,
   },

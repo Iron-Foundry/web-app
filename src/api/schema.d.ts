@@ -1995,6 +1995,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frenzy/discord/commands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Resync Commands
+         * @description A sync and a standings command for each event that has Discord channels.
+         *
+         *     The bot runs them when it starts. The shapes are the `command` and
+         *     `standings_command` of `fixtures/frenzy_discord.json`.
+         */
+        get: operations["list_resync_commands_frenzy_discord_commands_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frenzy/events": {
         parameters: {
             query?: never;
@@ -2042,7 +2065,7 @@ export interface paths {
         head?: never;
         /**
          * Patch Event
-         * @description Update an event's schedule, settings, or linked WOM competition.
+         * @description Update an event's schedule, settings, rules, or linked WOM competition.
          */
         patch: operations["patch_event_frenzy_events__event_id__patch"];
         trace?: never;
@@ -2081,6 +2104,125 @@ export interface paths {
          * @description Stop the running event without deleting its progress.
          */
         post: operations["deactivate_event_frenzy_events__event_id__deactivate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/discord": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Discord Status */
+        get: operations["discord_status_frenzy_events__event_id__discord_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/discord/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record Discord Result
+         * @description Store the ids of a setup, sync or teardown.
+         *
+         *     The first report with a standings channel asks the bot to post the card.
+         */
+        post: operations["record_discord_result_frenzy_events__event_id__discord_result_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/discord/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Setup Discord
+         * @description Ask discord-server to build the info category and one category per team.
+         */
+        post: operations["setup_discord_frenzy_events__event_id__discord_setup_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/discord/standings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record Standings Message
+         * @description Store the id of the standings message, so the next redraw edits it.
+         */
+        post: operations["record_standings_message_frenzy_events__event_id__discord_standings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/discord/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sync Discord
+         * @description Push the team names, rosters and rules onto the existing objects.
+         */
+        post: operations["sync_discord_frenzy_events__event_id__discord_sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/discord/teardown": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Teardown Discord
+         * @description Ask discord-server to delete every object it made for this event.
+         */
+        post: operations["teardown_discord_frenzy_events__event_id__discord_teardown_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2434,7 +2576,7 @@ export interface paths {
         post?: never;
         /**
          * Delete Team
-         * @description Remove a team along with its submissions and points.
+         * @description Remove a team along with its submissions, points and Discord objects.
          */
         delete: operations["delete_team_frenzy_events__event_id__teams__team_slug__delete"];
         options?: never;
@@ -6345,6 +6487,56 @@ export interface components {
              */
             type: "free_text";
         };
+        /** FrenzyDiscordQueued */
+        FrenzyDiscordQueued: {
+            /** Queued */
+            queued: string;
+        };
+        /**
+         * FrenzyDiscordResult
+         * @description The ids discord-server holds for an event. A teardown reports every id null.
+         */
+        FrenzyDiscordResult: {
+            /** Announcements Channel Id */
+            announcements_channel_id?: number | null;
+            /** Category Id */
+            category_id?: number | null;
+            /** Rules Channel Id */
+            rules_channel_id?: number | null;
+            /** Rules Message Id */
+            rules_message_id?: number | null;
+            /** Standings Channel Id */
+            standings_channel_id?: number | null;
+            /** Teams */
+            teams?: components["schemas"]["FrenzyDiscordTeamResult"][];
+        };
+        /**
+         * FrenzyDiscordStatus
+         * @description Whether the event has its Discord channels, and how many teams have theirs.
+         */
+        FrenzyDiscordStatus: {
+            /** Provisioned */
+            provisioned: boolean;
+            /** Provisioned Team Count */
+            provisioned_team_count: number;
+            /** Team Count */
+            team_count: number;
+        };
+        /** FrenzyDiscordTeamResult */
+        FrenzyDiscordTeamResult: {
+            /** Category Id */
+            category_id?: number | null;
+            /** General Channel Id */
+            general_channel_id?: number | null;
+            /** Planning Channel Id */
+            planning_channel_id?: number | null;
+            /** Role Id */
+            role_id?: number | null;
+            /** Team Id */
+            team_id: number;
+            /** Voice Channel Ids */
+            voice_channel_ids?: number[];
+        };
         /**
          * FrenzySignupAccount
          * @description One linked account of a signup's member; `in_use` marks the signup's account.
@@ -6417,6 +6609,14 @@ export interface components {
             timezone?: string | null;
             /** Wants Captain */
             wants_captain?: boolean | null;
+        };
+        /**
+         * FrenzyStandingsReport
+         * @description The standings message the bot posted or edited, or null when it could not.
+         */
+        FrenzyStandingsReport: {
+            /** Standings Message Id */
+            standings_message_id: number | null;
         };
         /** GenerateTeamsBody */
         GenerateTeamsBody: {
@@ -8082,6 +8282,8 @@ export interface components {
             leaderboard_metrics?: string[] | null;
             /** Name */
             name?: string | null;
+            /** Rules */
+            rules?: string | null;
             /** Signups Open */
             signups_open?: boolean | null;
             /** Starts At */
@@ -12928,6 +13130,28 @@ export interface operations {
             };
         };
     };
+    list_resync_commands_frenzy_discord_commands_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
     list_events_frenzy_events_get: {
         parameters: {
             query?: never;
@@ -13141,6 +13365,196 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discord_status_frenzy_events__event_id__discord_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrenzyDiscordStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_discord_result_frenzy_events__event_id__discord_result_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FrenzyDiscordResult"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    setup_discord_frenzy_events__event_id__discord_setup_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrenzyDiscordQueued"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_standings_message_frenzy_events__event_id__discord_standings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FrenzyStandingsReport"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sync_discord_frenzy_events__event_id__discord_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrenzyDiscordQueued"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    teardown_discord_frenzy_events__event_id__discord_teardown_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrenzyDiscordQueued"];
                 };
             };
             /** @description Validation Error */
