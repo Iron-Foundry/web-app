@@ -5,10 +5,11 @@ import { Lock, Unlock } from "lucide-react";
 
 interface Props {
   multipliers: FrenzyMultiplier[];
-  itemProgress: Record<string, number>;
+  /** Held count per item name, from `itemCountsByName`. */
+  itemCounts: Record<string, number>;
 }
 
-export function FrenzyMultiplierPanel({ multipliers, itemProgress }: Props) {
+export function FrenzyMultiplierPanel({ multipliers, itemCounts }: Props): React.ReactElement {
   if (multipliers.length === 0) {
     return <p className="text-sm text-muted-foreground">No multipliers configured.</p>;
   }
@@ -16,7 +17,7 @@ export function FrenzyMultiplierPanel({ multipliers, itemProgress }: Props) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {multipliers.map((m) => {
-        const unlocked = isMultiplierUnlocked(m, itemProgress);
+        const unlocked = isMultiplierUnlocked(m, itemCounts);
         return (
           <div
             key={m.name}
@@ -39,7 +40,7 @@ export function FrenzyMultiplierPanel({ multipliers, itemProgress }: Props) {
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground font-medium">Requires:</p>
               {m.requirement.map((req) => {
-                const obtained = (itemProgress[req] ?? 0) > 0;
+                const obtained = (itemCounts[req] ?? 0) > 0;
                 return (
                   <div key={req} className="flex items-center gap-1">
                     <div className={`h-1.5 w-1.5 rounded-full shrink-0 ${obtained ? "bg-green-500" : "bg-muted-foreground"}`} />

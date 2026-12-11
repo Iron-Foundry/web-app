@@ -56,11 +56,25 @@ export function calcTierEntryPoints(
   return roundHalfUp(base);
 }
 
-export function isMultiplierUnlocked(
-  mult: FrenzyMultiplier,
+/** How many of each item name a team holds, summed over all cards. Progress keys are `tier.source.item`. */
+export function itemCountsByName(
+  tiers: Record<string, { sources: FrenzySource[] }>,
   itemProgress: Record<string, number>,
-): boolean {
-  return mult.requirement.every((req) => (itemProgress[req] ?? 0) > 0);
+): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const [tierName, tier] of Object.entries(tiers)) {
+    for (const source of tier.sources ?? []) {
+      for (const item of source.items ?? []) {
+        counts[item.name] = (counts[item.name] ?? 0) + (itemProgress[`${tierName}.${source.name}.${item.name}`] ?? 0);
+      }
+    }
+  }
+  return counts;
+}
+
+/** One of each required item unlocks a multiplier, whatever count the card asks for. */
+export function isMultiplierUnlocked(mult: FrenzyMultiplier, itemCounts: Record<string, number>): boolean {
+  return mult.requirement.every((req) => (itemCounts[req] ?? 0) > 0);
 }
 
 function calcSourcePoints(
@@ -90,7 +104,8 @@ function calcTotalPoints(
 ): TeamScoreBreakdown {
   const { item_progress, activity_progress, milestone_progress } = progress;
 
-  const unlocked = multipliers.filter((m) => isMultiplierUnlocked(m, item_progress));
+  const counts = itemCountsByName(tiers, item_progress);
+  const unlocked = multipliers.filter((m) => isMultiplierUnlocked(m, counts));
 
   const tier_points: Record<string, number> = {};
   for (const [tierName, tierData] of Object.entries(tiers)) {

@@ -52,7 +52,7 @@ export function FrenzyEventBoard(): React.ReactElement {
           </div>
         </Section>
         <Section id={sectionId("Multipliers")} title="Multipliers">
-          <FrenzyMultiplierPanel multipliers={board.multipliers} itemProgress={NO_PROGRESS} />
+          <FrenzyMultiplierPanel multipliers={board.multipliers} itemCounts={NO_PROGRESS} />
         </Section>
       </div>
     </div>

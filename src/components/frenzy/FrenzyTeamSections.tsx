@@ -4,7 +4,7 @@ import { FrenzyMultiplierPanel } from "./FrenzyMultiplierPanel";
 import { FrenzySourceCard } from "./FrenzySourceCard";
 import { FrenzyTeamCharts } from "./FrenzyTeamCharts";
 import { FrenzyTeamRail, sectionId, type RailEntry } from "./FrenzyTeamRail";
-import { isMultiplierUnlocked } from "@/lib/frenzy";
+import { isMultiplierUnlocked, itemCountsByName } from "@/lib/frenzy";
 import { cardFactor, itemKey, orderedTiers } from "@/lib/frenzyCard";
 import type { FrenzyTeamDetail } from "@/types/frenzy";
 import type { FrenzyTierData } from "@/types/frenzyTemplate";
@@ -29,7 +29,8 @@ export function Section({ id, title, aside, children }: { id: string; title: str
 
 export function FrenzyTeamSections({ detail, teamSlug }: { detail: FrenzyTeamDetail; teamSlug: string }): React.ReactElement {
   const { template, progress, scores } = detail;
-  const unlocked = template.multipliers.filter((m) => isMultiplierUnlocked(m, progress.item_progress));
+  const itemCounts = itemCountsByName(template.tiers, progress.item_progress);
+  const unlocked = template.multipliers.filter((m) => isMultiplierUnlocked(m, itemCounts));
   const tiers = orderedTiers(template.tiers);
   const entries: RailEntry[] = [
     ...tiers.map(([name, tier]) => ({ id: sectionId(name), label: name, count: tierCount(name, tier, progress.item_progress), group: "Items" as const })),
@@ -74,7 +75,7 @@ export function FrenzyTeamSections({ detail, teamSlug }: { detail: FrenzyTeamDet
           </div>
         </Section>
         <Section id={sectionId("Multipliers")} title="Multipliers">
-          <FrenzyMultiplierPanel multipliers={template.multipliers} itemProgress={progress.item_progress} />
+          <FrenzyMultiplierPanel multipliers={template.multipliers} itemCounts={itemCounts} />
         </Section>
         <FrenzyTeamCharts id={sectionId("Charts")} teamSlug={teamSlug} participants={detail.participants} />
       </div>
