@@ -92,6 +92,7 @@ export function TemplateEditor({ template, onSaved, onCancel }: Props): React.Re
           <TemplateTree tiers={draft.tiers} selected={selected} onSelect={setSelected} onChange={setTiers} />
           {card && selected ? (
             <CardEditor
+              key={`${selected.tier}|${selected.index}`}
               tierName={selected.tier}
               source={card}
               onUpdate={(next) => setCards(selected.tier, draft.tiers[selected.tier]!.sources.map((s, i) => (i === selected.index ? next : s)))}
