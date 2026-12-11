@@ -1,18 +1,48 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { frenzyApi } from "@/api/frenzy";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { GAME_CHAT_COLOURS, chatSegments, stripColours, wrapInColour } from "@/lib/gameChatColour";
 
-/** The API keeps one game chat line to 200 characters. */
+/** The API keeps one game chat line to 200 characters, colour tags counted. */
 export const BROADCAST_MAX_LENGTH = 200;
+
+function ChatPreview({ text }: { text: string }): React.ReactElement {
+  return (
+    <p className="min-h-9 rounded-md bg-muted px-3 py-2 text-sm break-words">
+      {chatSegments(text).map((s, i) => (
+        <span key={i} style={s.hex ? { color: `#${s.hex}` } : undefined}>
+          {s.text}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 /** A typed message for the game chat of every clan member online with ClanSocket. */
 export function FrenzyBroadcastField(): React.ReactElement {
   const [text, setText] = useState("");
+  const box = useRef<HTMLTextAreaElement>(null);
   const send = useMutation({ mutationFn: (message: string) => frenzyApi.sendBroadcast(message) });
+
+  function colour(hex: string): void {
+    const el = box.current;
+    const start = el?.selectionStart ?? text.length;
+    const end = el?.selectionEnd ?? text.length;
+    const next = wrapInColour(text, start, end, hex, BROADCAST_MAX_LENGTH);
+    if (!next) {
+      toast.error(`A colour adds 18 characters, and the line would pass ${BROADCAST_MAX_LENGTH}.`);
+      return;
+    }
+    setText(next.text);
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(next.caret, next.caret);
+    });
+  }
 
   function submit(): void {
     send.mutate(text.trim(), {
@@ -34,15 +64,36 @@ export function FrenzyBroadcastField(): React.ReactElement {
           {text.length} / {BROADCAST_MAX_LENGTH}
         </span>
       </div>
+      <div className="flex flex-wrap gap-1">
+        {GAME_CHAT_COLOURS.map((c) => (
+          <Button
+            key={c.hex}
+            type="button"
+            variant="outline"
+            size="sm"
+            title={`Colour the selected text ${c.name.toLowerCase()}`}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => colour(c.hex)}
+          >
+            <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: `#${c.hex}` }} />
+            {c.name}
+          </Button>
+        ))}
+        <Button type="button" variant="ghost" size="sm" disabled={text === stripColours(text)} onClick={() => setText(stripColours(text))}>
+          Clear Colours
+        </Button>
+      </div>
       <Textarea
+        ref={box}
         id="frenzy-broadcast"
         value={text}
         maxLength={BROADCAST_MAX_LENGTH}
-        placeholder="Shown in the game chat of the whole clan"
+        placeholder="Select text, then pick a colour"
         onChange={(e) => setText(e.target.value)}
-        className="min-h-16"
+        className="min-h-16 font-mono"
       />
-      <Button size="sm" onClick={submit} disabled={!text.trim() || send.isPending}>
+      {text.trim() && <ChatPreview text={text} />}
+      <Button size="sm" onClick={submit} disabled={!stripColours(text).trim() || send.isPending}>
         Send to Clan
       </Button>
     </div>
