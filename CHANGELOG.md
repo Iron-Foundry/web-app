@@ -14,11 +14,12 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The multiplier import box keeps a fixed height and scrolls inside, and the dialog scrolls when it is taller than the screen. A long pasted list no longer pushes the Review button off the screen.
 - A frenzy multiplier unlocks when the team holds one of each required item, on any card. The team page looks up the item names across the `tier.source.item` progress keys, so the multiplier panel, the card factors and the score preview count the items a team holds. One copy is enough, whatever count the card asks for.
 
 ### Added
 
-- The game broadcast field on the frenzy staff page has colour buttons: Orange, Red, Amber, Green, Blue and Purple. A button wraps the selected text in a game `<col>` tag, or puts an empty tag pair at the caret. A preview under the field shows the line in its colours. Clear Colours removes every tag. A colour that would take the line past 200 characters is refused.
+- The game broadcast field on the frenzy staff page has a row of 23 colour swatches, from dark red to white, each named on hover. A swatch wraps the selected text in a game `<col>` tag, or puts an empty tag pair at the caret. A preview under the field shows the line in its colours. Clear Colours removes every tag. A colour that would take the line past 200 characters is refused.
 - The frenzy template editor's Multipliers tab has an Import JSON button. It reads a pasted or uploaded list of multipliers, an object with a `multipliers` list, or a whole template, and drops fields such as `unlocked`. A staff member then steps through each multiplier, edits it, and keeps or skips it. A source or item name that matches nothing on the template shows in yellow. The kept multipliers then replace the list, or update the ones with the same name and add the rest.
 
 ### Fixed

@@ -64,19 +64,20 @@ export function FrenzyBroadcastField(): React.ReactElement {
           {text.length} / {BROADCAST_MAX_LENGTH}
         </span>
       </div>
-      <div className="flex flex-wrap gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         {GAME_CHAT_COLOURS.map((c) => (
           <Button
             key={c.hex}
             type="button"
             variant="outline"
-            size="sm"
-            title={`Colour the selected text ${c.name.toLowerCase()}`}
+            size="icon"
+            className="h-7 w-7"
+            title={c.name}
+            aria-label={`Colour the selected text ${c.name.toLowerCase()}`}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => colour(c.hex)}
           >
-            <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: `#${c.hex}` }} />
-            {c.name}
+            <span className="h-4 w-4 rounded-sm border" style={{ backgroundColor: `#${c.hex}` }} />
           </Button>
         ))}
         <Button type="button" variant="ghost" size="sm" disabled={text === stripColours(text)} onClick={() => setText(stripColours(text))}>

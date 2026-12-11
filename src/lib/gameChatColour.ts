@@ -1,11 +1,31 @@
-/** Game chat colours that read on the parchment chat box and the dark one. */
+/**
+ * Game chat colours, darkest shade first in each hue. The bright shades read
+ * best on the dark chat box, the dark ones on the parchment chat box.
+ */
 export const GAME_CHAT_COLOURS = [
-  { name: "Orange", hex: "c95f00" },
-  { name: "Red", hex: "c81e1e" },
+  { name: "Dark red", hex: "800000" },
+  { name: "Crimson", hex: "c81e1e" },
+  { name: "Red", hex: "ff0000" },
+  { name: "Burnt orange", hex: "c95f00" },
+  { name: "Orange", hex: "ff9040" },
   { name: "Amber", hex: "a86a00" },
+  { name: "Gold", hex: "ffb000" },
+  { name: "Yellow", hex: "ffff00" },
+  { name: "Dark green", hex: "006400" },
   { name: "Green", hex: "2f8f37" },
+  { name: "Lime", hex: "00ff00" },
+  { name: "Teal", hex: "008080" },
+  { name: "Cyan", hex: "00ffff" },
+  { name: "Navy", hex: "000080" },
   { name: "Blue", hex: "0b5fb0" },
+  { name: "Sky", hex: "3fa9f5" },
   { name: "Purple", hex: "7a2fb0" },
+  { name: "Magenta", hex: "ff00ff" },
+  { name: "Pink", hex: "ff69b4" },
+  { name: "Brown", hex: "7f4f24" },
+  { name: "Black", hex: "000000" },
+  { name: "Grey", hex: "808080" },
+  { name: "White", hex: "ffffff" },
 ] as const;
 
 export interface ColouredText {
