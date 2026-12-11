@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { ImageLightbox } from "@/components/ui/image-lightbox";
 import { assetThumbnailUrl } from "@/lib/assetUrl";
 import { cn } from "@/lib/utils";
 import { API_URL } from "@/context/AuthContext";
@@ -29,19 +30,7 @@ export function AttachmentGrid({ attachments }: { attachments: FeedbackAttachmen
           </button>
         ))}
       </div>
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
-          onClick={() => setLightbox(null)}
-        >
-          <img
-            src={lightbox}
-            alt="Attachment"
-            className="max-h-[90vh] max-w-[90vw] rounded-lg object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
+      {lightbox && <ImageLightbox src={lightbox} alt="Attachment" onClose={() => setLightbox(null)} />}
     </>
   );
 }

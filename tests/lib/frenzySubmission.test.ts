@@ -1,5 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { gameSource } from "@/lib/frenzySubmission";
+import { gameSource, withTrustedSource } from "@/lib/frenzySubmission";
+
+describe("withTrustedSource", () => {
+  test.each([
+    [["trackscape"], "clansocket", true, ["trackscape", "clansocket"]],
+    [["clansocket"], "clansocket", true, ["clansocket"]],
+    [["trackscape", "clansocket"], "clansocket", false, ["trackscape"]],
+  ])("%p with %s set to %p gives %p", (trusted, source, on, expected) => {
+    expect(withTrustedSource(trusted, source, on)).toEqual(expected);
+  });
+});
 
 describe("gameSource", () => {
   test.each([

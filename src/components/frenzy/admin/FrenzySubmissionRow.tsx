@@ -2,6 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ArrowRightLeft, Check, Trash2, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { ImageLightbox } from "@/components/ui/image-lightbox";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDeleteSubmission, usePatchSubmission } from "@/hooks/useFrenzySubmissions";
@@ -22,14 +23,17 @@ interface Props {
 }
 
 function Proofs({ sub }: { sub: FrenzySubmission }): React.ReactElement {
+  const [open, setOpen] = useState<string | null>(null);
   if (sub.proof_urls.length === 0) return <span className="text-xs text-muted-foreground">None</span>;
+  const alt = `Proof for ${payloadSummary(sub)}`;
   return (
     <div className="flex flex-wrap gap-1">
       {sub.proof_urls.map((url) => (
-        <a key={url} href={assetUrl(url)} target="_blank" rel="noreferrer">
-          <img src={`${assetUrl(url)}?w=128`} alt={`Proof for ${payloadSummary(sub)}`} loading="lazy" className="h-10 w-10 rounded border object-cover hover:border-primary transition-colors" />
-        </a>
+        <button key={url} type="button" onClick={() => setOpen(assetUrl(url))} aria-label={`Open ${alt}`}>
+          <img src={`${assetUrl(url)}?w=128`} alt={alt} loading="lazy" className="h-10 w-10 rounded border object-cover hover:border-primary transition-colors" />
+        </button>
       ))}
+      {open && <ImageLightbox src={open} alt={alt} onClose={() => setOpen(null)} />}
     </div>
   );
 }

@@ -25,6 +25,8 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The frenzy event editor has Trusted Sources checkboxes for ClanSocket and Web, and each box saves on change. A sure submission from a trusted source is approved without review. Any other trusted source the event holds stays.
+- A proof image in the frenzy staff submission table opens over the page, the same way a feedback attachment does. Before, it opened in a new tab. A press outside the image closes it.
 - A ClanSocket row in the frenzy staff submission table shows the source the game named, as "Game: Artio".
 - The frenzy card editor has a Game Sources field. It takes more names the game sends for the card's drops, separated by commas, such as Artio, Callisto.
 - An item row in the frenzy staff submission table has a Move button. It opens a search of the active card. Staff pick the right card item, then Move keeps the status, and Move and Approve approves it too. The team is rescored under the new item.

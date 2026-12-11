@@ -12,6 +12,7 @@ import { EventDetailHeader } from "./EventDetailHeader";
 import { FrenzyDiscordCard } from "./FrenzyDiscordCard";
 import { FrenzyFeedWebhookEditor } from "./FrenzyFeedWebhookEditor";
 import { FrenzyRulesEditor } from "./FrenzyRulesEditor";
+import { FrenzyTrustedSourcesEditor } from "./FrenzyTrustedSourcesEditor";
 import { SignupManager } from "./SignupManager";
 import { TeamManager } from "./TeamManager";
 
@@ -96,6 +97,8 @@ export function EventDetailEditor({ event, onBack }: Props): React.ReactElement 
       {isLoading ? <p className="text-sm text-muted-foreground">Loading teams...</p> : detail ? <TeamManager event={detail} /> : null}
 
       {detail && <FrenzyRulesEditor eventId={event.id} rules={detail.rules} />}
+
+      {detail && <FrenzyTrustedSourcesEditor eventId={event.id} trusted={detail.trusted_sources} />}
 
       {detail && <FrenzyFeedWebhookEditor eventId={event.id} url={detail.feed_webhook_url} />}
 

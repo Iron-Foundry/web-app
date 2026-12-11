@@ -12,6 +12,15 @@ export const SOURCE_OPTIONS: { value: string; label: string }[] = Object.entries
   ([value, label]) => ({ value, label }),
 );
 
+/** The sources staff can trust, so a sure submission from them is approved without review. */
+export const TRUSTABLE_SOURCES: FrenzySubmissionSource[] = ["clansocket", "web"];
+
+/** The trusted sources with `source` added or removed; any other trusted source stays. */
+export function withTrustedSource(trusted: string[], source: string, on: boolean): string[] {
+  const rest = trusted.filter((s) => s !== source);
+  return on ? [...rest, source] : rest;
+}
+
 /** The label of a stored source, or the source itself when the web-app does not name it. */
 export function sourceLabel(source: string): string {
   return (SOURCE_LABELS as Record<string, string>)[source] ?? source;
