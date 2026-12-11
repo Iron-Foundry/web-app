@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { registerPage } from "@/lib/permissions";
+import { cardEntries } from "@/lib/frenzyCardEntries";
 import { TemplateList } from "@/components/frenzy/admin/TemplateList";
 import { EventList } from "@/components/frenzy/admin/EventEditor";
 import { FrenzyBroadcastField } from "@/components/frenzy/admin/FrenzyBroadcastField";
 import { FrenzySubmissionFeed } from "@/components/frenzy/admin/FrenzySubmissionFeed";
-import { useActiveEvent } from "@/hooks/useFrenzy";
+import { useActiveBoard, useActiveEvent } from "@/hooks/useFrenzy";
 import { useEvent, useEvents } from "@/hooks/useFrenzyEvents";
 
 registerPage({
@@ -23,6 +24,12 @@ function SubmissionsTab() {
   // Prefer the active event; fall back to most recent event
   const eventId = activeEvent?.id ?? events?.[0]?.id;
   const { data: eventDetail } = useEvent(eventId ?? 0);
+  const isActive = activeEvent !== undefined && eventId === activeEvent.id;
+  const { data: board } = useActiveBoard(isActive);
+  const items = useMemo(
+    () => (isActive && board ? cardEntries(board).filter((e) => e.kind === "item") : []),
+    [isActive, board],
+  );
 
   if (!eventId) {
     return <p className="text-sm text-muted-foreground">No events found.</p>;
@@ -36,7 +43,7 @@ function SubmissionsTab() {
         Showing submissions for:{" "}
         <span className="font-medium text-foreground">{eventDetail?.name ?? "Loading..."}</span>
       </p>
-      <FrenzySubmissionFeed eventId={eventId} teams={teams} />
+      <FrenzySubmissionFeed eventId={eventId} teams={teams} items={items} />
     </div>
   );
 }

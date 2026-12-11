@@ -20,6 +20,15 @@ export interface SubmissionFilters {
   offset?: number;
 }
 
+/** A review decision; `tier`, `source_name` and `item_name` together move an item to that card item. */
+export interface SubmissionReview {
+  status: string;
+  review_notes?: string | null;
+  tier?: string;
+  source_name?: string;
+  item_name?: string;
+}
+
 function submissionQuery(params?: SubmissionFilters): string {
   const qs = new URLSearchParams();
   for (const [key, value] of Object.entries(params ?? {})) {
@@ -37,11 +46,7 @@ export const frenzySubmissionsApi = {
       `/frenzy/events/${eventId}/submissions`,
       { method: "POST", body: JSON.stringify(data) },
     ),
-  patchSubmission: (
-    eventId: number,
-    submissionId: number,
-    data: { status: string; review_notes?: string | null },
-  ) =>
+  patchSubmission: (eventId: number, submissionId: number, data: SubmissionReview) =>
     apiFetch<{ ok: boolean; status: string }>(
       `/frenzy/events/${eventId}/submissions/${submissionId}`,
       { method: "PATCH", body: JSON.stringify(data) },

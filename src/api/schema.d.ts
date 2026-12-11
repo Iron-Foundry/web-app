@@ -2620,8 +2620,11 @@ export interface paths {
          * Patch Submission
          * @description Approve, reject, or reopen a submission. A rejection needs a note.
          *
-         *     A status change rescores the team. An approval is announced to the clan in
-         *     game, a rejection goes to the player alone, and both post to the feed webhook.
+         *     `tier`, `source_name` and `item_name` move an item submission to that card
+         *     item, such as a ClanSocket drop the intake matched to the wrong card. 422 when
+         *     the card has no such item. A status change or a move rescores the team. An
+         *     approval is announced to the clan in game, a rejection goes to the player
+         *     alone, and both post to the feed webhook.
          */
         patch: operations["patch_submission_frenzy_events__event_id__submissions__submission_id__patch"];
         trace?: never;
@@ -8062,12 +8065,22 @@ export interface components {
              */
             proof_urls: string[];
         };
-        /** SubmissionPatch */
+        /**
+         * SubmissionPatch
+         * @description A review decision. `tier`, `source_name` and `item_name` together move an
+         *     item submission to that card item; all three or none.
+         */
         SubmissionPatch: {
+            /** Item Name */
+            item_name?: string | null;
             /** Review Notes */
             review_notes?: string | null;
+            /** Source Name */
+            source_name?: string | null;
             /** Status */
             status: string;
+            /** Tier */
+            tier?: string | null;
         };
         /** SubmissionReviewBody */
         SubmissionReviewBody: {

@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { Check, Trash2, X } from "lucide-react";
+import { ArrowRightLeft, Check, Trash2, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDeleteSubmission, usePatchSubmission } from "@/hooks/useFrenzySubmissions";
 import { assetUrl } from "@/lib/assetUrl";
-import { payloadSummary, sourceLabel } from "@/lib/frenzySubmission";
+import type { CardEntry } from "@/lib/frenzyCardEntries";
+import { gameSource, payloadSummary, sourceLabel } from "@/lib/frenzySubmission";
 import { STATUS_COLORS } from "@/lib/frenzySubmissionStatus";
 import type { FrenzySubmission } from "@/types/frenzySubmission";
+import { FrenzySubmissionMove } from "./FrenzySubmissionMove";
 
 const COLUMNS = 9;
 
@@ -16,6 +18,7 @@ interface Props {
   eventId: number;
   sub: FrenzySubmission;
   teamName: string;
+  entries: CardEntry[];
 }
 
 function Proofs({ sub }: { sub: FrenzySubmission }): React.ReactElement {
@@ -31,16 +34,28 @@ function Proofs({ sub }: { sub: FrenzySubmission }): React.ReactElement {
   );
 }
 
-/** One staff table row: approve, reject with a note for the player, delete after a confirm. */
-export function FrenzySubmissionRow({ eventId, sub, teamName }: Props): React.ReactElement {
+/** One staff table row: approve, reject with a note, move an item to another card item, delete after a confirm. */
+export function FrenzySubmissionRow({ eventId, sub, teamName, entries }: Props): React.ReactElement {
   const patch = usePatchSubmission();
   const remove = useDeleteSubmission();
-  const [step, setStep] = useState<"none" | "rejecting" | "deleting">("none");
+  const [step, setStep] = useState<"none" | "rejecting" | "deleting" | "moving">("none");
   const [note, setNote] = useState("");
   const onError = (err: Error): void => { toast.error(err.message); };
+  const canMove = sub.submission_type === "item" && entries.length > 0;
 
   function review(status: "approved" | "rejected"): void {
     const data = status === "rejected" ? { status, review_notes: note.trim() } : { status };
+    patch.mutate({ eventId, submissionId: sub.id, data }, { onSuccess: () => setStep("none"), onError });
+  }
+
+  function move(entry: CardEntry, approve: boolean): void {
+    const data = {
+      status: approve ? "approved" : sub.status,
+      review_notes: sub.review_notes,
+      tier: entry.tier ?? "",
+      source_name: entry.source ?? "",
+      item_name: entry.name,
+    };
     patch.mutate({ eventId, submissionId: sub.id, data }, { onSuccess: () => setStep("none"), onError });
   }
 
@@ -56,6 +71,7 @@ export function FrenzySubmissionRow({ eventId, sub, teamName }: Props): React.Re
             {sourceLabel(sub.source)}
             {sub.auto_approved && <span className="ml-1 text-green-600">(auto)</span>}
           </span>
+          {gameSource(sub) && <span className="block text-xs text-muted-foreground">Game: {gameSource(sub)}</span>}
         </td>
         <td className="px-3 py-2"><Proofs sub={sub} /></td>
         <td className="px-3 py-2">
@@ -77,6 +93,11 @@ export function FrenzySubmissionRow({ eventId, sub, teamName }: Props): React.Re
                 <X className="h-4 w-4" />
               </Button>
             )}
+            {canMove && (
+              <Button size="icon" variant="ghost" className="h-7 w-7 text-muted-foreground hover:text-foreground" onClick={() => setStep("moving")} title="Move to another card item">
+                <ArrowRightLeft className="h-4 w-4" />
+              </Button>
+            )}
             <Button size="icon" variant="ghost" className="h-7 w-7 text-muted-foreground hover:text-destructive" onClick={() => setStep("deleting")} title="Delete">
               <Trash2 className="h-4 w-4" />
             </Button>
@@ -91,6 +112,13 @@ export function FrenzySubmissionRow({ eventId, sub, teamName }: Props): React.Re
               <Button size="sm" variant="destructive" disabled={!note.trim() || patch.isPending} onClick={() => review("rejected")}>Confirm reject</Button>
               <Button size="sm" variant="ghost" onClick={() => setStep("none")}>Cancel</Button>
             </div>
+          </td>
+        </tr>
+      )}
+      {step === "moving" && (
+        <tr className="border-b">
+          <td colSpan={COLUMNS} className="p-2">
+            <FrenzySubmissionMove entries={entries} pending={patch.isPending} onMove={move} onCancel={() => setStep("none")} />
           </td>
         </tr>
       )}

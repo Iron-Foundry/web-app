@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useSubmissions } from "@/hooks/useFrenzySubmissions";
 import { useSubmissionFilters, PAGE_SIZE } from "@/hooks/useSubmissionFilters";
+import type { CardEntry } from "@/lib/frenzyCardEntries";
 import type { FrenzySubmissionStatus } from "@/types/frenzySubmission";
 import { FrenzySubmissionFilterChips, FrenzySubmissionFilterPanel } from "./FrenzySubmissionFilters";
 import { FrenzySubmissionRow } from "./FrenzySubmissionRow";
@@ -11,6 +12,7 @@ import { FrenzySubmissionRow } from "./FrenzySubmissionRow";
 interface Props {
   eventId: number;
   teams: Array<{ id: number; name: string; slug: string }>;
+  items: CardEntry[];
 }
 
 const TABS: Array<{ status: FrenzySubmissionStatus | ""; label: string }> = [
@@ -22,7 +24,7 @@ const TABS: Array<{ status: FrenzySubmissionStatus | ""; label: string }> = [
 const HEADS = ["Player", "Team", "Type", "Details", "Source", "Proof", "Status", "Submitted"];
 
 /** The staff submission table: status tabs with counts, search, filters, proof and review. */
-export function FrenzySubmissionFeed({ eventId, teams }: Props): React.ReactElement {
+export function FrenzySubmissionFeed({ eventId, teams, items }: Props): React.ReactElement {
   const f = useSubmissionFilters();
   const [showFilters, setShowFilters] = useState(false);
   const { data, isLoading, isError } = useSubmissions(eventId, f.params);
@@ -87,7 +89,7 @@ export function FrenzySubmissionFeed({ eventId, teams }: Props): React.ReactElem
               </tr>
             </thead>
             <tbody>
-              {data.submissions.map((sub) => <FrenzySubmissionRow key={sub.id} eventId={eventId} sub={sub} teamName={teamName(sub.team_id)} />)}
+              {data.submissions.map((sub) => <FrenzySubmissionRow key={sub.id} eventId={eventId} sub={sub} teamName={teamName(sub.team_id)} entries={items} />)}
             </tbody>
           </table>
         </div>

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { frenzySubmissionsApi, type SubmissionFilters } from "@/api/frenzySubmissions";
+import { frenzySubmissionsApi, type SubmissionFilters, type SubmissionReview } from "@/api/frenzySubmissions";
 import { queryKeys } from "@/lib/queryKeys";
 
 export type { SubmissionFilters } from "@/api/frenzySubmissions";
@@ -31,7 +31,7 @@ export function usePatchSubmission() {
     }: {
       eventId: number;
       submissionId: number;
-      data: { status: string; review_notes?: string | null };
+      data: SubmissionReview;
     }) => frenzySubmissionsApi.patchSubmission(eventId, submissionId, data),
     onSuccess: (_result, { eventId }) => {
       qc.invalidateQueries({ queryKey: submissionLists(eventId) });

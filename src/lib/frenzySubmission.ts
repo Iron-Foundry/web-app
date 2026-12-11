@@ -33,6 +33,12 @@ export function claimParts(sub: Claim): { name: string; rest: string; detail: st
   return { name: String(p.name), rest: `: ${p.value}`, detail: kind };
 }
 
+/** The source the game named for a ClanSocket drop, or null for any other submission. */
+export function gameSource(sub: Claim & { source: string }): string | null {
+  const value = sub.payload.loot_source;
+  return sub.source === "clansocket" && typeof value === "string" && value ? value : null;
+}
+
 /** One line that names what a submission claims. */
 export function payloadSummary(sub: FrenzySubmission): string {
   const p = sub.payload as Record<string, unknown>;

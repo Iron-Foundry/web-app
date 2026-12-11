@@ -24,6 +24,9 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- A ClanSocket row in the frenzy staff submission table shows the source the game named, as "Game: Artio".
+- The frenzy card editor has a Game Sources field. It takes more names the game sends for the card's drops, separated by commas, such as Artio, Callisto.
+- An item row in the frenzy staff submission table has a Move button. It opens a search of the active card. Staff pick the right card item, then Move keeps the status, and Move and Approve approves it too. The team is rescored under the new item.
 - The game broadcast field on the frenzy staff page has a row of 23 colour swatches, from dark red to white, each named on hover. A swatch wraps the selected text in a game `<col>` tag, or puts an empty tag pair at the caret. A preview under the field shows the line in its colours. Clear Colours removes every tag. A colour that would take the line past 200 characters is refused.
 - The frenzy template editor's Multipliers tab has an Import JSON button. It reads a pasted or uploaded list of multipliers, an object with a `multipliers` list, or a whole template, and drops fields such as `unlocked`. A staff member then steps through each multiplier, edits it, and keeps or skips it. A source or item name that matches nothing on the template shows in yellow. The kept multipliers then replace the list, or update the ones with the same name and add the rest.
 

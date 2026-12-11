@@ -19,6 +19,8 @@ export interface FrenzySource {
   hovertext: string;
   icon_url: string;
   items: FrenzyItem[];
+  /** More names the game sends for this card's drops, such as `Artio` on a Callisto card. */
+  game_sources?: string[];
 }
 
 export interface FrenzyTierData {

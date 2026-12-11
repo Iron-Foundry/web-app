@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { cardState, isTypedCard, itemState, movedTier, orderedTiers } from "@/lib/frenzyCard";
+import { cardState, gameSourceList, isTypedCard, itemState, movedTier, orderedTiers } from "@/lib/frenzyCard";
 import type { FrenzyItem, FrenzySource } from "@/types/frenzyTemplate";
 
 function item(partial: Partial<FrenzyItem>): FrenzyItem {
@@ -27,6 +27,16 @@ describe("itemState", () => {
 
   test("no duplicate is full at the base count", () => {
     expect(itemState(item({ duplicate_required: 0 }), 1)).toBe("full");
+  });
+});
+
+describe("gameSourceList", () => {
+  test.each([
+    ["Artio, Callisto", ["Artio", "Callisto"]],
+    [" Artio ,, ", ["Artio"]],
+    ["", []],
+  ])("%p gives %p", (text, names) => {
+    expect(gameSourceList(text)).toEqual(names);
   });
 });
 

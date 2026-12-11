@@ -9,7 +9,7 @@ import { CardImagePicker } from "./CardImagePicker";
 import { CardNameField } from "./CardNameField";
 import { FrenzyItemRow } from "./FrenzyItemRow";
 import { useCollectionLogFetch } from "@/hooks/useOsrsClans";
-import { emptyItem } from "@/lib/frenzyCard";
+import { emptyItem, gameSourceList } from "@/lib/frenzyCard";
 import { collectionLogItems } from "@/lib/frenzyRate";
 import type { FrenzyItem, FrenzySource } from "@/types/frenzyTemplate";
 
@@ -38,6 +38,7 @@ interface Props {
 /** One card of a tier: a source or a typed group. Its name is free text and its image is picked apart. */
 export function CardEditor({ tierName, source, onUpdate, onRemove }: Props): React.ReactElement {
   const [picking, setPicking] = useState(false);
+  const [gameSources, setGameSources] = useState((source.game_sources ?? []).join(", "));
   const pickPage = usePageFill(source, onUpdate);
   const setItems = (items: FrenzyItem[]): void => onUpdate({ ...source, items });
   return (
@@ -57,6 +58,18 @@ export function CardEditor({ tierName, source, onUpdate, onRemove }: Props): Rea
           <div className="space-y-1">
             <Label className="text-xs text-muted-foreground">Hover text</Label>
             <Input value={source.hovertext} onChange={(e) => onUpdate({ ...source, hovertext: e.target.value })} placeholder="Description shown on hover" className="h-8 text-sm" />
+          </div>
+          <div className="space-y-1">
+            <Label className="text-xs text-muted-foreground">Game sources</Label>
+            <Input
+              value={gameSources}
+              onChange={(e) => {
+                setGameSources(e.target.value);
+                onUpdate({ ...source, game_sources: gameSourceList(e.target.value) });
+              }}
+              placeholder="More names the game sends for these drops, such as Artio, Callisto"
+              className="h-8 text-sm"
+            />
           </div>
         </div>
       </div>

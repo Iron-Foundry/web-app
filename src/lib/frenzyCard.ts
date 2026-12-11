@@ -39,6 +39,11 @@ export function emptyItem(): FrenzyItem {
   return { name: "", points: 0, required: 1, duplicate_required: 1, icon_url: null, drop_denom: null, kph: null };
 }
 
+/** The game source names typed into a card field: split on commas, trimmed, empty ones dropped. */
+export function gameSourceList(text: string): string[] {
+  return text.split(",").map((name) => name.trim()).filter(Boolean);
+}
+
 export function itemKey(tierName: string, cardName: string, itemName: string): string {
   return `${tierName}.${cardName}.${itemName}`;
 }
