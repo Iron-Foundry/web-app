@@ -6,6 +6,7 @@ import {
   DRAFT_RANK_FILTER,
   filterPool,
   gridRounds,
+  hasTeamsPlaying,
   isBeforeDraft,
   lockedCaptainIds,
   pickAt,
@@ -67,6 +68,18 @@ describe("backupListNote", () => {
     ["complete, on a team", complete, { team_id: 3 }, null],
   ])("%s gives %p", (_label, draft, mine, expected) => {
     expect(backupListNote(draft, mine)).toBe(expected);
+  });
+});
+
+describe("hasTeamsPlaying", () => {
+  const complete = { ...view([]), state: "complete" as const };
+  test.each([
+    ["signups open, no draft", true, null, false],
+    ["signups open, picking", true, view([]), false],
+    ["signups open, draft complete", true, complete, true],
+    ["signups closed, no draft", false, null, true],
+  ])("%s gives %p", (_label, signupsOpen, draft, expected) => {
+    expect(hasTeamsPlaying(signupsOpen, draft)).toBe(expected);
   });
 });
 

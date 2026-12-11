@@ -12,7 +12,7 @@ import { FrenzyEventCharts } from "@/components/frenzy/FrenzyEventCharts";
 import { FrenzyLeaderboard } from "@/components/frenzy/FrenzyLeaderboard";
 import { FrenzyEventBoard } from "@/components/frenzy/FrenzyEventBoard";
 import { FrenzySignupsPanel } from "@/components/frenzy/FrenzySignupsPanel";
-import { isBeforeDraft } from "@/lib/frenzyDraft";
+import { hasTeamsPlaying, isBeforeDraft } from "@/lib/frenzyDraft";
 import { FrenzySignup } from "@/components/frenzy/FrenzySignup";
 import { Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -47,6 +47,7 @@ function FrenzyPage() {
   const { data: draft } = useFrenzyDraft(activeEvent?.id);
 
   const canManage = hasPermission("frenzy.admin", "edit", effectiveRoles);
+  const playing = activeEvent ? hasTeamsPlaying(activeEvent.signups_open, draft) : false;
 
   const daysLeft =
     activeEvent?.ends_at
@@ -80,7 +81,7 @@ function FrenzyPage() {
             )}
             <div className="flex items-center gap-2">
               {user && activeEvent && <FrenzySignup event={activeEvent} draft={draft} />}
-              {activeEvent && !activeEvent.signups_open && (
+              {playing && (
                 <Button asChild size="sm" variant="outline">
                   <Link to="/activities/frenzy/board">Board</Link>
                 </Button>
@@ -106,10 +107,10 @@ function FrenzyPage() {
         <p className="text-sm text-muted-foreground">No active event right now. Check back later!</p>
       )}
       {activeEvent && isBeforeDraft(draft) && <FrenzySignupsPanel />}
-      {activeEvent?.signups_open && <FrenzyEventBoard />}
-      {activeEvent && !activeEvent.signups_open && <FrenzyStandings teams={activeEvent.teams} />}
-      {activeEvent && !activeEvent.signups_open && <FrenzyEventCharts />}
-      {!activeEvent?.signups_open && <FrenzyLeaderboard />}
+      {activeEvent && !playing && <FrenzyEventBoard />}
+      {activeEvent && playing && <FrenzyStandings teams={activeEvent.teams} />}
+      {playing && <FrenzyEventCharts />}
+      {(playing || !activeEvent) && <FrenzyLeaderboard />}
     </div>
   );
 }

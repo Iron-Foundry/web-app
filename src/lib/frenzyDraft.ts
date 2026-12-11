@@ -16,6 +16,11 @@ export function isBeforeDraft(draft: DraftView | null | undefined): boolean {
   return draft === null || draft.state === "setup" || draft.state === "drawn";
 }
 
+/** True once teams play: signups are closed, or the draft is complete and signups stay open for the backup list. */
+export function hasTeamsPlaying(signupsOpen: boolean, draft: DraftView | null | undefined): boolean {
+  return !signupsOpen || draft?.state === "complete";
+}
+
 /** The signup field's backup list line once the draft is complete; null before it and once placed on a team. */
 export function backupListNote(draft: DraftView | null | undefined, mine: { team_id: number | null } | null): string | null {
   if (draft?.state !== "complete") return null;

@@ -14,6 +14,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The frenzy page shows the standings, the charts, the leaderboard and the Board link once the draft is complete, also while signups stay open for the backup list. The standings link to each team page, where a player finds the Submit buttons.
 - The multiplier import box keeps a fixed height and scrolls inside, and the dialog scrolls when it is taller than the screen. A long pasted list no longer pushes the Review button off the screen.
 - A frenzy multiplier unlocks when the team holds one of each required item, on any card. The team page looks up the item names across the `tier.source.item` progress keys, so the multiplier panel, the card factors and the score preview count the items a team holds. One copy is enough, whatever count the card asks for.
 
