@@ -46,6 +46,7 @@ export const frenzyApi = {
       starts_at?: string | null;
       ends_at?: string | null;
       rules?: string;
+      feed_webhook_url?: string;
     },
   ) =>
     apiFetch<{ ok: boolean }>(`/frenzy/events/${id}`, {

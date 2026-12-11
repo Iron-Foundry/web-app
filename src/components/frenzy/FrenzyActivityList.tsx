@@ -1,5 +1,6 @@
 import { calcTierEntryPoints, getTiersCompleted } from "@/lib/frenzy";
 import type { FrenzyActivity } from "@/types/frenzyTemplate";
+import { SubmitEntryButton } from "./submit/FrenzySubmitEntry";
 
 interface Props {
   activities: FrenzyActivity[];
@@ -36,7 +37,8 @@ export function FrenzyActivityList({ activities, activityProgress }: Props) {
         return (
           <div key={act.name} className="rounded-lg border bg-card p-4 space-y-3">
             <div className="flex items-start justify-between gap-2">
-              <span className="font-medium text-sm leading-tight">{act.name}</span>
+              <span className="flex-1 font-medium text-sm leading-tight">{act.name}</span>
+              <SubmitEntryButton entry={{ kind: "activity", name: act.name, tier: null, source: null, icon: null, unit: act.unit }} />
               <div className="text-right shrink-0">
                 {pts > 0 ? (
                   <p className="text-sm font-semibold text-green-500">+{Math.floor(pts)}</p>

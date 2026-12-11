@@ -38,7 +38,7 @@ export function useSubmissionFilters(): SubmissionFilterState {
   const [search, setSearch] = useState("");
   const [playerRsn, setPlayerRsn] = useState("");
   const [teamFilter, setTeamFilter] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("pending");
   const [typeFilter, setTypeFilter] = useState("");
   const [sourceFilter, setSourceFilter] = useState("");
   const [autoApprovedFilter, setAutoApprovedFilter] = useState("");
@@ -68,7 +68,6 @@ export function useSubmissionFilters(): SubmissionFilterState {
 
   const activeFilterCount = [
     teamFilter,
-    statusFilter,
     typeFilter,
     sourceFilter,
     autoApprovedFilter,
@@ -83,7 +82,6 @@ export function useSubmissionFilters(): SubmissionFilterState {
 
   function clearAllFilters() {
     setTeamFilter("");
-    setStatusFilter("");
     setTypeFilter("");
     setSourceFilter("");
     setAutoApprovedFilter("");

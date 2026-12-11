@@ -3,6 +3,7 @@ import { STATE_TEXT, cardState, isTypedCard, itemKey, itemState } from "@/lib/fr
 import { roundHalfUp } from "@/lib/frenzyPoints";
 import { FrenzyItemList } from "./FrenzyItemList";
 import { FrenzyRatePopover } from "./FrenzyRatePopover";
+import { SubmitEntryButton } from "./submit/FrenzySubmitEntry";
 import type { FrenzyItem, FrenzySource } from "@/types/frenzyTemplate";
 
 interface Props {
@@ -37,7 +38,7 @@ function Pips({ total, filled }: { total: number; filled: number }): React.React
   );
 }
 
-function ItemRow({ item, obtained }: { item: FrenzyItem; obtained: number }): React.ReactElement {
+function ItemRow({ item, obtained, tierName, sourceName }: { item: FrenzyItem; obtained: number; tierName: string; sourceName: string }): React.ReactElement {
   const state = itemState(item, obtained);
   const earned = calcItemPoints(item, obtained);
   return (
@@ -48,6 +49,7 @@ function ItemRow({ item, obtained }: { item: FrenzyItem; obtained: number }): Re
       <span className={`w-12 text-right text-xs font-semibold tabular-nums ${earned > 0 ? STATE_TEXT[state] : "text-muted-foreground"}`}>
         +{earned > 0 ? earned : item.points}
       </span>
+      <SubmitEntryButton entry={{ kind: "item", name: item.name, tier: tierName, source: sourceName, icon: item.icon_url, unit: null }} />
     </li>
   );
 }
@@ -81,7 +83,7 @@ export function FrenzySourceCard({ tierName, source, itemProgress, factor }: Pro
       </div>
       <FrenzyItemList count={source.items.length}>
         {source.items.map((item) => (
-          <ItemRow key={item.name} item={item} obtained={obtained(item)} />
+          <ItemRow key={item.name} item={item} obtained={obtained(item)} tierName={tierName} sourceName={source.name} />
         ))}
       </FrenzyItemList>
     </article>

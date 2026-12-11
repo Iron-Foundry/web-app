@@ -1995,6 +1995,33 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frenzy/clansocket/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a ClanSocket batch from OSRSClans
+         * @description Store each drop of a signed OSRSClans batch as a frenzy item submission.
+         *
+         *     A drop whose item and source match a card is approved when the event trusts
+         *     `clansocket`. A drop whose item matches a card under another source waits
+         *     for staff review. A retried delivery adds nothing. Each event that gains a
+         *     submission redraws its Discord standings card and posts to its feed webhook.
+         *     An approved drop is announced to the clan in game, and a held one goes to
+         *     the player alone.
+         */
+        post: operations["take_clansocket_batch_frenzy_clansocket_batches_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frenzy/discord/commands": {
         parameters: {
             query?: never;
@@ -2065,7 +2092,7 @@ export interface paths {
         head?: never;
         /**
          * Patch Event
-         * @description Update an event's schedule, settings, rules, or linked WOM competition.
+         * @description Update an event's schedule, settings, rules, feed webhook, or WOM competition.
          */
         patch: operations["patch_event_frenzy_events__event_id__patch"];
         trace?: never;
@@ -2379,6 +2406,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frenzy/events/{event_id}/my-submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List My Submissions
+         * @description The caller's own submissions for the event, newest first.
+         */
+        get: operations["list_my_submissions_frenzy_events__event_id__my_submissions_get"];
+        put?: never;
+        /**
+         * Create My Submission
+         * @description Submit a card entry for the caller's own team. It waits for review unless the event trusts `web`.
+         */
+        post: operations["create_my_submission_frenzy_events__event_id__my_submissions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/my-submissions/{submission_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Withdraw My Submission
+         * @description Withdraw one of the caller's own submissions while it waits for review.
+         */
+        delete: operations["withdraw_my_submission_frenzy_events__event_id__my_submissions__submission_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frenzy/events/{event_id}/signup": {
         parameters: {
             query?: never;
@@ -2486,12 +2557,14 @@ export interface paths {
         /**
          * List Submissions
          * @description List an event's task submissions, filtered by team or review status.
+         *
+         *     `status_counts` counts the whole event by status, whatever the filters.
          */
         get: operations["list_submissions_frenzy_events__event_id__submissions_get"];
         put?: never;
         /**
          * Create Submission
-         * @description Submit a completed task with its proof for review.
+         * @description Add a submission for an entry on the event's card, for review or approved.
          */
         post: operations["create_submission_frenzy_events__event_id__submissions_post"];
         delete?: never;
@@ -2519,7 +2592,10 @@ export interface paths {
         head?: never;
         /**
          * Patch Submission
-         * @description Approve, reject, or amend a submission. Rescores the team.
+         * @description Approve, reject, or reopen a submission. A rejection needs a note.
+         *
+         *     A status change rescores the team. An approval is announced to the clan in
+         *     game, a rejection goes to the player alone, and both post to the feed webhook.
          */
         patch: operations["patch_submission_frenzy_events__event_id__submissions__submission_id__patch"];
         trace?: never;
@@ -5974,6 +6050,16 @@ export interface components {
             tracks_played: number;
         };
         /**
+         * ClansocketBatchOut
+         * @description What one ClanSocket batch added.
+         */
+        ClansocketBatchOut: {
+            /** Duplicate */
+            duplicate: boolean;
+            /** Submissions */
+            submissions: number;
+        };
+        /**
          * CollectionLogPage
          * @description One collection log page and the count of drop sources that fill it.
          */
@@ -7047,6 +7133,71 @@ export interface components {
             timezone: string | null;
             /** Wants Captain */
             wants_captain: boolean;
+        };
+        /**
+         * MySubmissionBody
+         * @description One card entry a player claims for their team, with at least one proof image.
+         *
+         *     An item names `tier`, `source_name` and `item_name`, with `quantity` and an
+         *     optional `kc`. An activity or a milestone names `name` and `value`.
+         */
+        MySubmissionBody: {
+            /** Item Name */
+            item_name?: string | null;
+            /** Kc */
+            kc?: number | null;
+            /** Name */
+            name?: string | null;
+            /** Proof Asset Ids */
+            proof_asset_ids: string[];
+            /**
+             * Quantity
+             * @default 1
+             */
+            quantity: number;
+            /** Source Name */
+            source_name?: string | null;
+            /**
+             * Submission Type
+             * @enum {string}
+             */
+            submission_type: "item" | "activity" | "milestone";
+            /** Tier */
+            tier?: string | null;
+            /** Value */
+            value?: number | null;
+        };
+        /**
+         * MySubmissionOut
+         * @description One of the player's own submissions, as the team page shows it.
+         */
+        MySubmissionOut: {
+            /** Id */
+            id: number;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            };
+            /** Proof Urls */
+            proof_urls: string[];
+            /** Review Notes */
+            review_notes: string | null;
+            /** Source */
+            source: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected";
+            /** Submission Type */
+            submission_type: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            /** Team Id */
+            team_id: number;
         };
         /** NameChangesSection */
         NameChangesSection: {
@@ -8278,6 +8429,11 @@ export interface components {
         app__routers__frenzy__schemas__EventPatch: {
             /** Ends At */
             ends_at?: string | null;
+            /**
+             * Feed Webhook Url
+             * @description A Discord webhook address for the submission feed. Empty clears it.
+             */
+            feed_webhook_url?: string | null;
             /** Leaderboard Metrics */
             leaderboard_metrics?: string[] | null;
             /** Name */
@@ -13130,6 +13286,53 @@ export interface operations {
             };
         };
     };
+    take_clansocket_batch_frenzy_clansocket_batches_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    events: unknown[];
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClansocketBatchOut"];
+                };
+            };
+            /** @description The batch has no `X-OSRSClans-Delivery` header. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `X-OSRSClans-Signature` does not match the destination secret, or `X-OSRSClans-Timestamp` is more than five minutes old. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The body is not a ClanSocket batch. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_resync_commands_frenzy_discord_commands_get: {
         parameters: {
             query?: never;
@@ -13852,6 +14055,102 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SubCandidate"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_my_submissions_frenzy_events__event_id__my_submissions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MySubmissionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_my_submission_frenzy_events__event_id__my_submissions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MySubmissionBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MySubmissionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_my_submission_frenzy_events__event_id__my_submissions__submission_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+                submission_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

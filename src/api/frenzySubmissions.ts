@@ -1,5 +1,10 @@
 import { apiFetch } from "@/api/client";
-import type { FrenzySubmissionCreate, FrenzySubmissionList } from "@/types/frenzySubmission";
+import type {
+  FrenzySubmissionCreate,
+  FrenzySubmissionList,
+  MySubmission,
+  MySubmissionBody,
+} from "@/types/frenzySubmission";
 
 export interface SubmissionFilters {
   team_id?: number;
@@ -46,4 +51,12 @@ export const frenzySubmissionsApi = {
       `/frenzy/events/${eventId}/submissions/${submissionId}`,
       { method: "DELETE" },
     ),
+  listMine: (eventId: number) => apiFetch<MySubmission[]>(`/frenzy/events/${eventId}/my-submissions`),
+  createMine: (eventId: number, data: MySubmissionBody) =>
+    apiFetch<MySubmission>(`/frenzy/events/${eventId}/my-submissions`, {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  withdrawMine: (eventId: number, submissionId: number) =>
+    apiFetch<void>(`/frenzy/events/${eventId}/my-submissions/${submissionId}`, { method: "DELETE" }),
 };

@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { toast } from "sonner";
 import { X, ImagePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { API_URL, getAuthHeaders } from "@/context/AuthContext";
@@ -17,22 +18,21 @@ export function AttachmentUploader({ attachments, onChange, disabled }: Attachme
   async function handleFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
     const toUpload = Array.from(files).slice(0, 5 - attachments.length);
+    let uploaded = attachments;
     for (const file of toUpload) {
       const form = new FormData();
       form.append("file", file);
-      try {
-        const res = await fetch(`${API_URL}/feedback/upload-attachment`, {
-          method: "POST",
-          headers: getAuthHeaders(),
-          body: form,
-        });
-        if (res.ok) {
-          const asset = await res.json() as FeedbackAttachment;
-          onChange([...attachments, asset]);
-        }
-      } catch {
-        // silent - individual upload failures don't block submission
+      const res = await fetch(`${API_URL}/feedback/upload-attachment`, {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: form,
+      }).catch(() => null);
+      if (!res?.ok) {
+        toast.error(`${file.name} did not upload.`);
+        continue;
       }
+      uploaded = [...uploaded, (await res.json()) as FeedbackAttachment];
+      onChange(uploaded);
     }
   }
 

@@ -4,6 +4,7 @@ import { rootRoute } from "../__root";
 import { Button } from "@/components/ui/button";
 import { FrenzyTeamHeader } from "@/components/frenzy/FrenzyTeamHeader";
 import { FrenzyTeamSections } from "@/components/frenzy/FrenzyTeamSections";
+import { FrenzyTeamSubmit } from "@/components/frenzy/submit/FrenzyTeamSubmit";
 import { useActiveEvent, useTeamDetail } from "@/hooks/useFrenzy";
 
 export const frenzyTeamRoute = createRoute({
@@ -18,6 +19,8 @@ function FrenzyTeamPage(): React.ReactElement {
   const { data: activeEvent } = useActiveEvent();
   const ranked = [...(activeEvent?.teams ?? [])].sort((a, b) => b.total_points - a.total_points);
   const index = ranked.findIndex((t) => t.slug === teamSlug);
+  const ownTeamId = activeEvent?.my_signup?.team_id ?? null;
+  const isOwnTeam = ownTeamId !== null && ranked.some((t) => t.id === ownTeamId && t.slug === teamSlug);
 
   return (
     <div className="mx-auto max-w-6xl w-full space-y-4 py-6 px-4">
@@ -34,7 +37,13 @@ function FrenzyTeamPage(): React.ReactElement {
       {detail && (
         <>
           <FrenzyTeamHeader detail={detail} place={index >= 0 ? index + 1 : null} teamCount={ranked.length} />
-          <FrenzyTeamSections detail={detail} teamSlug={teamSlug} />
+          {isOwnTeam && activeEvent ? (
+            <FrenzyTeamSubmit eventId={activeEvent.id} teamName={detail.name} board={detail.template}>
+              <FrenzyTeamSections detail={detail} teamSlug={teamSlug} />
+            </FrenzyTeamSubmit>
+          ) : (
+            <FrenzyTeamSections detail={detail} teamSlug={teamSlug} />
+          )}
         </>
       )}
     </div>

@@ -16,8 +16,14 @@ component. Entries land under Unreleased until then.
 
 - The frenzy Discord Channels card waits up to five minutes for a setup, and until every team has its channels. It stopped after 30 seconds, before a rate-limited setup reported back.
 - The frenzy staff event editor shows the start and end times in the browser's time zone. The boxes showed UTC after a save and reopen.
+- The frenzy staff submission table refreshes after an approve, a reject or a delete.
+- An image upload that fails shows an error, and several images picked at once all upload.
 
 ### Added
+
+- A signed-up player submits for their own frenzy team on the team page: a panel searches the card, and each item, activity and milestone has a Submit button that opens a dialog. Each submission needs at least one proof image. Your submissions lists the player's own submissions with the status and the staff note, and a pending one can be withdrawn.
+- The frenzy staff submission table opens on Pending, with a count for each status, a Proof column, a note for the player on each rejection, and a confirm before delete.
+- The frenzy staff event page has a Submission feed webhook field.
 
 - The frenzy staff event page has a Rules field and a Discord Channels card. The card creates, re-syncs and tears down the event's Discord categories, roles and channels, and shows how many teams have channels.
 - The frenzy submission feed labels ClanSocket submissions and can filter by them.

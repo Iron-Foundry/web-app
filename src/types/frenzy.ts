@@ -83,6 +83,7 @@ export interface FrenzyEventDetail extends FrenzyEventSummary {
   leaderboard_metrics: string[];
   trusted_sources: string[];
   rules: string | null;
+  feed_webhook_url: string | null;
   teams: Array<{ id: number; name: string; slug: string; icon_url: string | null; sort_order: number; participants: string[] }>;
 }
 

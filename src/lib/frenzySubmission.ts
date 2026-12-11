@@ -17,6 +17,22 @@ export function sourceLabel(source: string): string {
   return (SOURCE_LABELS as Record<string, string>)[source] ?? source;
 }
 
+interface Claim {
+  submission_type: string;
+  payload: Record<string, unknown>;
+}
+
+/** The claimed name, the rest (` from Zulrah` or `: 85`), and the detail (`Tier 2 · x1 · KC 312`). */
+export function claimParts(sub: Claim): { name: string; rest: string; detail: string } {
+  const p = sub.payload;
+  if (sub.submission_type === "item") {
+    const kc = p.kc != null ? ` · KC ${p.kc}` : "";
+    return { name: String(p.item_name), rest: ` from ${p.source_name}`, detail: `${p.tier} · x${p.quantity ?? 1}${kc}` };
+  }
+  const kind = sub.submission_type === "activity" ? "Activity" : "Milestone";
+  return { name: String(p.name), rest: `: ${p.value}`, detail: kind };
+}
+
 /** One line that names what a submission claims. */
 export function payloadSummary(sub: FrenzySubmission): string {
   const p = sub.payload as Record<string, unknown>;

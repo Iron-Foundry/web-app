@@ -6,6 +6,11 @@ export type { SubmissionFilters } from "@/api/frenzySubmissions";
 
 const STALE_5M = 1000 * 60 * 5;
 
+/** Every cached list of the event, whatever its filters: the prefix of each list key. */
+function submissionLists(eventId: number): readonly unknown[] {
+  return queryKeys.frenzy.submissions(eventId).slice(0, 3);
+}
+
 export function useSubmissions(eventId: number, params?: SubmissionFilters) {
   const paramsKey = JSON.stringify(params ?? {});
   return useQuery({
@@ -29,9 +34,8 @@ export function usePatchSubmission() {
       data: { status: string; review_notes?: string | null };
     }) => frenzySubmissionsApi.patchSubmission(eventId, submissionId, data),
     onSuccess: (_result, { eventId }) => {
-      qc.invalidateQueries({ queryKey: queryKeys.frenzy.submissions(eventId) });
+      qc.invalidateQueries({ queryKey: submissionLists(eventId) });
       qc.invalidateQueries({ queryKey: queryKeys.frenzy.active() });
-      qc.invalidateQueries({ queryKey: ["frenzy", "active"] });
     },
   });
 }
@@ -47,7 +51,7 @@ export function useDeleteSubmission() {
       submissionId: number;
     }) => frenzySubmissionsApi.deleteSubmission(eventId, submissionId),
     onSuccess: (_result, { eventId }) => {
-      qc.invalidateQueries({ queryKey: queryKeys.frenzy.submissions(eventId) });
+      qc.invalidateQueries({ queryKey: submissionLists(eventId) });
       qc.invalidateQueries({ queryKey: queryKeys.frenzy.active() });
     },
   });

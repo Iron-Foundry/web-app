@@ -1,3 +1,8 @@
+import type { components } from "@/api/schema";
+
+export type MySubmission = components["schemas"]["MySubmissionOut"];
+export type MySubmissionBody = components["schemas"]["MySubmissionBody"];
+
 export type FrenzySubmissionSource = "trackscape" | "discord_ocr" | "discord_manual" | "web" | "clansocket";
 export type FrenzySubmissionType = "item" | "activity" | "milestone";
 export type FrenzySubmissionStatus = "pending" | "approved" | "rejected";
@@ -17,6 +22,7 @@ export interface FrenzySubmission {
   source: FrenzySubmissionSource;
   submission_type: FrenzySubmissionType;
   payload: Record<string, unknown>;
+  proof_urls: string[];
   status: FrenzySubmissionStatus;
   auto_approved: boolean;
   reviewed_by: FrenzySubmissionReviewer | null;
@@ -28,6 +34,7 @@ export interface FrenzySubmission {
 
 export interface FrenzySubmissionList {
   total: number;
+  status_counts: Record<FrenzySubmissionStatus, number>;
   limit: number;
   offset: number;
   submissions: FrenzySubmission[];
