@@ -2421,7 +2421,10 @@ export interface paths {
         put?: never;
         /**
          * Create My Submission
-         * @description Submit a card entry for the caller's own team. It waits for review unless the event trusts `web`.
+         * @description Submit a card entry for the caller's own team while the event runs.
+         *
+         *     409 when the event is inactive or outside its start and end. The submission
+         *     waits for review unless the event trusts `web`.
          */
         post: operations["create_my_submission_frenzy_events__event_id__my_submissions_post"];
         delete?: never;
