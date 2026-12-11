@@ -70,7 +70,7 @@ export function MultiplierImportDialog({ open, onOpenChange, current, names, onI
   const step = review && review.index < review.items.length ? review.index : null;
   return (
     <Dialog open={open} onOpenChange={(o) => (o ? onOpenChange(true) : close())}>
-      <DialogContent className="sm:max-w-2xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Import multipliers</DialogTitle>
           <DialogDescription>
@@ -79,7 +79,12 @@ export function MultiplierImportDialog({ open, onOpenChange, current, names, onI
         </DialogHeader>
         {!review && (
           <div className="space-y-3">
-            <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={12} className="font-mono text-xs" />
+            <Textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              rows={12}
+              className="field-sizing-fixed h-64 resize-none overflow-y-auto font-mono text-xs"
+            />
             <input
               ref={fileRef}
               type="file"
