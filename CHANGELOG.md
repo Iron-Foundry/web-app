@@ -24,6 +24,7 @@ component. Entries land under Unreleased until then.
 - A signed-up player submits for their own frenzy team on the team page: a panel searches the card, and each item, activity and milestone has a Submit button that opens a dialog. Each submission needs at least one proof image. Your submissions lists the player's own submissions with the status and the staff note, and a pending one can be withdrawn.
 - The frenzy staff submission table opens on Pending, with a count for each status, a Proof column, a note for the player on each rejection, and a confirm before delete.
 - The frenzy staff event page has a Submission feed webhook field.
+- The PVM Frenzy staff page has a Game broadcast field that shows a message, up to 200 characters, in the game chat of every clan member online with ClanSocket.
 
 - The frenzy staff event page has a Rules field and a Discord Channels card. The card creates, re-syncs and tears down the event's Discord categories, roles and channels, and shows how many teams have channels.
 - The frenzy submission feed labels ClanSocket submissions and can filter by them.

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { registerPage } from "@/lib/permissions";
 import { TemplateList } from "@/components/frenzy/admin/TemplateList";
 import { EventList } from "@/components/frenzy/admin/EventEditor";
+import { FrenzyBroadcastField } from "@/components/frenzy/admin/FrenzyBroadcastField";
 import { FrenzySubmissionFeed } from "@/components/frenzy/admin/FrenzySubmissionFeed";
 import { useActiveEvent } from "@/hooks/useFrenzy";
 import { useEvent, useEvents } from "@/hooks/useFrenzyEvents";
@@ -55,6 +56,8 @@ export function StaffFrenzyPage() {
         <h1 className="text-2xl font-semibold">PVM Frenzy</h1>
         <p className="text-sm text-muted-foreground">Manage scoring templates and event instances.</p>
       </div>
+
+      <FrenzyBroadcastField />
 
       <div className="flex gap-2 border-b pb-0">
         {(["templates", "events", "submissions"] as Tab[]).map((t) => (

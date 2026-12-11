@@ -53,6 +53,11 @@ export const frenzyApi = {
       method: "PATCH",
       body: JSON.stringify(data),
     }),
+  sendBroadcast: (message: string) =>
+    apiFetch<{ delivered: number }>("/frenzy/broadcasts", {
+      method: "POST",
+      body: JSON.stringify({ message }),
+    }),
   deleteEvent: (id: number) =>
     apiFetch<{ ok: boolean }>(`/frenzy/events/${id}`, { method: "DELETE" }),
   activateEvent: (id: number) =>

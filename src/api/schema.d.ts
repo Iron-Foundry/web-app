@@ -1995,6 +1995,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frenzy/broadcasts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Broadcast
+         * @description Show a message in the game chat of every clan member online with ClanSocket.
+         *
+         *     502 when OSRSClans refuses the message or cannot be reached.
+         */
+        post: operations["send_broadcast_frenzy_broadcasts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frenzy/clansocket/batches": {
         parameters: {
             query?: never;
@@ -5951,6 +5973,14 @@ export interface components {
              */
             type: "bonus_penalty";
         };
+        /**
+         * BroadcastBody
+         * @description The words to show, as written.
+         */
+        BroadcastBody: {
+            /** Message */
+            message: string;
+        };
         /** BroadcastFeatureConfig */
         BroadcastFeatureConfig: {
             /**
@@ -5958,6 +5988,14 @@ export interface components {
              * @default
              */
             role_id: string;
+        };
+        /**
+         * BroadcastOut
+         * @description How many plugins showed the message. 0 means nobody was online with ClanSocket.
+         */
+        BroadcastOut: {
+            /** Delivered */
+            delivered: number;
         };
         /** ChannelEntry */
         ChannelEntry: {
@@ -13276,6 +13314,39 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_broadcast_frenzy_broadcasts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BroadcastBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BroadcastOut"];
                 };
             };
             /** @description Validation Error */
