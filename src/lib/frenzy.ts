@@ -19,27 +19,15 @@ export function buildTeamColors(teamNames: string[]): Record<string, string> {
   );
 }
 
+/** Each copy up to `required` scores the item's points, and each next copy up to `duplicate_required` scores half. */
 export function calcItemPoints(item: FrenzyItem, obtained: number): number {
-  let pts = 0;
   const required = item.required ?? 1;
   const dupRequired = item.duplicate_required ?? 1;
   const basePoints = roundHalfUp(item.points);
   const dupPoints = roundHalfUp(basePoints / 2);
-
-  if (obtained >= required) {
-    pts += basePoints;
-  } else if (required === 2 && obtained === 1) {
-    pts += roundHalfUp(basePoints / 2);
-  }
-
-  const beyond = obtained - required;
-  if (beyond >= dupRequired) {
-    pts += dupPoints;
-  } else if (dupRequired === 2 && beyond === 1) {
-    pts += roundHalfUp(dupPoints / 2);
-  }
-
-  return pts;
+  const baseCopies = Math.min(obtained, required);
+  const dupCopies = Math.min(Math.max(0, obtained - required), Math.max(0, dupRequired));
+  return baseCopies * basePoints + dupCopies * dupPoints;
 }
 
 export function calcTierEntryPoints(

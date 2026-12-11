@@ -12,6 +12,10 @@ component. Entries land under Unreleased until then.
 
 ## [Unreleased]
 
+### Changed
+
+- The frenzy team page scores each copy of an item up to its Required count at the item's points, and each next copy up to its Dup required count at half. The card points and the score preview match the API.
+
 ### Fixed
 
 - The frenzy page shows the standings, the charts, the leaderboard and the Board link once the draft is complete, also while signups stay open for the backup list. The standings link to each team page, where a player finds the Submit buttons.
