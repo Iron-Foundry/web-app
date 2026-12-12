@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
+import { useWomTracked } from "@/hooks/useWomTracked";
 import { cardEntries, type CardEntry } from "@/lib/frenzyCardEntries";
+import { isWomTracked } from "@/lib/frenzyWomTracked";
 import type { FrenzyBoard } from "@/types/frenzy";
 import { FrenzyMySubmissions } from "./FrenzyMySubmissions";
 import { SubmitEntryContext } from "./FrenzySubmitEntry";
@@ -13,9 +15,16 @@ interface Props {
   children: React.ReactNode;
 }
 
-/** The submit panel and Your submissions on the player's own team page, and Submit on each card row. */
+/**
+ * The submit panel and Your submissions on the player's own team page, and Submit on each card row.
+ * The panel's search leaves out activities and milestones Wise Old Man tracks, which take no submission.
+ */
 export function FrenzyTeamSubmit({ eventId, teamName, board, children }: Props): React.ReactElement {
-  const entries = useMemo(() => cardEntries(board), [board]);
+  const tracked = useWomTracked();
+  const entries = useMemo(
+    () => cardEntries(board).filter((e) => e.kind === "item" || !isWomTracked(e.name, tracked)),
+    [board, tracked],
+  );
   const [open, setOpen] = useState<CardEntry | null>(null);
   return (
     <SubmitEntryContext.Provider value={setOpen}>

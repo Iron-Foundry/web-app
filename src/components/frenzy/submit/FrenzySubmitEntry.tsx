@@ -1,6 +1,8 @@
 import { createContext, useContext } from "react";
 import { Button } from "@/components/ui/button";
+import { useWomTracked } from "@/hooks/useWomTracked";
 import type { CardEntry } from "@/lib/frenzyCardEntries";
+import { isWomTracked } from "@/lib/frenzyWomTracked";
 
 /** Opens the submit dialog for an entry. Null where the viewer cannot submit, so no button shows. */
 export const SubmitEntryContext = createContext<((entry: CardEntry) => void) | null>(null);
@@ -14,6 +16,18 @@ export function SubmitEntryButton({ entry }: { entry: CardEntry }): React.ReactE
       Submit
     </Button>
   );
+}
+
+/**
+ * The Submit button of an activity or milestone, or a Wise Old Man label for one WOM tracks.
+ * Shown on the viewer's own team page only.
+ */
+export function TierEntryAction({ entry }: { entry: CardEntry }): React.ReactElement | null {
+  const open = useContext(SubmitEntryContext);
+  const tracked = useWomTracked();
+  if (!open) return null;
+  if (isWomTracked(entry.name, tracked)) return <span className="text-xs text-muted-foreground">Wise Old Man</span>;
+  return <SubmitEntryButton entry={entry} />;
 }
 
 /** An entry's item image, or an empty square for an entry with none. */

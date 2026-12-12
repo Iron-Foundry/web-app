@@ -1,6 +1,7 @@
 import { calcTierEntryPoints, getTiersCompleted } from "@/lib/frenzy";
 import type { FrenzyMilestone } from "@/types/frenzyTemplate";
-import { SubmitEntryButton } from "./submit/FrenzySubmitEntry";
+import { FrenzyTierPoints } from "./FrenzyTierPoints";
+import { TierEntryAction } from "./submit/FrenzySubmitEntry";
 
 interface Props {
   category: string;
@@ -43,7 +44,7 @@ export function FrenzyMilestoneGroup({ category, milestones, milestoneProgress }
           <div key={m.name} className="rounded-lg border bg-card p-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="flex-1 text-sm font-medium">{m.name}</span>
-              <SubmitEntryButton entry={{ kind: "milestone", name: m.name, tier: null, source: null, icon: null, unit: m.unit }} />
+              <TierEntryAction entry={{ kind: "milestone", name: m.name, tier: null, source: null, icon: null, unit: m.unit }} />
               {pts > 0 ? (
                 <span className="text-sm font-semibold text-green-500">+{Math.floor(pts)}</span>
               ) : (
@@ -79,6 +80,7 @@ export function FrenzyMilestoneGroup({ category, milestones, milestoneProgress }
               </span>
               <span>{m.tier4.toLocaleString()}</span>
             </div>
+            <FrenzyTierPoints entry={m} current={current} />
           </div>
         );
       })}

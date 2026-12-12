@@ -27,6 +27,12 @@ export function Section({ id, title, aside, children }: { id: string; title: str
   );
 }
 
+/** The grid columns that give the milestone groups present the whole width, at most three. */
+export function milestoneColumns(groups: number): string {
+  if (groups <= 1) return "";
+  return groups === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3";
+}
+
 const PLAN_ENTRIES: RailEntry[] = [
   { id: sectionId("Priorities"), label: "Priorities", group: "Plan" },
   { id: sectionId("Needs"), label: "Needs", group: "Plan" },
@@ -38,6 +44,7 @@ export function FrenzyTeamSections({ detail, teamSlug, plan }: { detail: FrenzyT
   const itemCounts = itemCountsByName(template.tiers, progress.item_progress);
   const unlocked = template.multipliers.filter((m) => isMultiplierUnlocked(m, itemCounts));
   const tiers = orderedTiers(template.tiers);
+  const milestoneGroups = Object.entries(template.milestones).filter(([, list]) => list.length > 0);
   const entries: RailEntry[] = [
     ...(plan ? PLAN_ENTRIES : []),
     ...tiers.map(([name, tier]) => ({ id: sectionId(name), label: name, count: tierCount(name, tier, progress.item_progress), group: "Items" as const })),
@@ -76,8 +83,8 @@ export function FrenzyTeamSections({ detail, teamSlug, plan }: { detail: FrenzyT
           <FrenzyActivityList activities={template.activities} activityProgress={progress.activity_progress} />
         </Section>
         <Section id={sectionId("Milestones")} title="Milestones" aside={`${Math.floor(scores.milestone_points).toLocaleString()} pts`}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-            {Object.entries(template.milestones).map(([category, list]) => (
+          <div className={`grid grid-cols-1 ${milestoneColumns(milestoneGroups.length)} gap-6`}>
+            {milestoneGroups.map(([category, list]) => (
               <FrenzyMilestoneGroup key={category} category={category} milestones={list} milestoneProgress={progress.milestone_progress} />
             ))}
           </div>

@@ -1,16 +1,11 @@
 import { calcTierEntryPoints, getTiersCompleted } from "@/lib/frenzy";
 import type { FrenzyActivity } from "@/types/frenzyTemplate";
-import { SubmitEntryButton } from "./submit/FrenzySubmitEntry";
+import { FrenzyTierPoints } from "./FrenzyTierPoints";
+import { TierEntryAction } from "./submit/FrenzySubmitEntry";
 
 interface Props {
   activities: FrenzyActivity[];
   activityProgress: Record<string, number>;
-}
-
-function formatThreshold(value: number): string {
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}m`;
-  if (value >= 1_000) return `${(value / 1_000).toFixed(0)}k`;
-  return value.toLocaleString();
 }
 
 export function FrenzyActivityList({ activities, activityProgress }: Props) {
@@ -38,7 +33,7 @@ export function FrenzyActivityList({ activities, activityProgress }: Props) {
           <div key={act.name} className="rounded-lg border bg-card p-4 space-y-3">
             <div className="flex items-start justify-between gap-2">
               <span className="flex-1 font-medium text-sm leading-tight">{act.name}</span>
-              <SubmitEntryButton entry={{ kind: "activity", name: act.name, tier: null, source: null, icon: null, unit: act.unit }} />
+              <TierEntryAction entry={{ kind: "activity", name: act.name, tier: null, source: null, icon: null, unit: act.unit }} />
               <div className="text-right shrink-0">
                 {pts > 0 ? (
                   <p className="text-sm font-semibold text-green-500">+{Math.floor(pts)}</p>
@@ -77,16 +72,7 @@ export function FrenzyActivityList({ activities, activityProgress }: Props) {
                 })}
               </div>
 
-              <div className="flex justify-between text-[10px]">
-                {[act.tier1, act.tier2, act.tier3, act.tier4].map((threshold, i) => (
-                  <span
-                    key={i}
-                    className={current >= threshold ? "text-green-500" : "text-muted-foreground"}
-                  >
-                    {formatThreshold(threshold)}
-                  </span>
-                ))}
-              </div>
+              <FrenzyTierPoints entry={act} current={current} />
             </div>
           </div>
         );
