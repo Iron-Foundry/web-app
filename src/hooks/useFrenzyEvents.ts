@@ -109,6 +109,18 @@ export function useDeleteTeam() {
   });
 }
 
+/** Creates the event's WOM team competition and links it. */
+export function useCreateWomCompetition() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (eventId: number) => frenzyApi.createWomCompetition(eventId),
+    onSuccess: (_result, eventId) => {
+      qc.invalidateQueries({ queryKey: queryKeys.frenzy.event(eventId) });
+      qc.invalidateQueries({ queryKey: queryKeys.frenzy.events() });
+    },
+  });
+}
+
 export function useSyncEventFromWom() {
   const qc = useQueryClient();
   return useMutation({

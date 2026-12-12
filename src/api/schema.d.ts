@@ -2713,7 +2713,12 @@ export interface paths {
         put?: never;
         /**
          * Sync Event From Wom
-         * @description Pull teams, participants, and dates from the linked WOM competition.
+         * @description Sync the linked competition: our metrics and teams to WOM, its dates and gains to us.
+         *
+         *     Adds any metric the card's tracked activities and milestones or the leaderboards
+         *     need, and gives a team competition our teams and players when they differ. 409
+         *     when WOM needs a change and no group key is set. 429 when the competition was
+         *     read in the last 30 minutes, by this route or the background sync.
          */
         post: operations["sync_event_from_wom_frenzy_events__event_id__sync_wom_post"];
         delete?: never;
@@ -2800,6 +2805,32 @@ export interface paths {
          */
         put: operations["put_team_priorities_frenzy_events__event_id__teams__team_slug__priorities_put"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/wom-competition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Wom Competition
+         * @description Create a WOM team competition for the event and link it.
+         *
+         *     The title is the event's name, the teams and players are ours, and the metrics
+         *     are those the card tracks (overall when none). It starts now, or at the event's
+         *     start when that is later, and ends at the event's end. 409 when the event already
+         *     has a competition, no group key is set or no team has players. 422 without an end
+         *     in the future. 502 when WOM refuses.
+         */
+        post: operations["create_wom_competition_frenzy_events__event_id__wom_competition_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -15139,6 +15170,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TeamPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_wom_competition_frenzy_events__event_id__wom_competition_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */

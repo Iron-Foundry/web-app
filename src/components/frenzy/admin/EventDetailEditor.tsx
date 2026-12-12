@@ -63,6 +63,7 @@ export function EventDetailEditor({ event, onBack }: Props): React.ReactElement 
           if (s) setStartsAt(toLocalInput(s));
           if (e) setEndsAt(toLocalInput(e));
         }}
+        onCreated={(id) => setWom(String(id))}
       />
 
       <div className="grid grid-cols-2 gap-3">

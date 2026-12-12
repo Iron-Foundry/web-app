@@ -14,6 +14,8 @@ component. Entries land under Unreleased until then.
 
 ### Changed
 
+- The frenzy milestone and activity cards show each tier's threshold over the points it pays, green once reached, and T4 shows the multiplier beside its points. On your own team page, an activity or milestone that Wise Old Man tracks shows "Wise Old Man" in place of Submit, and the submit panel's search leaves it out. The milestone groups share the section's width, so a card without a category leaves no empty column.
+- The frenzy template editor leaves out of the boss and activity search, and of the skill and clue lists, each name already on the card as an activity or a milestone, so a card cannot name one twice.
 - A frenzy activity or milestone has its own points for each tier, T1 points to T4 points, in place of one Points/tier value. The team page sums the points of each reached tier and shows the total as the max. A template has a Points/EHB field. On a Kill Count or Experience milestone, Calculate fills the four tier points with the hours to reach each threshold times Points/EHB, from the WOM ironman EHB rate of the boss or the highest EHP rate of the skill. A line under the name shows the rate, or says that there is none. Staff can still edit the points.
 - The frenzy team page scores each copy of an item up to its Required count at the item's points, and each next copy up to its Dup required count at half. The card points and the score preview match the API.
 
@@ -28,6 +30,7 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The frenzy staff event page has Create WOM Competition in its head row while the event has no competition. It asks to confirm, creates a WOM team competition with the event's teams and players, and fills the WOM Competition ID field. Sync WOM takes its place once the event has one.
 - The own frenzy team page opens with a Plan section, with Priorities and Needs in the section rail. The team captain orders a priority list of card items and whole sources, and moves, removes and adds entries. Each source card has a flag marker that a member presses to show the team they need items from that source. The Needs table lists each flagged source and who flagged it.
 - A frenzy item submission asks the player to confirm when their own account sent the same item in the last 30 minutes and that submission is auto accepted, approved or held for review. The question names each such submission, its outcome, its source and its time.
 - The frenzy staff submission filters have Likely duplicates. It lists the manual item submissions sent while ClanSocket held the same drop, each with its approve and reject controls.

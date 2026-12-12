@@ -100,8 +100,13 @@ export const frenzyApi = {
       starts_at: string | null;
       ends_at: string | null;
       teams_synced: number;
-      teams: Array<{ name: string; slug: string; participants: string[] }>;
     }>(`/frenzy/events/${eventId}/sync-wom`, { method: "POST" }),
+
+  createWomCompetition: (eventId: number) =>
+    apiFetch<{ wom_comp_id: number; starts_at: string; ends_at: string }>(
+      `/frenzy/events/${eventId}/wom-competition`,
+      { method: "POST" },
+    ),
 
   refreshLeaderboards: () =>
     apiFetch<{ ok: boolean }>("/frenzy/leaderboards/refresh", { method: "POST" }),
