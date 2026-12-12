@@ -37,15 +37,16 @@ test("a picked boss leaves the next row's search", () => {
   expect(listed(view)).not.toContain("Callisto");
 });
 
-test("group joins a second boss into the name", () => {
+test("group joins up to three bosses", () => {
   const view = render(<Harness />);
   fireEvent.click(view.getByText(/Add Kill Count/));
-  fireEvent.focus(view.getByPlaceholderText("Boss name..."));
-  fireEvent.mouseDown(view.getByText("Callisto"));
-  fireEvent.click(view.getByText("Group"));
-  fireEvent.focus(view.getAllByPlaceholderText("Boss name...")[1]!);
+  for (const [i, boss] of ["Callisto", "Artio", "Vorkath"].entries()) {
+    if (i > 0) fireEvent.click(view.getByText("Group"));
+    fireEvent.focus(view.getAllByPlaceholderText("Boss name...")[i]!);
+    if (i > 0) expect(listed(view)).not.toContain("Callisto");
+    fireEvent.mouseDown(view.getByText(boss));
+  }
 
-  expect(listed(view)).not.toContain("Callisto");
-  fireEvent.mouseDown(view.getByText("Artio"));
-  expect(saved.killcount?.[0]?.name).toBe("Callisto / Artio");
+  expect(saved.killcount?.[0]?.name).toBe("Callisto / Artio / Vorkath");
+  expect(view.getByText("Group").closest("button")?.disabled).toBe(true);
 });

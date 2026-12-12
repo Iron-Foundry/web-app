@@ -3,6 +3,9 @@ import type { FrenzyTierEntry } from "@/types/frenzyTemplate";
 /** Joins the bosses of a grouped milestone, such as `Callisto / Artio`. Matches api-backend `GROUP_SEPARATOR`. */
 export const GROUP_SEPARATOR = " / ";
 
+/** The most bosses one milestone groups. Matches api-backend `GROUP_MAX`. */
+export const GROUP_MAX = 3;
+
 function key(name: string): string {
   return name.trim().toLowerCase();
 }

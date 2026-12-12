@@ -14,7 +14,7 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
-- A Group button on a frenzy KC milestone adds a second boss whose kills count towards the same tiers. The milestone is named for both bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. Neither boss shows in another row's search.
+- A Group button on a frenzy KC milestone adds up to two more bosses whose kills count towards the same tiers. The milestone is named for its bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. No boss of a group shows in another row's search.
 
 ### Changed
 
