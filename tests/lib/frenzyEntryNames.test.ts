@@ -11,11 +11,16 @@ function entry(name: string): FrenzyTierEntry {
 }
 
 const ACTIVITIES = [entry("Wintertodt")];
-const MILESTONES = { killcount: [entry("Vorkath"), entry("")], experience: [entry("Sailing")] };
+const MILESTONES = {
+  killcount: [entry("Vorkath"), entry(""), entry("Callisto / Artio")],
+  experience: [entry("Sailing")],
+};
 
-test("takenNames covers both kinds and frees the row's own name", () => {
-  const taken = takenNames(ACTIVITIES, MILESTONES, "Vorkath");
-  expect([...taken].sort()).toEqual(["sailing", "wintertodt"]);
+test.each([
+  ["Vorkath", ["artio", "callisto", "sailing", "wintertodt"]],
+  ["Callisto / Artio", ["sailing", "vorkath", "wintertodt"]],
+])("takenNames splits groups and frees row %s", (own, names) => {
+  expect([...takenNames(ACTIVITIES, MILESTONES, own)].sort()).toEqual(names);
 });
 
 test.each([

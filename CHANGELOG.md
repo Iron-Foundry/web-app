@@ -12,6 +12,10 @@ component. Entries land under Unreleased until then.
 
 ## [Unreleased]
 
+### Added
+
+- A Group button on a frenzy KC milestone adds a second boss whose kills count towards the same tiers. The milestone is named for both bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. Neither boss shows in another row's search.
+
 ### Changed
 
 - The frenzy milestone and activity cards show each tier's threshold over the points it pays, green once reached, and T4 shows the multiplier beside its points. On your own team page, an activity or milestone that Wise Old Man tracks shows "Wise Old Man" in place of Submit, and the submit panel's search leaves it out. The milestone groups share the section's width, so a card without a category leaves no empty column.

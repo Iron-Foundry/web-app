@@ -6,8 +6,7 @@ import { useEfficiencyRates } from "@/hooks/useReference";
 import { milestoneRate } from "@/lib/frenzyEhbPoints";
 import { isFreeName, takenNames } from "@/lib/frenzyEntryNames";
 import type { FrenzyActivity, FrenzyMilestone } from "@/types/frenzyTemplate";
-import type { OsrsBoss } from "@/types/frenzy";
-import { BossPicker } from "./BossPicker";
+import { BossGroupPicker } from "./BossGroupPicker";
 import { MilestoneRow } from "./MilestoneRow";
 
 const CATEGORIES = ["killcount", "experience", "cluescroll"] as const;
@@ -54,7 +53,7 @@ interface NameInputProps {
 
 function NameInput({ milestone, category, taken, onUpdate }: NameInputProps): React.ReactElement {
   if (category === "killcount") {
-    return <BossPicker value={milestone.name} taken={taken} onSelect={(b: OsrsBoss) => onUpdate({ ...milestone, name: b.name, unit: "KC" })} placeholder="Boss name..." />;
+    return <BossGroupPicker value={milestone.name} taken={taken} onChange={(name) => onUpdate({ ...milestone, name, unit: "KC" })} />;
   }
   const experience = category === "experience";
   const names = experience ? SKILLS : CLUE_TIERS.map((t) => `Clue Scrolls (${t})`);

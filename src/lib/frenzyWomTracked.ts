@@ -1,3 +1,4 @@
+import { groupMembers } from "@/lib/frenzyEntryNames";
 import { SKILLS } from "@/lib/osrs";
 
 function key(name: string): string {
@@ -12,7 +13,8 @@ export function womTrackedNames(bossNames: string[], activityNames: string[]): S
   return new Set(["overall", ...SKILLS.map((s) => s.label), ...bossNames, ...activityNames].map(key));
 }
 
-/** True when Wise Old Man tracks the entry, so it counts from the linked competition. */
+/** True when Wise Old Man tracks the entry, each boss of a group included, so it counts from the linked competition. */
 export function isWomTracked(name: string, tracked: ReadonlySet<string>): boolean {
-  return tracked.has(key(name));
+  const members = groupMembers(name);
+  return members.length > 0 && members.every((m) => tracked.has(key(m)));
 }
