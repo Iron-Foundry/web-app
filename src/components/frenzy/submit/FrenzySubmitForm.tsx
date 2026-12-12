@@ -5,8 +5,9 @@ import type { FeedbackAttachment } from "@/components/feedback/FeedbackCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useCreateMySubmission } from "@/hooks/useMySubmissions";
+import { useCreateMySubmission, useMySubmissions } from "@/hooks/useMySubmissions";
 import { entryBody, type CardEntry } from "@/lib/frenzyCardEntries";
+import { similarSubmissions, similarWarning } from "@/lib/frenzySimilarSubmissions";
 
 interface Props {
   eventId: number;
@@ -28,6 +29,7 @@ function NumberField({ id, label, value, onChange, placeholder }: {
 /** Amount, kill count and proof images for one card entry, sent for the player's own team. */
 export function FrenzySubmitForm({ eventId, entry, onDone }: Props): React.ReactElement {
   const create = useCreateMySubmission(eventId);
+  const mine = useMySubmissions(eventId, true);
   const isItem = entry.kind === "item";
   const [amount, setAmount] = useState(isItem ? "1" : "");
   const [killCount, setKillCount] = useState("");
@@ -35,7 +37,9 @@ export function FrenzySubmitForm({ eventId, entry, onDone }: Props): React.React
   const ready = proofs.length > 0 && amount.trim() !== "" && Number(amount) >= (isItem ? 1 : 0);
 
   function send(): void {
-    const kc = killCount.trim() === "" ? null : Number(killCount);
+    const similar = isItem ? similarSubmissions(mine.data ?? [], entry.name) : [];
+    if (similar.length > 0 && !confirm(similarWarning(similar))) return;
+    const kc =killCount.trim() === "" ? null : Number(killCount);
     create.mutate(entryBody(entry, Number(amount), kc, proofs.map((p) => p.id)), {
       onSuccess: (sub) => {
         toast.success(sub.status === "approved" ? `${entry.name} counts now.` : `${entry.name} waits for staff review.`);

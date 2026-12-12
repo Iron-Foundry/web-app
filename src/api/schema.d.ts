@@ -2589,6 +2589,8 @@ export interface paths {
          * @description List an event's task submissions, filtered by team or review status.
          *
          *     `status_counts` counts the whole event by status, whatever the filters.
+         *     `likely_duplicate` keeps the manual item submissions sent while ClanSocket
+         *     held the same drop for more than ten minutes.
          */
         get: operations["list_submissions_frenzy_events__event_id__submissions_get"];
         put?: never;
@@ -7221,6 +7223,8 @@ export interface components {
          * @description One of the player's own submissions, as the team page shows it.
          */
         MySubmissionOut: {
+            /** Auto Approved */
+            auto_approved: boolean;
             /** Id */
             id: number;
             /** Payload */
@@ -14493,6 +14497,7 @@ export interface operations {
                 auto_approved?: boolean | null;
                 submitted_after?: string | null;
                 submitted_before?: string | null;
+                likely_duplicate?: boolean;
                 q?: string | null;
                 limit?: number;
                 offset?: number;

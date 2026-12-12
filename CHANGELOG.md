@@ -25,6 +25,8 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- A frenzy item submission asks the player to confirm when their own account sent the same item in the last 30 minutes and that submission is auto accepted, approved or held for review. The question names each such submission, its outcome, its source and its time.
+- The frenzy staff submission filters have Likely duplicates. It lists the manual item submissions sent while ClanSocket held the same drop, each with its approve and reject controls.
 - The frenzy event editor has Trusted Sources checkboxes for ClanSocket and Web, and each box saves on change. A sure submission from a trusted source is approved without review. Any other trusted source the event holds stays.
 - A proof image in the frenzy staff submission table opens over the page, the same way a feedback attachment does. Before, it opened in a new tab. A press outside the image closes it.
 - A ClanSocket row in the frenzy staff submission table shows the source the game named, as "Game: Artio".
