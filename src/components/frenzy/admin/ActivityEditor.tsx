@@ -3,12 +3,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ActivityPicker } from "./ActivityPicker";
 import { TierPointsFields } from "./TierPointsFields";
-import type { FrenzyActivity } from "@/types/frenzyTemplate";
+import { takenNames } from "@/lib/frenzyEntryNames";
+import type { FrenzyActivity, FrenzyMilestone } from "@/types/frenzyTemplate";
 import type { OsrsActivity } from "@/types/frenzy";
 import { Plus, Trash2 } from "lucide-react";
 
 interface Props {
   activities: FrenzyActivity[];
+  /** The card's milestones, whose names an activity may not repeat. */
+  milestones: Record<string, FrenzyMilestone[]>;
   onChange: (activities: FrenzyActivity[]) => void;
 }
 
@@ -31,12 +34,12 @@ function emptyActivity(): FrenzyActivity {
 
 function ActivityRow({
   activity,
-  index,
+  taken,
   onChange,
   onRemove,
 }: {
   activity: FrenzyActivity;
-  index: number;
+  taken: ReadonlySet<string>;
   onChange: (updated: FrenzyActivity) => void;
   onRemove: () => void;
 }) {
@@ -50,6 +53,7 @@ function ActivityRow({
         <div className="flex-1">
           <ActivityPicker
             value={activity.name}
+            taken={taken}
             onSelect={(a: OsrsActivity) => onChange({ ...activity, name: a.name })}
             placeholder="Activity name..."
           />
@@ -106,7 +110,7 @@ function ActivityRow({
   );
 }
 
-export function ActivityEditor({ activities, onChange }: Props) {
+export function ActivityEditor({ activities, milestones, onChange }: Props) {
   function update(index: number, updated: FrenzyActivity) {
     const next = [...activities];
     next[index] = updated;
@@ -127,7 +131,7 @@ export function ActivityEditor({ activities, onChange }: Props) {
         <ActivityRow
           key={i}
           activity={act}
-          index={i}
+          taken={takenNames(activities, milestones, act.name)}
           onChange={(updated) => update(i, updated)}
           onRemove={() => remove(i)}
         />

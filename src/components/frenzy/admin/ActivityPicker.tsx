@@ -1,21 +1,24 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { useOsrsActivities } from "@/hooks/useFrenzy";
+import { isFreeName } from "@/lib/frenzyEntryNames";
 import type { OsrsActivity } from "@/types/frenzy";
 
 interface Props {
   value: string;
   onSelect: (activity: OsrsActivity) => void;
   placeholder?: string;
+  /** Lowercased names already on the card; they are left out of the results. */
+  taken?: ReadonlySet<string>;
 }
 
-export function ActivityPicker({ value, onSelect, placeholder = "Search activities..." }: Props) {
+export function ActivityPicker({ value, onSelect, placeholder = "Search activities...", taken = new Set() }: Props) {
   const [query, setQuery] = useState(value);
   const [open, setOpen] = useState(false);
   const { data: activities } = useOsrsActivities();
 
   const filtered =
-    activities?.filter((a) => a.name.toLowerCase().includes(query.toLowerCase())) ?? [];
+    activities?.filter((a) => a.name.toLowerCase().includes(query.toLowerCase()) && isFreeName(a.name, taken)) ?? [];
 
   return (
     <div className="relative">

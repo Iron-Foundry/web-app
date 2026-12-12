@@ -109,8 +109,8 @@ export function TemplateEditor({ template, onSaved, onCancel }: Props): React.Re
       ) : (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
           <div className="min-w-0">
-            {tab === "Activities" && <ActivityEditor activities={draft.activities} onChange={(a) => set("activities", a)} />}
-            {tab === "Milestones" && <MilestoneEditor milestones={draft.milestones} pointsPerEhb={draft.points_per_ehb} onChange={(m) => set("milestones", m)} />}
+            {tab === "Activities" && <ActivityEditor activities={draft.activities} milestones={draft.milestones} onChange={(a) => set("activities", a)} />}
+            {tab === "Milestones" && <MilestoneEditor milestones={draft.milestones} activities={draft.activities} pointsPerEhb={draft.points_per_ehb} onChange={(m) => set("milestones", m)} />}
             {tab === "Multipliers" && <MultiplierEditor multipliers={draft.multipliers} tiers={draft.tiers} onChange={(m) => set("multipliers", m)} />}
           </div>
           {summary}

@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useOsrsBosses } from "@/hooks/useFrenzy";
 import { useEfficiencyRates } from "@/hooks/useReference";
 import { milestoneRate } from "@/lib/frenzyEhbPoints";
-import type { FrenzyMilestone } from "@/types/frenzyTemplate";
+import { isFreeName, takenNames } from "@/lib/frenzyEntryNames";
+import type { FrenzyActivity, FrenzyMilestone } from "@/types/frenzyTemplate";
 import type { OsrsBoss } from "@/types/frenzy";
 import { BossPicker } from "./BossPicker";
 import { MilestoneRow } from "./MilestoneRow";
@@ -30,6 +31,8 @@ const SELECT = "h-8 w-full rounded-md border bg-background px-2 text-sm";
 
 interface Props {
   milestones: Record<string, FrenzyMilestone[]>;
+  /** The card's activities, whose names a milestone may not repeat. */
+  activities: FrenzyActivity[];
   pointsPerEhb: number | null;
   onChange: (milestones: Record<string, FrenzyMilestone[]>) => void;
 }
@@ -42,22 +45,28 @@ function emptyMilestone(): FrenzyMilestone {
   };
 }
 
-function NameInput({ milestone, category, onUpdate }: { milestone: FrenzyMilestone; category: Category; onUpdate: (m: FrenzyMilestone) => void }): React.ReactElement {
+interface NameInputProps {
+  milestone: FrenzyMilestone;
+  category: Category;
+  taken: ReadonlySet<string>;
+  onUpdate: (m: FrenzyMilestone) => void;
+}
+
+function NameInput({ milestone, category, taken, onUpdate }: NameInputProps): React.ReactElement {
   if (category === "killcount") {
-    return <BossPicker value={milestone.name} onSelect={(b: OsrsBoss) => onUpdate({ ...milestone, name: b.name, unit: "KC" })} placeholder="Boss name..." />;
+    return <BossPicker value={milestone.name} taken={taken} onSelect={(b: OsrsBoss) => onUpdate({ ...milestone, name: b.name, unit: "KC" })} placeholder="Boss name..." />;
   }
   const experience = category === "experience";
+  const names = experience ? SKILLS : CLUE_TIERS.map((t) => `Clue Scrolls (${t})`);
   return (
     <select value={milestone.name} className={SELECT} onChange={(e) => onUpdate({ ...milestone, name: e.target.value, unit: experience ? "XP" : "Scrolls" })}>
       <option value="">{experience ? "Select skill..." : "Select tier..."}</option>
-      {experience
-        ? SKILLS.map((s) => <option key={s} value={s}>{s}</option>)
-        : CLUE_TIERS.map((t) => <option key={t} value={`Clue Scrolls (${t})`}>Clue Scrolls ({t})</option>)}
+      {names.filter((n) => isFreeName(n, taken)).map((n) => <option key={n} value={n}>{n}</option>)}
     </select>
   );
 }
 
-export function MilestoneEditor({ milestones, pointsPerEhb, onChange }: Props): React.ReactElement {
+export function MilestoneEditor({ milestones, activities, pointsPerEhb, onChange }: Props): React.ReactElement {
   const [activeCategory, setActiveCategory] = useState<Category>("killcount");
   const { data: ehb = [] } = useEfficiencyRates("ehb");
   const { data: ehp = [] } = useEfficiencyRates("ehp");
@@ -91,7 +100,7 @@ export function MilestoneEditor({ milestones, pointsPerEhb, onChange }: Props): 
           const update = (next: FrenzyMilestone): void => updateCategory(currentMilestones.map((e, j) => (j === i ? next : e)));
           return (
             <MilestoneRow key={i} milestone={m} rateKind={rateKind} rate={rateOf(m)} pointsPerEhb={pointsPerEhb}
-              nameInput={<NameInput milestone={m} category={activeCategory} onUpdate={update} />}
+              nameInput={<NameInput milestone={m} category={activeCategory} taken={takenNames(activities, milestones, m.name)} onUpdate={update} />}
               onUpdate={update} onRemove={() => updateCategory(currentMilestones.filter((_, j) => j !== i))} />
           );
         })}
