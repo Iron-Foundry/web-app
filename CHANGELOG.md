@@ -25,6 +25,7 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The own frenzy team page opens with a Plan section, with Priorities and Needs in the section rail. The team captain orders a priority list of card items and whole sources, and moves, removes and adds entries. Each source card has a flag marker that a member presses to show the team they need items from that source. The Needs table lists each flagged source and who flagged it.
 - A frenzy item submission asks the player to confirm when their own account sent the same item in the last 30 minutes and that submission is auto accepted, approved or held for review. The question names each such submission, its outcome, its source and its time.
 - The frenzy staff submission filters have Likely duplicates. It lists the manual item submissions sent while ClanSocket held the same drop, each with its approve and reject controls.
 - The frenzy event editor has Trusted Sources checkboxes for ClanSocket and Web, and each box saves on change. A sure submission from a trusted source is approved without review. Any other trusted source the event holds stays.

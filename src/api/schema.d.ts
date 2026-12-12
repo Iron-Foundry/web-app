@@ -2480,6 +2480,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frenzy/events/{event_id}/my-team/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get My Team Plan
+         * @description The caller's team priority list and its members' source flags.
+         */
+        get: operations["get_my_team_plan_frenzy_events__event_id__my_team_plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/my-team/priorities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put My Team Priorities
+         * @description Replace the team's priority list. Only the team captain can.
+         *
+         *     403 for a member who is not the captain. 422 when an entry is not on the
+         *     card or appears twice.
+         */
+        put: operations["put_my_team_priorities_frenzy_events__event_id__my_team_priorities_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/my-team/source-flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Flag Source
+         * @description Flag a card source the caller needs items from. Only their team sees it.
+         */
+        post: operations["flag_source_frenzy_events__event_id__my_team_source_flags_post"];
+        /**
+         * Unflag Source
+         * @description Remove the caller's flag on a card source. 404 when they have none on it.
+         */
+        delete: operations["unflag_source_frenzy_events__event_id__my_team_source_flags_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frenzy/events/{event_id}/signup": {
         parameters: {
             query?: never;
@@ -2697,6 +2764,46 @@ export interface paths {
          * @description Rename a team or change its roster.
          */
         patch: operations["patch_team_frenzy_events__event_id__teams__team_slug__patch"];
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/teams/{team_slug}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Team Plan
+         * @description A team's priority list and its members' source flags.
+         */
+        get: operations["get_team_plan_frenzy_events__event_id__teams__team_slug__plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/teams/{team_slug}/priorities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Team Priorities
+         * @description Replace a team's priority list. 422 when an entry is not on the card or repeats.
+         */
+        put: operations["put_team_priorities_frenzy_events__event_id__teams__team_slug__priorities_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/frenzy/leaderboards": {
@@ -7498,6 +7605,16 @@ export interface components {
              */
             type: "personal_bests";
         };
+        /**
+         * PlanSource
+         * @description A card source, by its tier and its name.
+         */
+        PlanSource: {
+            /** Source Name */
+            source_name: string;
+            /** Tier */
+            tier: string;
+        };
         /** PlayerProfileSchema */
         PlayerProfileSchema: {
             /** Accounts */
@@ -7602,6 +7719,26 @@ export interface components {
         PostReplyBody: {
             /** Body */
             body: string;
+        };
+        /**
+         * PrioritiesIn
+         * @description The team's whole priority list, highest first.
+         */
+        PrioritiesIn: {
+            /** Entries */
+            entries: components["schemas"]["PriorityEntry"][];
+        };
+        /**
+         * PriorityEntry
+         * @description One priority: a whole card source, or one item on it when `item_name` is set.
+         */
+        PriorityEntry: {
+            /** Item Name */
+            item_name?: string | null;
+            /** Source Name */
+            source_name: string;
+            /** Tier */
+            tier: string;
         };
         /** PrivacyUpdate */
         PrivacyUpdate: {
@@ -7958,6 +8095,25 @@ export interface components {
              */
             type: "snakes_ladders";
         };
+        /**
+         * SourceFlagOut
+         * @description A member's flag on a source they need items from.
+         */
+        SourceFlagOut: {
+            /**
+             * Flagged At
+             * Format: date-time
+             */
+            flagged_at: string;
+            /** Is Mine */
+            is_mine: boolean;
+            /** Rsn */
+            rsn: string;
+            /** Source Name */
+            source_name: string;
+            /** Tier */
+            tier: string;
+        };
         /** SpriteCategoryOut */
         SpriteCategoryOut: {
             /** Category */
@@ -8126,6 +8282,18 @@ export interface components {
             answers: {
                 [key: string]: unknown;
             };
+        };
+        /**
+         * TeamPlanOut
+         * @description A team's priority list and its members' source flags.
+         */
+        TeamPlanOut: {
+            /** Can Edit Priorities */
+            can_edit_priorities: boolean;
+            /** Flags */
+            flags: components["schemas"]["SourceFlagOut"][];
+            /** Priorities */
+            priorities: components["schemas"]["PriorityEntry"][];
         };
         /** TemplateFieldBody */
         TemplateFieldBody: {
@@ -14259,6 +14427,137 @@ export interface operations {
             };
         };
     };
+    get_my_team_plan_frenzy_events__event_id__my_team_plan_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_my_team_priorities_frenzy_events__event_id__my_team_priorities_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrioritiesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    flag_source_frenzy_events__event_id__my_team_source_flags_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanSource"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unflag_source_frenzy_events__event_id__my_team_source_flags_delete: {
+        parameters: {
+            query: {
+                tier: string;
+                source_name: string;
+            };
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     sign_up_frenzy_events__event_id__signup_post: {
         parameters: {
             query?: never;
@@ -14770,6 +15069,74 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_team_plan_frenzy_events__event_id__teams__team_slug__plan_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+                team_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_team_priorities_frenzy_events__event_id__teams__team_slug__priorities_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+                team_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrioritiesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamPlanOut"];
                 };
             };
             /** @description Validation Error */

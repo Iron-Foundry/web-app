@@ -27,12 +27,19 @@ export function Section({ id, title, aside, children }: { id: string; title: str
   );
 }
 
-export function FrenzyTeamSections({ detail, teamSlug }: { detail: FrenzyTeamDetail; teamSlug: string }): React.ReactElement {
+const PLAN_ENTRIES: RailEntry[] = [
+  { id: sectionId("Priorities"), label: "Priorities", group: "Plan" },
+  { id: sectionId("Needs"), label: "Needs", group: "Plan" },
+];
+
+/** The rail and the sections of a team page. `plan` opens the sections on the viewer's own team. */
+export function FrenzyTeamSections({ detail, teamSlug, plan }: { detail: FrenzyTeamDetail; teamSlug: string; plan?: React.ReactNode }): React.ReactElement {
   const { template, progress, scores } = detail;
   const itemCounts = itemCountsByName(template.tiers, progress.item_progress);
   const unlocked = template.multipliers.filter((m) => isMultiplierUnlocked(m, itemCounts));
   const tiers = orderedTiers(template.tiers);
   const entries: RailEntry[] = [
+    ...(plan ? PLAN_ENTRIES : []),
     ...tiers.map(([name, tier]) => ({ id: sectionId(name), label: name, count: tierCount(name, tier, progress.item_progress), group: "Items" as const })),
     { id: sectionId("Activities"), label: "Activities", count: String(template.activities.length), group: "Goals" },
     { id: sectionId("Milestones"), label: "Milestones", count: String(Object.values(template.milestones).flat().length), group: "Goals" },
@@ -44,6 +51,7 @@ export function FrenzyTeamSections({ detail, teamSlug }: { detail: FrenzyTeamDet
     <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
       <FrenzyTeamRail entries={entries} />
       <div className="min-w-0 space-y-8">
+        {plan}
         {tiers.map(([name, tier]) => (
           <Section
             key={name}

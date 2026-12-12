@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { FrenzyTeamHeader } from "@/components/frenzy/FrenzyTeamHeader";
 import { FrenzyTeamSections } from "@/components/frenzy/FrenzyTeamSections";
 import { FrenzyTeamSubmit } from "@/components/frenzy/submit/FrenzyTeamSubmit";
+import { FrenzyTeamPlan } from "@/components/frenzy/plan/FrenzyTeamPlan";
+import { FrenzyTeamPlanProvider } from "@/components/frenzy/plan/FrenzyTeamPlanContext";
 import { useActiveEvent, useTeamDetail } from "@/hooks/useFrenzy";
 
 export const frenzyTeamRoute = createRoute({
@@ -39,7 +41,9 @@ function FrenzyTeamPage(): React.ReactElement {
           <FrenzyTeamHeader detail={detail} place={index >= 0 ? index + 1 : null} teamCount={ranked.length} />
           {isOwnTeam && activeEvent ? (
             <FrenzyTeamSubmit eventId={activeEvent.id} teamName={detail.name} board={detail.template}>
-              <FrenzyTeamSections detail={detail} teamSlug={teamSlug} />
+              <FrenzyTeamPlanProvider eventId={activeEvent.id}>
+                <FrenzyTeamSections detail={detail} teamSlug={teamSlug} plan={<FrenzyTeamPlan board={detail.template} />} />
+              </FrenzyTeamPlanProvider>
             </FrenzyTeamSubmit>
           ) : (
             <FrenzyTeamSections detail={detail} teamSlug={teamSlug} />

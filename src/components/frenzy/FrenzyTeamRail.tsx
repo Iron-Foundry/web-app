@@ -2,8 +2,11 @@ export interface RailEntry {
   id: string;
   label: string;
   count?: string;
-  group: "Items" | "Goals";
+  group: RailGroup;
 }
+
+type RailGroup = "Plan" | "Items" | "Goals";
+const GROUPS: RailGroup[] = ["Plan", "Items", "Goals"];
 
 export function sectionId(label: string): string {
   return `frenzy-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -23,7 +26,7 @@ export function FrenzyTeamRail({ entries }: { entries: RailEntry[] }): React.Rea
   return (
     <>
       <nav aria-label="Team sections" className="hidden lg:block sticky top-4 self-start rounded-xl border bg-card p-2">
-        {(["Items", "Goals"] as const).map((group) => (
+        {GROUPS.filter((group) => entries.some((e) => e.group === group)).map((group) => (
           <div key={group}>
             <p className="px-2.5 pt-2 pb-1 text-xs uppercase tracking-wider text-muted-foreground">{group}</p>
             {entries.filter((e) => e.group === group).map((e) => <RailLink key={e.id} entry={e} />)}

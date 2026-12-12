@@ -3,6 +3,7 @@ import { STATE_TEXT, cardState, isTypedCard, itemKey, itemState } from "@/lib/fr
 import { roundHalfUp } from "@/lib/frenzyPoints";
 import { FrenzyItemList } from "./FrenzyItemList";
 import { FrenzyRatePopover } from "./FrenzyRatePopover";
+import { SourceFlagButton } from "./plan/FrenzyTeamPlanContext";
 import { SubmitEntryButton } from "./submit/FrenzySubmitEntry";
 import type { FrenzyItem, FrenzySource } from "@/types/frenzyTemplate";
 
@@ -66,7 +67,10 @@ export function FrenzySourceCard({ tierName, source, itemProgress, factor }: Pro
         <FrenzyCardImage source={source} />
         <div className="flex min-w-0 flex-col justify-between gap-1">
           <div>
-            <h3 className={`font-rs-bold text-lg leading-tight ${STATE_TEXT[cardState(states)]}`}>{source.name}</h3>
+            <div className="flex items-start justify-between gap-2">
+              <h3 className={`font-rs-bold text-lg leading-tight ${STATE_TEXT[cardState(states)]}`}>{source.name}</h3>
+              <SourceFlagButton tier={tierName} sourceName={source.name} />
+            </div>
             <p className="flex flex-wrap gap-x-3 text-sm text-muted-foreground">
               <span>{done}/{total}</span>
               {factor > 1 && <span className="font-semibold text-yellow-500">{factor.toFixed(2)}x</span>}
