@@ -8738,6 +8738,8 @@ export interface components {
             multipliers: unknown[];
             /** Name */
             name: string;
+            /** Points Per Ehb */
+            points_per_ehb?: number | null;
             /**
              * Tiers
              * @default {}

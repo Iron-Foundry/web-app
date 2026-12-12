@@ -30,18 +30,20 @@ export function calcItemPoints(item: FrenzyItem, obtained: number): number {
   return baseCopies * basePoints + dupCopies * dupPoints;
 }
 
+/** The sum of each reached tier's own points; all four reached apply the multiplier. */
 export function calcTierEntryPoints(
   entry: FrenzyActivity | FrenzyMilestone,
   currentValue: number,
 ): number {
-  const tiersDone = [entry.tier1, entry.tier2, entry.tier3, entry.tier4].filter(
-    (t) => currentValue >= t,
-  ).length;
-  const base = entry.point_step * tiersDone;
-  if (tiersDone === 4) {
-    return roundHalfUp(base * entry.multiplier);
-  }
-  return roundHalfUp(base);
+  const tiers: [number, number][] = [
+    [entry.tier1, entry.tier1_points],
+    [entry.tier2, entry.tier2_points],
+    [entry.tier3, entry.tier3_points],
+    [entry.tier4, entry.tier4_points],
+  ];
+  const reached = tiers.filter(([threshold]) => currentValue >= threshold);
+  const base = reached.reduce((sum, [, points]) => sum + (points ?? 0), 0);
+  return roundHalfUp(reached.length === tiers.length ? base * entry.multiplier : base);
 }
 
 /** How many of each item name a team holds, summed over all cards. Progress keys are `tier.source.item`. */

@@ -14,10 +14,13 @@ component. Entries land under Unreleased until then.
 
 ### Changed
 
+- A frenzy activity or milestone has its own points for each tier, T1 points to T4 points, in place of one Points/tier value. The team page sums the points of each reached tier and shows the total as the max. A template has a Points/EHB field. On a Kill Count or Experience milestone, Calculate fills the four tier points with the hours to reach each threshold times Points/EHB, from the WOM ironman EHB rate of the boss or the highest EHP rate of the skill. A line under the name shows the rate, or says that there is none. Staff can still edit the points.
 - The frenzy team page scores each copy of an item up to its Required count at the item's points, and each next copy up to its Dup required count at half. The card points and the score preview match the API.
 
 ### Fixed
 
+- The frenzy milestone editor offers Sailing as an Experience skill.
+- The frenzy player contribution chart showed only every other player name in a large team. Each player now gets a row of 22px, the chart grows with the team from its 220px minimum, and every name shows.
 - The frenzy card editor starts fresh for each card it opens. The Game Sources text of one card no longer shows on the next card.
 - The frenzy page shows the standings, the charts, the leaderboard and the Board link once the draft is complete, also while signups stay open for the backup list. The standings link to each team page, where a player finds the Submit buttons.
 - The multiplier import box keeps a fixed height and scrolls inside, and the dialog scrolls when it is taller than the screen. A long pasted list no longer pushes the Review button off the screen.

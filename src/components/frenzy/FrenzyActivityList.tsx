@@ -25,7 +25,7 @@ export function FrenzyActivityList({ activities, activityProgress }: Props) {
         const tiersDone = getTiersCompleted(act, current);
         const pts = calcTierEntryPoints(act, current);
         const cap = act.tier4 > 0 ? act.tier4 : 1;
-        const maxPts = act.point_step * 4 * act.multiplier;
+        const maxPts = calcTierEntryPoints(act, Number.POSITIVE_INFINITY);
 
         const segments = [
           { from: 0, to: act.tier1, tier: 1 },

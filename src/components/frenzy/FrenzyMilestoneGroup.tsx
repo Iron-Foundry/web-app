@@ -37,7 +37,7 @@ export function FrenzyMilestoneGroup({ category, milestones, milestoneProgress }
         const cap = m.tier4 > 0 ? m.tier4 : 1;
         const fillPct = Math.min((current / cap) * 100, 100);
         const thresholds = [m.tier1, m.tier2, m.tier3];
-        const maxPts = m.point_step * 4 * m.multiplier;
+        const maxPts = calcTierEntryPoints(m, Number.POSITIVE_INFINITY);
 
         return (
           <div key={m.name} className="rounded-lg border bg-card p-3 space-y-2.5">

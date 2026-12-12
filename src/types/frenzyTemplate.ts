@@ -31,29 +31,24 @@ export interface FrenzyTierData {
   multiplier?: number;
 }
 
-export interface FrenzyActivity {
+/** An activity or a milestone: four cumulative thresholds, each with its own points. */
+export interface FrenzyTierEntry {
   name: string;
-  point_step: number;
   tier1: number;
   tier2: number;
   tier3: number;
   tier4: number;
+  tier1_points: number;
+  tier2_points: number;
+  tier3_points: number;
+  tier4_points: number;
   multiplier: number;
   unit: string;
   req_factor: number;
 }
 
-export interface FrenzyMilestone {
-  name: string;
-  point_step: number;
-  tier1: number;
-  tier2: number;
-  tier3: number;
-  tier4: number;
-  multiplier: number;
-  unit: string;
-  req_factor: number;
-}
+export type FrenzyActivity = FrenzyTierEntry;
+export type FrenzyMilestone = FrenzyTierEntry;
 
 export interface FrenzyMultiplier {
   name: string;
@@ -67,6 +62,8 @@ export interface FrenzyTemplate {
   id: number;
   name: string;
   description: string | null;
+  /** Points per efficient hour; the editor fills tier points from it. */
+  points_per_ehb: number | null;
   tiers: Record<string, FrenzyTierData>;
   activities: FrenzyActivity[];
   milestones: Record<string, FrenzyMilestone[]>;

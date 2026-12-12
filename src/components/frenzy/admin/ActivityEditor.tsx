@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ActivityPicker } from "./ActivityPicker";
+import { TierPointsFields } from "./TierPointsFields";
 import type { FrenzyActivity } from "@/types/frenzyTemplate";
 import type { OsrsActivity } from "@/types/frenzy";
 import { Plus, Trash2 } from "lucide-react";
@@ -14,11 +15,14 @@ interface Props {
 function emptyActivity(): FrenzyActivity {
   return {
     name: "",
-    point_step: 10,
     tier1: 100,
     tier2: 500,
     tier3: 1000,
     tier4: 5000,
+    tier1_points: 10,
+    tier2_points: 10,
+    tier3_points: 10,
+    tier4_points: 10,
     multiplier: 1,
     unit: "KC",
     req_factor: 1,
@@ -67,16 +71,8 @@ function ActivityRow({
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <div>
-          <Label className="text-xs text-muted-foreground">Points/tier</Label>
-          <Input
-            type="number"
-            value={activity.point_step}
-            onChange={(e) => set("point_step", Number(e.target.value))}
-            className="h-7 text-xs"
-          />
-        </div>
+      <TierPointsFields value={activity} onChange={(points) => onChange({ ...activity, ...points })} />
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         <div>
           <Label className="text-xs text-muted-foreground">T4 multiplier</Label>
           <Input

@@ -35,6 +35,7 @@ export function TemplateSummary(props: Props): React.ReactElement {
     <aside className="self-start rounded-xl border bg-card p-4 space-y-4">
       <TextField label="Name" value={draft.name} onChange={(v) => set("name", v)} />
       <TextField label="Description" value={draft.description ?? ""} onChange={(v) => set("description", v || null)} />
+      <TextField label="Points/EHB" type="number" value={draft.points_per_ehb ?? ""} onChange={(v) => set("points_per_ehb", v === "" ? null : Number(v))} />
       {version !== null && <p className="text-xs text-muted-foreground">Version {version}</p>}
       {unrated > 0 && (
         <p className="flex items-center gap-1.5 text-xs text-yellow-500">

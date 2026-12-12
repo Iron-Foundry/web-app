@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { BossPicker } from "./BossPicker";
+import { useOsrsBosses } from "@/hooks/useFrenzy";
+import { useEfficiencyRates } from "@/hooks/useReference";
+import { milestoneRate } from "@/lib/frenzyEhbPoints";
 import type { FrenzyMilestone } from "@/types/frenzyTemplate";
 import type { OsrsBoss } from "@/types/frenzy";
-import { Plus, Trash2 } from "lucide-react";
+import { BossPicker } from "./BossPicker";
+import { MilestoneRow } from "./MilestoneRow";
 
 const CATEGORIES = ["killcount", "experience", "cluescroll"] as const;
 type Category = (typeof CATEGORIES)[number];
@@ -15,198 +17,85 @@ const CATEGORY_LABELS: Record<Category, string> = {
   experience: "Experience",
   cluescroll: "Clue Scrolls",
 };
+const RATE_KIND: Record<Category, "ehb" | "ehp" | null> = { killcount: "ehb", experience: "ehp", cluescroll: null };
 
 const CLUE_TIERS = ["Beginner", "Easy", "Medium", "Hard", "Elite", "Master", "All"];
 const SKILLS = [
   "Attack", "Strength", "Defence", "Ranged", "Prayer", "Magic", "Runecrafting",
   "Construction", "Hitpoints", "Agility", "Herblore", "Thieving", "Crafting",
   "Fletching", "Slayer", "Hunter", "Mining", "Smithing", "Fishing", "Cooking",
-  "Firemaking", "Woodcutting", "Farming",
+  "Firemaking", "Woodcutting", "Farming", "Sailing",
 ];
+const SELECT = "h-8 w-full rounded-md border bg-background px-2 text-sm";
 
 interface Props {
   milestones: Record<string, FrenzyMilestone[]>;
+  pointsPerEhb: number | null;
   onChange: (milestones: Record<string, FrenzyMilestone[]>) => void;
 }
 
-function emptyMilestone(name = ""): FrenzyMilestone {
+function emptyMilestone(): FrenzyMilestone {
   return {
-    name,
-    point_step: 10,
-    tier1: 100,
-    tier2: 500,
-    tier3: 1000,
-    tier4: 5000,
-    multiplier: 1,
-    unit: "",
-    req_factor: 1,
+    name: "", tier1: 100, tier2: 500, tier3: 1000, tier4: 5000,
+    tier1_points: 10, tier2_points: 10, tier3_points: 10, tier4_points: 10,
+    multiplier: 1, unit: "", req_factor: 1,
   };
 }
 
-function MilestoneRow({
-  milestone,
-  category,
-  onUpdate,
-  onRemove,
-}: {
-  milestone: FrenzyMilestone;
-  category: Category;
-  onUpdate: (m: FrenzyMilestone) => void;
-  onRemove: () => void;
-}) {
-  function set<K extends keyof FrenzyMilestone>(key: K, value: FrenzyMilestone[K]) {
-    onUpdate({ ...milestone, [key]: value });
+function NameInput({ milestone, category, onUpdate }: { milestone: FrenzyMilestone; category: Category; onUpdate: (m: FrenzyMilestone) => void }): React.ReactElement {
+  if (category === "killcount") {
+    return <BossPicker value={milestone.name} onSelect={(b: OsrsBoss) => onUpdate({ ...milestone, name: b.name, unit: "KC" })} placeholder="Boss name..." />;
   }
-
-  function renderNameInput() {
-    if (category === "killcount") {
-      return (
-        <BossPicker
-          value={milestone.name}
-          onSelect={(b: OsrsBoss) => onUpdate({ ...milestone, name: b.name, unit: "KC" })}
-          placeholder="Boss name..."
-        />
-      );
-    }
-    if (category === "experience") {
-      return (
-        <select
-          value={milestone.name}
-          onChange={(e) => onUpdate({ ...milestone, name: e.target.value, unit: "XP" })}
-          className="h-8 w-full rounded-md border bg-background px-2 text-sm"
-        >
-          <option value="">Select skill...</option>
-          {SKILLS.map((s) => (
-            <option key={s} value={s}>{s}</option>
-          ))}
-        </select>
-      );
-    }
-    // cluescroll
-    return (
-      <select
-        value={milestone.name}
-        onChange={(e) => onUpdate({ ...milestone, name: e.target.value, unit: "Scrolls" })}
-        className="h-8 w-full rounded-md border bg-background px-2 text-sm"
-      >
-        <option value="">Select tier...</option>
-        {CLUE_TIERS.map((t) => (
-          <option key={t} value={`Clue Scrolls (${t})`}>
-            Clue Scrolls ({t})
-          </option>
-        ))}
-      </select>
-    );
-  }
-
+  const experience = category === "experience";
   return (
-    <div className="rounded-lg border bg-card p-3 space-y-2">
-      <div className="flex items-start gap-2">
-        <div className="flex-1">{renderNameInput()}</div>
-        <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={onRemove}>
-          <Trash2 className="h-3.5 w-3.5" />
-        </Button>
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        {(["tier1", "tier2", "tier3", "tier4"] as const).map((t, i) => (
-          <div key={t}>
-            <Label className="text-xs text-muted-foreground">T{i + 1} threshold</Label>
-            <Input
-              type="number"
-              value={milestone[t]}
-              onChange={(e) => set(t, Number(e.target.value))}
-              className="h-7 text-xs"
-            />
-          </div>
-        ))}
-      </div>
-      <div className="grid grid-cols-3 gap-2">
-        <div>
-          <Label className="text-xs text-muted-foreground">Points/tier</Label>
-          <Input
-            type="number"
-            value={milestone.point_step}
-            onChange={(e) => set("point_step", Number(e.target.value))}
-            className="h-7 text-xs"
-          />
-        </div>
-        <div>
-          <Label className="text-xs text-muted-foreground">T4 multiplier</Label>
-          <Input
-            type="number"
-            step="0.1"
-            value={milestone.multiplier}
-            onChange={(e) => set("multiplier", Number(e.target.value))}
-            className="h-7 text-xs"
-          />
-        </div>
-        <div>
-          <Label className="text-xs text-muted-foreground">Unit</Label>
-          <Input
-            value={milestone.unit}
-            onChange={(e) => set("unit", e.target.value)}
-            className="h-7 text-xs"
-          />
-        </div>
-      </div>
-    </div>
+    <select value={milestone.name} className={SELECT} onChange={(e) => onUpdate({ ...milestone, name: e.target.value, unit: experience ? "XP" : "Scrolls" })}>
+      <option value="">{experience ? "Select skill..." : "Select tier..."}</option>
+      {experience
+        ? SKILLS.map((s) => <option key={s} value={s}>{s}</option>)
+        : CLUE_TIERS.map((t) => <option key={t} value={`Clue Scrolls (${t})`}>Clue Scrolls ({t})</option>)}
+    </select>
   );
 }
 
-export function MilestoneEditor({ milestones, onChange }: Props) {
+export function MilestoneEditor({ milestones, pointsPerEhb, onChange }: Props): React.ReactElement {
   const [activeCategory, setActiveCategory] = useState<Category>("killcount");
-
+  const { data: ehb = [] } = useEfficiencyRates("ehb");
+  const { data: ehp = [] } = useEfficiencyRates("ehp");
+  const { data: bosses = [] } = useOsrsBosses();
+  const bossSlugs = useMemo(() => new Map(bosses.map((b) => [b.name.toLowerCase(), b.slug])), [bosses]);
   const currentMilestones: FrenzyMilestone[] = milestones[activeCategory] ?? [];
+  const rateKind = RATE_KIND[activeCategory];
 
-  function updateCategory(entries: FrenzyMilestone[]) {
+  function updateCategory(entries: FrenzyMilestone[]): void {
     onChange({ ...milestones, [activeCategory]: entries });
   }
 
-  function update(index: number, updated: FrenzyMilestone) {
-    const next = [...currentMilestones];
-    next[index] = updated;
-    updateCategory(next);
-  }
-
-  function remove(index: number) {
-    updateCategory(currentMilestones.filter((_, i) => i !== index));
-  }
-
-  function add() {
-    updateCategory([...currentMilestones, emptyMilestone()]);
+  function rateOf(m: FrenzyMilestone) {
+    if (activeCategory === "cluescroll") return null;
+    return milestoneRate(activeCategory, m.name, [...ehb, ...ehp], bossSlugs);
   }
 
   return (
     <div className="space-y-3">
       <div className="flex gap-2 flex-wrap">
         {CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveCategory(cat)}
-            className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
-              activeCategory === cat
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:text-foreground"
-            }`}
-          >
+          <button key={cat} onClick={() => setActiveCategory(cat)}
+            className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${activeCategory === cat ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
             {CATEGORY_LABELS[cat]}
-            <span className="ml-1.5 text-xs opacity-70">
-              {(milestones[cat] ?? []).length}
-            </span>
+            <span className="ml-1.5 text-xs opacity-70">{(milestones[cat] ?? []).length}</span>
           </button>
         ))}
       </div>
       <div className="space-y-2">
-        {currentMilestones.map((m, i) => (
-          <MilestoneRow
-            key={i}
-            milestone={m}
-            category={activeCategory}
-            onUpdate={(updated) => update(i, updated)}
-            onRemove={() => remove(i)}
-          />
-        ))}
-        <Button variant="outline" size="sm" onClick={add} className="w-full">
+        {currentMilestones.map((m, i) => {
+          const update = (next: FrenzyMilestone): void => updateCategory(currentMilestones.map((e, j) => (j === i ? next : e)));
+          return (
+            <MilestoneRow key={i} milestone={m} rateKind={rateKind} rate={rateOf(m)} pointsPerEhb={pointsPerEhb}
+              nameInput={<NameInput milestone={m} category={activeCategory} onUpdate={update} />}
+              onUpdate={update} onRemove={() => updateCategory(currentMilestones.filter((_, j) => j !== i))} />
+          );
+        })}
+        <Button variant="outline" size="sm" onClick={() => updateCategory([...currentMilestones, emptyMilestone()])} className="w-full">
           <Plus className="h-4 w-4 mr-2" />
           Add {CATEGORY_LABELS[activeCategory]}
         </Button>

@@ -6,7 +6,11 @@ function item(name: string): FrenzyItem {
   return { name, points: 1, required: 1, duplicate_required: 0, icon_url: null, drop_denom: null, kph: null };
 }
 
-const step = { point_step: 1, tier1: 1, tier2: 2, tier3: 3, tier4: 4, multiplier: 1, req_factor: 1 };
+const step = {
+  tier1: 1, tier2: 2, tier3: 3, tier4: 4,
+  tier1_points: 1, tier2_points: 1, tier3_points: 1, tier4_points: 1,
+  multiplier: 1, req_factor: 1,
+};
 const BOARD = {
   tiers: {
     "Tier 2": { order: 1, sources: [{ name: "Zulrah", hovertext: "", icon_url: "", items: [item("Tanzanite fang")] }] },

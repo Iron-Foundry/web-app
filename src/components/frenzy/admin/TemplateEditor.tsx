@@ -22,9 +22,9 @@ interface Props {
 }
 
 function draftOf(template?: FrenzyTemplate): FrenzyTemplateUpdate {
-  if (!template) return { name: "", description: null, tiers: {}, activities: [], milestones: {}, multipliers: [] };
-  const { name, description, tiers, activities, milestones, multipliers } = template;
-  return { name, description, tiers: assignItemPoints(tiers), activities, milestones, multipliers };
+  if (!template) return { name: "", description: null, points_per_ehb: null, tiers: {}, activities: [], milestones: {}, multipliers: [] };
+  const { name, description, points_per_ehb, tiers, activities, milestones, multipliers } = template;
+  return { name, description, points_per_ehb, tiers: assignItemPoints(tiers), activities, milestones, multipliers };
 }
 
 function firstCard(tiers: FrenzyTemplateUpdate["tiers"]): CardRef | null {
@@ -110,7 +110,7 @@ export function TemplateEditor({ template, onSaved, onCancel }: Props): React.Re
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
           <div className="min-w-0">
             {tab === "Activities" && <ActivityEditor activities={draft.activities} onChange={(a) => set("activities", a)} />}
-            {tab === "Milestones" && <MilestoneEditor milestones={draft.milestones} onChange={(m) => set("milestones", m)} />}
+            {tab === "Milestones" && <MilestoneEditor milestones={draft.milestones} pointsPerEhb={draft.points_per_ehb} onChange={(m) => set("milestones", m)} />}
             {tab === "Multipliers" && <MultiplierEditor multipliers={draft.multipliers} tiers={draft.tiers} onChange={(m) => set("multipliers", m)} />}
           </div>
           {summary}
