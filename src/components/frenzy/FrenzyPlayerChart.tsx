@@ -7,6 +7,15 @@ interface Props {
   history: FrenzyTeamHistory;
 }
 
+const MIN_HEIGHT = 220;
+const ROW_HEIGHT = 22;
+const AXIS_HEIGHT = 24;
+
+/** The chart height in px that gives each player a row tall enough for its name. */
+export function playerChartHeight(players: number): number {
+  return Math.max(MIN_HEIGHT, players * ROW_HEIGHT + AXIS_HEIGHT);
+}
+
 export function FrenzyPlayerChart({ history }: Props) {
   const entries = Object.entries(history.player_contribution)
     .map(([rsn, pts], i) => ({ rsn, points: Math.floor(pts), color: TEAM_COLORS[i % TEAM_COLORS.length] ?? "#888" }))
@@ -17,11 +26,11 @@ export function FrenzyPlayerChart({ history }: Props) {
   }
 
   return (
-    <ChartContainer config={{}} className="h-[220px] w-full">
+    <ChartContainer config={{}} className="w-full" style={{ height: playerChartHeight(entries.length) }}>
       <BarChart data={entries} layout="vertical" margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid horizontal={false} strokeDasharray="3 3" />
         <XAxis type="number" tickLine={false} axisLine={false} tickFormatter={(v) => v.toLocaleString()} tick={{ fontSize: 11 }} />
-        <YAxis type="category" dataKey="rsn" tickLine={false} axisLine={false} width={90} tick={{ fontSize: 11 }} />
+        <YAxis type="category" dataKey="rsn" interval={0} tickLine={false} axisLine={false} width={90} tick={{ fontSize: 11 }} />
         <Tooltip
           content={({ active, payload }) => {
             if (!active || !payload?.[0]) return null;
