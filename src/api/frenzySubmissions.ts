@@ -13,6 +13,7 @@ export interface SubmissionFilters {
   source?: string;
   player_rsn?: string;
   auto_approved?: boolean;
+  likely_duplicate?: boolean;
   submitted_after?: string;
   submitted_before?: string;
   q?: string;

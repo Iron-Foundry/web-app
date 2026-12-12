@@ -21,6 +21,8 @@ export interface SubmissionFilterState {
   setSourceFilter: (v: string) => void;
   autoApprovedFilter: string;
   setAutoApprovedFilter: (v: string) => void;
+  likelyDuplicateFilter: string;
+  setLikelyDuplicateFilter: (v: string) => void;
   submittedAfter: string;
   setSubmittedAfter: (v: string) => void;
   submittedBefore: string;
@@ -42,6 +44,7 @@ export function useSubmissionFilters(): SubmissionFilterState {
   const [typeFilter, setTypeFilter] = useState("");
   const [sourceFilter, setSourceFilter] = useState("");
   const [autoApprovedFilter, setAutoApprovedFilter] = useState("");
+  const [likelyDuplicateFilter, setLikelyDuplicateFilter] = useState("");
   const [submittedAfter, setSubmittedAfter] = useState("");
   const [submittedBefore, setSubmittedBefore] = useState("");
 
@@ -57,6 +60,7 @@ export function useSubmissionFilters(): SubmissionFilterState {
     ...(sourceFilter && { source: sourceFilter }),
     ...(debouncedPlayerRsn && { player_rsn: debouncedPlayerRsn }),
     ...(autoApprovedFilter && { auto_approved: autoApprovedFilter === "true" }),
+    ...(likelyDuplicateFilter && { likely_duplicate: true }),
     ...(submittedAfter && {
       submitted_after: new Date(submittedAfter).toISOString(),
     }),
@@ -71,6 +75,7 @@ export function useSubmissionFilters(): SubmissionFilterState {
     typeFilter,
     sourceFilter,
     autoApprovedFilter,
+    likelyDuplicateFilter,
     submittedAfter,
     submittedBefore,
     debouncedPlayerRsn,
@@ -85,6 +90,7 @@ export function useSubmissionFilters(): SubmissionFilterState {
     setTypeFilter("");
     setSourceFilter("");
     setAutoApprovedFilter("");
+    setLikelyDuplicateFilter("");
     setSubmittedAfter("");
     setSubmittedBefore("");
     setPlayerRsn("");
@@ -109,6 +115,8 @@ export function useSubmissionFilters(): SubmissionFilterState {
     setSourceFilter,
     autoApprovedFilter,
     setAutoApprovedFilter,
+    likelyDuplicateFilter,
+    setLikelyDuplicateFilter,
     submittedAfter,
     setSubmittedAfter,
     submittedBefore,

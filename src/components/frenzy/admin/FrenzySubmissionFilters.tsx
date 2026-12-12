@@ -51,6 +51,8 @@ export function FrenzySubmissionFilterPanel({ f, teams }: Props): React.ReactEle
       <FilterSelect label="Source" value={f.sourceFilter} onChange={set(f.setSourceFilter)} options={SOURCE_OPTIONS} />
       <FilterSelect label="Auto-approved" value={f.autoApprovedFilter} onChange={set(f.setAutoApprovedFilter)}
         options={[{ value: "true", label: "Yes" }, { value: "false", label: "No" }]} />
+      <FilterSelect label="Likely duplicates" value={f.likelyDuplicateFilter} onChange={set(f.setLikelyDuplicateFilter)}
+        options={[{ value: "true", label: "Only" }]} />
       <div className="flex flex-col gap-1">
         <label className="text-xs font-medium text-muted-foreground">Submitted after</label>
         <input type="date" className="text-sm border rounded px-2 py-1.5 bg-background h-8" value={f.submittedAfter} onChange={(e) => set(f.setSubmittedAfter)(e.target.value)} />
@@ -75,6 +77,7 @@ export function FrenzySubmissionFilterChips({ f, teams }: Props): React.ReactEle
       {f.sourceFilter && <Chip label={`Source: ${sourceLabel(f.sourceFilter)}`} onRemove={clear(f.setSourceFilter)} />}
       {f.debouncedPlayerRsn && <Chip label={`Player: ${f.debouncedPlayerRsn}`} onRemove={clear(f.setPlayerRsn)} />}
       {f.autoApprovedFilter && <Chip label={`Auto-approved: ${f.autoApprovedFilter === "true" ? "Yes" : "No"}`} onRemove={clear(f.setAutoApprovedFilter)} />}
+      {f.likelyDuplicateFilter && <Chip label="Likely duplicates" onRemove={clear(f.setLikelyDuplicateFilter)} />}
       {f.submittedAfter && <Chip label={`After: ${f.submittedAfter}`} onRemove={clear(f.setSubmittedAfter)} />}
       {f.submittedBefore && <Chip label={`Before: ${f.submittedBefore}`} onRemove={clear(f.setSubmittedBefore)} />}
     </div>
