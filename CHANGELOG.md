@@ -14,6 +14,8 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The frenzy card editor has a Points multiplier field. It scales the points of all items on the card, and the drop and kill rates stay the same.
+
 - A Group button on a frenzy KC milestone adds up to two more bosses whose kills count towards the same tiers. The milestone is named for its bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. No boss of a group shows in another row's search.
 
 ### Changed

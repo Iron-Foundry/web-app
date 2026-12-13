@@ -71,6 +71,18 @@ export function CardEditor({ tierName, source, onUpdate, onRemove }: Props): Rea
               className="h-8 text-sm"
             />
           </div>
+          <div className="space-y-1">
+            <Label className="text-xs text-muted-foreground">Points multiplier</Label>
+            <Input
+              type="number"
+              min={0}
+              step={0.05}
+              value={source.multiplier ?? 1}
+              aria-label={`${source.name} points multiplier`}
+              onChange={(e) => onUpdate({ ...source, multiplier: Number(e.target.value) || undefined })}
+              className="h-8 w-24 text-sm"
+            />
+          </div>
         </div>
       </div>
       <div className="space-y-2">

@@ -21,6 +21,8 @@ export interface FrenzySource {
   items: FrenzyItem[];
   /** More names the game sends for this card's drops, such as `Artio` on a Callisto card. */
   game_sources?: string[];
+  /** Scales the card's item points above the base from the cap; 1 when unset. The drop and kill rates stay as they are. */
+  multiplier?: number;
 }
 
 export interface FrenzyTierData {
