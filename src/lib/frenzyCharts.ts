@@ -62,6 +62,31 @@ export function recomputeSeries(raw: FrenzyHistoryPoint[], type: TypeFilter, pla
     });
 }
 
+export interface PlayerPointRows {
+  /** The players by their final total, highest first. */
+  players: string[];
+  /** One row a submission: its `time` label and each player's running total. */
+  rows: Record<string, string | number>[];
+}
+
+/** Each player's running total at each submission, from the steps of the team's cumulative series. */
+export function playerPointRows(series: FrenzyHistoryPoint[]): PlayerPointRows {
+  const totals: Record<string, number> = {};
+  for (const p of series) totals[p.player_rsn] = 0;
+  const rows = withDeltas(series).map((p) => {
+    totals[p.player_rsn] = (totals[p.player_rsn] ?? 0) + p.delta;
+    const time = new Date(p.timestamp).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return { time, ...Object.fromEntries(Object.entries(totals).map(([rsn, v]) => [rsn, Math.floor(v)])) };
+  });
+  const players = Object.keys(totals).sort((a, b) => (totals[b] ?? 0) - (totals[a] ?? 0));
+  return { players, rows };
+}
+
+/** A distinct colour for the player at `index`, spread round the hue wheel by the golden angle. */
+export function playerColor(index: number): string {
+  return `hsl(${Math.round((index * 137.5) % 360)},65%,58%)`;
+}
+
 export function recomputeContribution(raw: FrenzyHistoryPoint[], type: TypeFilter, player: string): Record<string, number> {
   const contribution: Record<string, number> = {};
   for (const p of withDeltas(raw)) {
