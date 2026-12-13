@@ -38,7 +38,7 @@ export function FrenzyPointsChart({ history }: Props) {
         <Line
           type="stepAfter"
           dataKey="points"
-          stroke="hsl(var(--primary))"
+          stroke="var(--primary)"
           strokeWidth={2}
           dot={false}
           activeDot={{ r: 4 }}

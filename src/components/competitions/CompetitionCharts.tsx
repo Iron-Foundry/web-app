@@ -26,7 +26,7 @@ export function ClassicChart({ participations, metric }: { participations: Metri
 
 export function TeamChart({ teams, metric }: { teams: TeamRow[]; metric: string }) {
   const chartData = teams.map((t) => ({ name: t.team_name, gained: t.total_gained }));
-  const config = { gained: { label: "Team Total", color: "hsl(var(--primary))" } };
+  const config = { gained: { label: "Team Total", color: "var(--primary)" } };
   return (
     <ChartContainer config={config} className="h-64 w-full">
       <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 48, left: 8 }}>
