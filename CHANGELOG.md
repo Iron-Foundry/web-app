@@ -14,12 +14,15 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- A frenzy card with Frenzy active burns on its bottom edge: the edge glows and flickers, flame tongues lick up from it, and embers rise slowly, each at its own speed and drift. The fire covers the card border, follows the rounded corners, and also plays under reduced motion.
+- All frenzy cards show "Frenzy 1.25x" beside the rates button. It turns green once each item on the card has one copy, and the card points then include it. A hover explains the rule and counts the items still to go.
 - The frenzy card editor has a Points multiplier field. It scales the points of all items on the card, and the drop and kill rates stay the same.
 
 - A Group button on a frenzy KC milestone adds up to two more bosses whose kills count towards the same tiers. The milestone is named for its bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. No boss of a group shows in another row's search.
 
 ### Changed
 
+- The frenzy milestone columns share the height of the shortest group, the group with the fewest milestones. A longer group scrolls inside that height. Each group shows whole on a narrow screen, and when the groups wrap onto two rows.
 - The frenzy milestone and activity cards show each tier's threshold over the points it pays, green once reached, and T4 shows the multiplier beside its points. On your own team page, an activity or milestone that Wise Old Man tracks shows "Wise Old Man" in place of Submit, and the submit panel's search leaves it out. The milestone groups share the section's width, so a card without a category leaves no empty column.
 - The frenzy template editor leaves out of the boss and activity search, and of the skill and clue lists, each name already on the card as an activity or a milestone, so a card cannot name one twice.
 - A frenzy activity or milestone has its own points for each tier, T1 points to T4 points, in place of one Points/tier value. The team page sums the points of each reached tier and shows the total as the max. A template has a Points/EHB field. On a Kill Count or Experience milestone, Calculate fills the four tier points with the hours to reach each threshold times Points/EHB, from the WOM ironman EHB rate of the boss or the highest EHP rate of the skill. A line under the name shows the rate, or says that there is none. Staff can still edit the points.
@@ -27,6 +30,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The frenzy team page's Points over time chart draws its line, and the competition team chart draws its bars. Both read the theme colour through `hsl()`, which the hex theme tokens make invalid, so the browser drew nothing.
 - The frenzy milestone boss search finds the regular Nightmare for "The Nightmare". The search ignores case, apostrophes and a leading "The", so "phosanis" finds Phosani's Nightmare and "gauntlet" finds The Gauntlet.
 - The frenzy milestone editor offers Sailing as an Experience skill.
 - The frenzy player contribution chart showed only every other player name in a large team. Each player now gets a row of 22px, the chart grows with the team from its 220px minimum, and every name shows.

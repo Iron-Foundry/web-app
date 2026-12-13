@@ -378,3 +378,54 @@
 @keyframes draft-spot { 0% { opacity: 0; visibility: visible; } 8%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 @keyframes draft-burst { from { opacity: 0.9; transform: scale(0.2); } to { opacity: 0; transform: scale(1.6); } }
 @keyframes draft-breathe { 50% { transform: scale(1.05); opacity: 0.85; } }
+
+/* The fire on the bottom edge of a frenzy card with Frenzy active (bench F1 Burning edge).
+   src/index.css stops all animation under reduced motion with !important. The operator ruled that the
+   fire plays there too, so each animation here is !important and wins on its class. */
+.frenzy-fire { position: relative; isolation: isolate; }
+/* inset -1px covers the card border. margin 0: the card's space-y would lift the layer off the bottom edge. */
+.frenzy-fire-layer {
+  position: absolute; inset: -1px; margin: 0; border-radius: inherit; overflow: hidden;
+  z-index: -1; pointer-events: none;
+}
+.frenzy-fire-glow {
+  position: absolute; inset: auto 0 0 0; height: 40%;
+  background: linear-gradient(to top, rgb(255 96 24 / 0.42), rgb(255 120 30 / 0.16) 45%, transparent);
+  animation: frenzy-fire-flicker 2.6s ease-in-out infinite alternate !important;
+}
+.frenzy-fire-edge {
+  position: absolute; inset: auto 0 0 0; height: 2px;
+  background: linear-gradient(90deg, #ff4d12, #ffb347 20%, #ff7a1a 45%, #ffd27a 65%, #ff5a1f 85%, #ffb347);
+  box-shadow: 0 -4px 12px 3px rgb(255 110 30 / 0.65);
+  animation: frenzy-fire-flicker 1.7s ease-in-out infinite alternate !important;
+}
+.frenzy-fire-tongue {
+  position: absolute; bottom: -12px; left: var(--x); width: var(--w); height: var(--h);
+  margin-left: calc(var(--w) / -2); transform-origin: 50% 100%;
+  border-radius: 50% 50% 35% 35% / 75% 75% 25% 25%;
+  background: radial-gradient(55% 70% at 50% 100%, rgb(255 236 170 / 0.95), rgb(255 150 40 / 0.85) 30%, rgb(230 70 20 / 0.5) 62%, transparent 100%);
+  filter: blur(3px); mix-blend-mode: screen;
+  animation: frenzy-fire-lick var(--t) ease-in-out var(--d) infinite alternate !important;
+}
+.light .frenzy-fire-tongue { mix-blend-mode: normal; opacity: 0.85; }
+.frenzy-fire-ember {
+  position: absolute; bottom: 6px; left: var(--x); width: var(--s); height: var(--s); border-radius: 9999px;
+  background: #ffe6a8; box-shadow: 0 0 5px 2px rgb(255 140 40 / 0.85); opacity: 0;
+  animation: frenzy-fire-rise var(--t) linear var(--d) infinite !important;
+}
+.light .frenzy-fire-ember { background: #ff9a2e; box-shadow: 0 0 4px 1px rgb(230 80 10 / 0.7); }
+
+@keyframes frenzy-fire-flicker { 0% { opacity: 0.7; } 30% { opacity: 1; } 55% { opacity: 0.8; } 80% { opacity: 0.95; } 100% { opacity: 0.75; } }
+@keyframes frenzy-fire-lick {
+  0% { transform: translateX(0) scale(1, 0.72); opacity: 0.75; }
+  35% { transform: translateX(-4%) scale(0.92, 1.05); opacity: 1; }
+  70% { transform: translateX(3%) scale(1.06, 0.86); opacity: 0.85; }
+  100% { transform: translateX(-2%) scale(0.95, 1); opacity: 0.95; }
+}
+@keyframes frenzy-fire-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  8% { opacity: 1; }
+  45% { transform: translate(calc(var(--dx) * 0.4), calc(var(--rise) * -0.45)) scale(0.9); }
+  75% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--rise) * -1)) scale(0.35); }
+}

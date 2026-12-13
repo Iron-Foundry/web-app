@@ -1,5 +1,5 @@
 import type { FrenzyActivity, FrenzyItem, FrenzyMilestone, FrenzyMultiplier, FrenzySource } from "@/types/frenzyTemplate";
-import type { FrenzyTeamProgress, TeamScoreBreakdown } from "@/types/frenzy";
+import { FRENZY_FACTOR, isFrenzyCard, itemKey } from "@/lib/frenzyCard";
 import { roundHalfUp } from "@/lib/frenzyPoints";
 
 export const TEAM_COLORS = [
@@ -67,59 +67,11 @@ export function isMultiplierUnlocked(mult: FrenzyMultiplier, itemCounts: Record<
   return mult.requirement.every((req) => (itemCounts[req] ?? 0) > 0);
 }
 
-function calcSourcePoints(
-  tierName: string,
-  source: FrenzySource,
-  itemProgress: Record<string, number>,
-  unlockedMultipliers: FrenzyMultiplier[],
-): number {
-  let pts = 0;
-  for (const item of source.items) {
-    const key = `${tierName}.${source.name}.${item.name}`;
-    const obtained = itemProgress[key] ?? 0;
-    pts += calcItemPoints(item, obtained);
-  }
-  const factor = unlockedMultipliers
-    .filter((m) => m.affects.includes(source.name))
-    .reduce((acc, m) => acc * m.factor, 1);
-  return roundHalfUp(pts * factor);
-}
-
-function calcTotalPoints(
-  tiers: Record<string, { sources: FrenzySource[] }>,
-  activities: FrenzyActivity[],
-  milestones: Record<string, FrenzyMilestone[]>,
-  multipliers: FrenzyMultiplier[],
-  progress: FrenzyTeamProgress,
-): TeamScoreBreakdown {
-  const { item_progress, activity_progress, milestone_progress } = progress;
-
-  const counts = itemCountsByName(tiers, item_progress);
-  const unlocked = multipliers.filter((m) => isMultiplierUnlocked(m, counts));
-
-  const tier_points: Record<string, number> = {};
-  for (const [tierName, tierData] of Object.entries(tiers)) {
-    let t = 0;
-    for (const source of tierData.sources) {
-      t += calcSourcePoints(tierName, source, item_progress, unlocked);
-    }
-    tier_points[tierName] = t;
-  }
-
-  const activity_points = activities.reduce(
-    (acc, act) => acc + calcTierEntryPoints(act, activity_progress[act.name] ?? 0),
-    0,
-  );
-
-  let milestone_points = 0;
-  for (const entries of Object.values(milestones)) {
-    for (const entry of entries) {
-      milestone_points += calcTierEntryPoints(entry, milestone_progress[entry.name] ?? 0);
-    }
-  }
-
-  const total = Object.values(tier_points).reduce((a, b) => a + b, 0) + activity_points + milestone_points;
-  return { tier_points, activity_points, milestone_points, total };
+/** A card's points: its items' points times the card's unlocked multipliers, and times Frenzy once each item has one copy. Matches api-backend `_tier_points`. */
+export function cardPoints(tierName: string, source: FrenzySource, itemProgress: Record<string, number>, factor: number): number {
+  const pts = source.items.reduce((acc, item) => acc + calcItemPoints(item, itemProgress[itemKey(tierName, source.name, item.name)] ?? 0), 0);
+  const frenzy = isFrenzyCard(tierName, source, itemProgress) ? FRENZY_FACTOR : 1;
+  return roundHalfUp(pts * factor * frenzy);
 }
 
 export function getTiersCompleted(

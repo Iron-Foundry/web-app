@@ -1,6 +1,7 @@
-import { calcItemPoints } from "@/lib/frenzy";
-import { STATE_TEXT, cardState, isTypedCard, itemKey, itemState } from "@/lib/frenzyCard";
-import { roundHalfUp } from "@/lib/frenzyPoints";
+import { calcItemPoints, cardPoints } from "@/lib/frenzy";
+import { STATE_TEXT, cardState, isFrenzyCard, isTypedCard, itemKey, itemState } from "@/lib/frenzyCard";
+import { FrenzyCardFire } from "./FrenzyCardFire";
+import { FrenzyCardMultiplier } from "./FrenzyCardMultiplier";
 import { FrenzyItemList } from "./FrenzyItemList";
 import { FrenzyRatePopover } from "./FrenzyRatePopover";
 import { SourceFlagButton } from "./plan/FrenzyTeamPlanContext";
@@ -59,10 +60,13 @@ export function FrenzySourceCard({ tierName, source, itemProgress, factor }: Pro
   const obtained = (item: FrenzyItem): number => itemProgress[itemKey(tierName, source.name, item.name)] ?? 0;
   const states = source.items.map((item) => itemState(item, obtained(item)));
   const done = states.filter((s) => s !== "none").length;
-  const points = roundHalfUp(source.items.reduce((acc, item) => acc + calcItemPoints(item, obtained(item)), 0) * factor);
+  const points = cardPoints(tierName, source, itemProgress, factor);
+  const held = source.items.filter((item) => obtained(item) >= 1).length;
   const total = source.items.length;
+  const onFire = isFrenzyCard(tierName, source, itemProgress);
   return (
-    <article className="rounded-xl border bg-card p-4 space-y-3" title={source.hovertext || undefined}>
+    <article className={`rounded-xl border bg-card p-4 space-y-3 ${onFire ? "frenzy-fire" : ""}`} title={source.hovertext || undefined}>
+      {onFire && <FrenzyCardFire />}
       <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3">
         <FrenzyCardImage source={source} />
         <div className="flex min-w-0 flex-col justify-between gap-1">
@@ -77,7 +81,8 @@ export function FrenzySourceCard({ tierName, source, itemProgress, factor }: Pro
               <span>{points.toLocaleString()} pts</span>
             </p>
           </div>
-          <div className="flex justify-end">
+          <div className="flex items-center justify-between gap-2">
+            <FrenzyCardMultiplier held={held} total={total} />
             <FrenzyRatePopover source={source} />
           </div>
         </div>

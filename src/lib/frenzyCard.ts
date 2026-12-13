@@ -81,6 +81,14 @@ export function measuredBy(killRateSource: string | null | undefined): string {
   return killRateSource ? (MEASURED_BY[killRateSource] ?? killRateSource) : "-";
 }
 
+/** The Frenzy multiplier of a card on which each item has one copy. Matches api-backend `FRENZY_FACTOR`. */
+export const FRENZY_FACTOR = 1.25;
+
+/** True when each item on the card has one copy, whatever its required count. */
+export function isFrenzyCard(tierName: string, source: FrenzySource, itemProgress: Record<string, number>): boolean {
+  return source.items.length > 0 && source.items.every((i) => (itemProgress[itemKey(tierName, source.name, i.name)] ?? 0) >= 1);
+}
+
 export function cardFactor(cardName: string, unlocked: FrenzyMultiplier[]): number {
   return unlocked.filter((m) => m.affects.includes(cardName)).reduce((acc, m) => acc * m.factor, 1);
 }
