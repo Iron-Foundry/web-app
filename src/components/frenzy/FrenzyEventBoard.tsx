@@ -2,7 +2,7 @@ import { FrenzyActivityList } from "./FrenzyActivityList";
 import { FrenzyMilestoneGroup } from "./FrenzyMilestoneGroup";
 import { FrenzyMultiplierPanel } from "./FrenzyMultiplierPanel";
 import { FrenzySourceCard } from "./FrenzySourceCard";
-import { Section } from "./FrenzyTeamSections";
+import { milestoneScroll, Section } from "./FrenzyTeamSections";
 import { FrenzyTeamRail, sectionId, type RailEntry } from "./FrenzyTeamRail";
 import { useActiveBoard } from "@/hooks/useFrenzy";
 import { orderedTiers } from "@/lib/frenzyCard";
@@ -46,8 +46,14 @@ export function FrenzyEventBoard(): React.ReactElement {
         </Section>
         <Section id={sectionId("Milestones")} title="Milestones">
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-            {Object.entries(board.milestones).map(([category, list]) => (
-              <FrenzyMilestoneGroup key={category} category={category} milestones={list} milestoneProgress={NO_PROGRESS} />
+            {Object.entries(board.milestones).map(([category, list], i, all) => (
+              <FrenzyMilestoneGroup
+                key={category}
+                category={category}
+                milestones={list}
+                milestoneProgress={NO_PROGRESS}
+                scroll={milestoneScroll(all.map(([, l]) => l.length), i)}
+              />
             ))}
           </div>
         </Section>

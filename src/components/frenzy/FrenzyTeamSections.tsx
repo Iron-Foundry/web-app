@@ -1,5 +1,5 @@
 import { FrenzyActivityList } from "./FrenzyActivityList";
-import { FrenzyMilestoneGroup } from "./FrenzyMilestoneGroup";
+import { FrenzyMilestoneGroup, type MilestoneScroll } from "./FrenzyMilestoneGroup";
 import { FrenzyMultiplierPanel } from "./FrenzyMultiplierPanel";
 import { FrenzySourceCard } from "./FrenzySourceCard";
 import { FrenzyTeamCharts } from "./FrenzyTeamCharts";
@@ -31,6 +31,18 @@ export function Section({ id, title, aside, children }: { id: string; title: str
 export function milestoneColumns(groups: number): string {
   if (groups <= 1) return "";
   return groups === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3";
+}
+
+/**
+ * The breakpoint from which milestone group `index` scrolls inside the height of the shortest group, or null.
+ * The shortest group has the fewest milestones. An empty group, or more than three groups, never scrolls.
+ */
+export function milestoneScroll(counts: number[], index: number): MilestoneScroll {
+  const filled = counts.filter((n) => n > 0);
+  if (counts.length > 3 || filled.length < 2 || (counts[index] ?? 0) === 0) return null;
+  const shortest = counts.indexOf(Math.min(...filled));
+  if (index === shortest) return null;
+  return counts.length === 2 ? "sm" : "xl";
 }
 
 const PLAN_ENTRIES: RailEntry[] = [
@@ -84,8 +96,14 @@ export function FrenzyTeamSections({ detail, teamSlug, plan }: { detail: FrenzyT
         </Section>
         <Section id={sectionId("Milestones")} title="Milestones" aside={`${Math.floor(scores.milestone_points).toLocaleString()} pts`}>
           <div className={`grid grid-cols-1 ${milestoneColumns(milestoneGroups.length)} gap-6`}>
-            {milestoneGroups.map(([category, list]) => (
-              <FrenzyMilestoneGroup key={category} category={category} milestones={list} milestoneProgress={progress.milestone_progress} />
+            {milestoneGroups.map(([category, list], i, all) => (
+              <FrenzyMilestoneGroup
+                key={category}
+                category={category}
+                milestones={list}
+                milestoneProgress={progress.milestone_progress}
+                scroll={milestoneScroll(all.map(([, l]) => l.length), i)}
+              />
             ))}
           </div>
         </Section>
