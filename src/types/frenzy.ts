@@ -138,7 +138,7 @@ export interface FrenzyEventHistoryTeam {
   id: number;
   name: string;
   slug: string;
-  series: Array<{ timestamp: string; total_points: number }>;
+  series: Array<{ timestamp: string; total_points: number; player_rsn: string }>;
 }
 
 export interface FrenzyEventHistory {

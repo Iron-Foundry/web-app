@@ -1921,7 +1921,7 @@ export interface paths {
         };
         /**
          * Get Event History
-         * @description All teams' cumulative points over time - used for rank-over-time chart.
+         * @description All teams' cumulative points over time, each step with the player it came from.
          */
         get: operations["get_event_history_frenzy_active_history_get"];
         put?: never;
@@ -2700,6 +2700,30 @@ export interface paths {
          *     alone, and both post to the feed webhook.
          */
         patch: operations["patch_submission_frenzy_events__event_id__submissions__submission_id__patch"];
+        trace?: never;
+    };
+    "/frenzy/events/{event_id}/submissions/{submission_id}/credit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Submission Credit
+         * @description Credit a submission to another signup on the submission's team.
+         *
+         *     The submission takes the signup's Discord user and RSN. Its status, its card
+         *     item and the team's points stay the same. 422 when the signup is on another
+         *     team or in another event.
+         */
+        put: operations["put_submission_credit_frenzy_events__event_id__submissions__submission_id__credit_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/frenzy/events/{event_id}/sync-wom": {
@@ -6852,7 +6876,7 @@ export interface components {
         };
         /**
          * FrenzySignupOut
-         * @description One signup in the staff list.
+         * @description One signup in the staff list. `team_id` is null while the signup is unplaced.
          */
         FrenzySignupOut: {
             /** Account Id */
@@ -6870,6 +6894,8 @@ export interface components {
              * Format: date-time
              */
             signed_up_at: string;
+            /** Team Id */
+            team_id: number | null;
             /** Wants Captain */
             wants_captain: boolean;
         };
@@ -8259,6 +8285,14 @@ export interface components {
              * @default []
              */
             proof_urls: string[];
+        };
+        /**
+         * SubmissionCredit
+         * @description The signup a submission is credited to.
+         */
+        SubmissionCredit: {
+            /** Signup Id */
+            signup_id: number;
         };
         /**
          * SubmissionPatch
@@ -14948,6 +14982,44 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["SubmissionPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_submission_credit_frenzy_events__event_id__submissions__submission_id__credit_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+                submission_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionCredit"];
             };
         };
         responses: {

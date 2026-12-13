@@ -40,6 +40,18 @@ export function usePatchSubmission() {
   });
 }
 
+export function useCreditSubmission() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ eventId, submissionId, signupId }: { eventId: number; submissionId: number; signupId: number }) =>
+      frenzySubmissionsApi.creditSubmission(eventId, submissionId, signupId),
+    onSuccess: (_result, { eventId }) => {
+      qc.invalidateQueries({ queryKey: submissionLists(eventId) });
+      qc.invalidateQueries({ queryKey: queryKeys.frenzy.active() });
+    },
+  });
+}
+
 export function useDeleteSubmission() {
   const qc = useQueryClient();
   return useMutation({

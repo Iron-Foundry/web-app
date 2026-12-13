@@ -8,13 +8,14 @@ interface TooltipEntry {
 interface Props {
   active?: boolean;
   payload?: TooltipEntry[];
-  /** Shows only the highest `limit` entries, highest first, and counts the rest. */
+  /** Shows only the highest `limit` entries and counts the rest. All entries show highest first. */
   limit?: number;
 }
 
 export function FrenzyChartTooltip({ active, payload, limit }: Props): React.ReactElement | null {
   if (!active || !payload?.length) return null;
-  const shown = limit ? [...payload].sort((a, b) => b.value - a.value).slice(0, limit) : payload;
+  const ranked = [...payload].sort((a, b) => b.value - a.value);
+  const shown = limit ? ranked.slice(0, limit) : ranked;
   const hidden = payload.length - shown.length;
   return (
     <div className="rounded border border-border bg-card px-3 py-2 text-xs shadow-lg space-y-1">

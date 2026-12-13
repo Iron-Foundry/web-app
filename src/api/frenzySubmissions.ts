@@ -52,6 +52,11 @@ export const frenzySubmissionsApi = {
       `/frenzy/events/${eventId}/submissions/${submissionId}`,
       { method: "PATCH", body: JSON.stringify(data) },
     ),
+  creditSubmission: (eventId: number, submissionId: number, signupId: number) =>
+    apiFetch<{ ok: boolean; player_rsn: string }>(
+      `/frenzy/events/${eventId}/submissions/${submissionId}/credit`,
+      { method: "PUT", body: JSON.stringify({ signup_id: signupId }) },
+    ),
   deleteSubmission: (eventId: number, submissionId: number) =>
     apiFetch<{ ok: boolean }>(
       `/frenzy/events/${eventId}/submissions/${submissionId}`,

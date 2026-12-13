@@ -60,7 +60,8 @@ export function FrenzyItemRow({ item, onUpdate, onRemove }: Props): React.ReactE
     setAsking(false);
     if (known.data?.length) setPicking(true);
   }, [asking, known.isPending, known.isFetching, known.data]);
-  const byHand = !item.rate_source || !item.kph;
+  const [kphByHand, setKphByHand] = useState(!item.kph);
+  const byHand = !item.rate_source || kphByHand;
   return (
     <div className="rounded-lg border bg-muted/30 p-3 space-y-2.5">
       <div className="flex items-center gap-2">
@@ -70,7 +71,9 @@ export function FrenzyItemRow({ item, onUpdate, onRemove }: Props): React.ReactE
             value={item.name}
             onSelect={(osrs: OsrsItem) => {
               onUpdate(pickedItem(item, osrs.name, osrs.icon_url));
-              if (osrs.name !== item.name) setAsking(true);
+              if (osrs.name === item.name) return;
+              setAsking(true);
+              setKphByHand(true);
             }}
           />
         </div>
@@ -94,7 +97,10 @@ export function FrenzyItemRow({ item, onUpdate, onRemove }: Props): React.ReactE
         onOpenChange={setPicking}
         itemName={item.name}
         current={item.rate_source}
-        onPick={(row) => onUpdate(applyRateRow(item, row))}
+        onPick={(row) => {
+          onUpdate(applyRateRow(item, row));
+          setKphByHand(!row.kills_per_hour);
+        }}
         onByHand={() => onUpdate({ ...item, rate_source: null, kill_rate_source: null, rate_category: null })}
       />
     </div>

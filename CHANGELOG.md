@@ -14,6 +14,7 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The staff frenzy Submissions table has a Credit button on each row. It opens a search of the submission's team, and staff credit the submission to the teammate they pick. The status and the points stay the same.
 - A frenzy card with Frenzy active burns on its bottom edge: the edge glows and flickers, flame tongues lick up from it, and embers rise slowly, each at its own speed and drift. The fire covers the card border, follows the rounded corners, and also plays under reduced motion.
 - All frenzy cards show "Frenzy 1.25x" beside the rates button. It turns green once each item on the card has one copy, and the card points then include it. A hover explains the rule and counts the items still to go.
 - The frenzy card editor opens the rate source dialog after you pick an item, when OSRSClans has a rate for that item. A pick of a different item clears the old item's rate, so the item does not keep a rate that is not its own.
@@ -31,6 +32,8 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The frenzy chart tooltips list the teams or players from the highest points to the lowest, in the order of the lines on the chart. The order followed the team or player list.
+- The frenzy card editor keeps the KPH field open while you type a kill rate for an item whose rate source has no kill rate. The field closed after the first digit, so "90" saved as 9.
 - The frenzy team page's Points over time chart draws one line for each player, each player's running total in its own colour, in place of one team line. The tooltip lists the 10 highest players at that point. The Type and Player filters still apply.
 - The frenzy team page's Points over time chart draws its line, and the competition team chart draws its bars. Both read the theme colour through `hsl()`, which the hex theme tokens make invalid, so the browser drew nothing.
 - The frenzy milestone boss search finds the regular Nightmare for "The Nightmare". The search ignores case, apostrophes and a leading "The", so "phosanis" finds Phosani's Nightmare and "gauntlet" finds The Gauntlet.
