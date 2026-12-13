@@ -16,6 +16,7 @@ component. Entries land under Unreleased until then.
 
 - A frenzy card with Frenzy active burns on its bottom edge: the edge glows and flickers, flame tongues lick up from it, and embers rise slowly, each at its own speed and drift. The fire covers the card border, follows the rounded corners, and also plays under reduced motion.
 - All frenzy cards show "Frenzy 1.25x" beside the rates button. It turns green once each item on the card has one copy, and the card points then include it. A hover explains the rule and counts the items still to go.
+- The frenzy card editor opens the rate source dialog after you pick an item, when OSRSClans has a rate for that item. A pick of a different item clears the old item's rate, so the item does not keep a rate that is not its own.
 - The frenzy card editor has a Points multiplier field. It scales the points of all items on the card, and the drop and kill rates stay the same.
 
 - A Group button on a frenzy KC milestone adds up to two more bosses whose kills count towards the same tiers. The milestone is named for its bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. No boss of a group shows in another row's search.
@@ -30,6 +31,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The frenzy team page's Points over time chart draws one line for each player, each player's running total in its own colour, in place of one team line. The tooltip lists the 10 highest players at that point. The Type and Player filters still apply.
 - The frenzy team page's Points over time chart draws its line, and the competition team chart draws its bars. Both read the theme colour through `hsl()`, which the hex theme tokens make invalid, so the browser drew nothing.
 - The frenzy milestone boss search finds the regular Nightmare for "The Nightmare". The search ignores case, apostrophes and a leading "The", so "phosanis" finds Phosani's Nightmare and "gauntlet" finds The Gauntlet.
 - The frenzy milestone editor offers Sailing as an Experience skill.

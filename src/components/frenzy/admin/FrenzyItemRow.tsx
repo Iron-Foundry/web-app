@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +6,8 @@ import { Label } from "@/components/ui/label";
 import { ItemPicker } from "./ItemPicker";
 import { RatePickerDialog } from "./RatePickerDialog";
 import { hoursPerDrop, measuredBy, rateSourceLabel } from "@/lib/frenzyCard";
-import { applyRateRow } from "@/lib/frenzyRate";
+import { applyRateRow, pickedItem } from "@/lib/frenzyRate";
+import { useItemLootRates } from "@/hooks/useOsrsClans";
 import type { FrenzyItem } from "@/types/frenzyTemplate";
 import type { OsrsItem } from "@/types/frenzy";
 
@@ -52,13 +53,26 @@ function RateLine({ item, onChange }: { item: FrenzyItem; onChange: () => void }
 /** One item of a card: its picker, its OSRSClans rate, and its scoring fields. */
 export function FrenzyItemRow({ item, onUpdate, onRemove }: Props): React.ReactElement {
   const [picking, setPicking] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const known = useItemLootRates(item.name, asking);
+  useEffect(() => {
+    if (!asking || known.isPending || known.isFetching) return;
+    setAsking(false);
+    if (known.data?.length) setPicking(true);
+  }, [asking, known.isPending, known.isFetching, known.data]);
   const byHand = !item.rate_source || !item.kph;
   return (
     <div className="rounded-lg border bg-muted/30 p-3 space-y-2.5">
       <div className="flex items-center gap-2">
         {item.icon_url ? <img src={item.icon_url} alt={item.name} className="h-7 w-7 object-contain shrink-0" /> : <span className="h-7 w-7 shrink-0" />}
         <div className="flex-1 min-w-0">
-          <ItemPicker value={item.name} onSelect={(osrs: OsrsItem) => onUpdate({ ...item, name: osrs.name, icon_url: osrs.icon_url })} />
+          <ItemPicker
+            value={item.name}
+            onSelect={(osrs: OsrsItem) => {
+              onUpdate(pickedItem(item, osrs.name, osrs.icon_url));
+              if (osrs.name !== item.name) setAsking(true);
+            }}
+          />
         </div>
         <Button size="icon" variant="ghost" className="h-8 w-8 shrink-0" onClick={onRemove} title="Remove item">
           <Trash2 className="h-3.5 w-3.5" />

@@ -37,6 +37,12 @@ export function collectionLogItems(existing: FrenzyItem[], rows: LootRateRow[]):
   );
 }
 
+/** The item after a pick in the item search. A different item drops the old item's rate. */
+export function pickedItem(item: FrenzyItem, name: string, iconUrl: string | null): FrenzyItem {
+  if (name === item.name) return { ...item, icon_url: iconUrl };
+  return { ...item, name, icon_url: iconUrl, drop_denom: null, kph: null, rate_source: null, kill_rate_source: null, rate_category: null };
+}
+
 /** Fills the item's rate from one OSRSClans row. A row with no kill rate leaves kph to fill by hand. */
 export function applyRateRow(item: FrenzyItem, row: LootRateRow): FrenzyItem {
   const chance = rowChance(row);

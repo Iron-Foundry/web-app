@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { LootRateRow } from "@/api/osrsclans";
-import { applyRateRow, byHours, collectionLogItems, rowHours } from "@/lib/frenzyRate";
+import { applyRateRow, byHours, collectionLogItems, pickedItem, rowHours } from "@/lib/frenzyRate";
 import type { FrenzyItem } from "@/types/frenzyTemplate";
 
 function row(partial: Partial<LootRateRow>): LootRateRow {
@@ -53,6 +53,16 @@ describe("applyRateRow", () => {
 
   test("a row with no kill rate leaves kph empty", () => {
     expect(applyRateRow(ITEM, row({ kills_per_hour: null, chance_per_raid: null, chance: 0.01 })).kph).toBeNull();
+  });
+});
+
+describe("pickedItem", () => {
+  test("a different item drops the old rate", () => {
+    const rated = applyRateRow(ITEM, row({}));
+    const swapped = pickedItem(rated, "Kodai insignia", "kodai.webp");
+    const same = pickedItem(rated, "Twisted bow", "tbow.webp");
+    expect([swapped.drop_denom, swapped.kph, swapped.rate_source]).toEqual([null, null, null]);
+    expect([same.drop_denom, same.rate_source, same.icon_url]).toEqual([400, "Ancient chest#Normal Mode", "tbow.webp"]);
   });
 });
 
