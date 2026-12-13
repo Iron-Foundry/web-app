@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { isFreeName, takenNames } from "@/lib/frenzyEntryNames";
+import { isFreeName, matchesName, takenNames } from "@/lib/frenzyEntryNames";
 import type { FrenzyTierEntry } from "@/types/frenzyTemplate";
 
 function entry(name: string): FrenzyTierEntry {
@@ -29,4 +29,13 @@ test.each([
   ["Zulrah", true],
 ])("isFreeName %s is %s", (name, free) => {
   expect(isFreeName(name, takenNames(ACTIVITIES, MILESTONES, "Vorkath"))).toBe(free);
+});
+
+test.each([
+  ["Nightmare", "The Nightmare", true],
+  ["Phosani's Nightmare", "phosanis", true],
+  ["The Gauntlet", "gauntlet", true],
+  ["Vorkath", "The Nightmare", false],
+])("matchesName %s for %s is %s", (name, query, hit) => {
+  expect(matchesName(name, query)).toBe(hit);
 });

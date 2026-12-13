@@ -32,6 +32,15 @@ export function takenNames(
   return taken;
 }
 
+function searchKey(text: string): string {
+  return key(text).replace(/['’]/g, "").replace(/^the\s+/, "");
+}
+
+/** True when `name` holds `query`, ignoring case, apostrophes and a leading "The", so "The Nightmare" finds "Nightmare". */
+export function matchesName(name: string, query: string): boolean {
+  return searchKey(name).includes(searchKey(query));
+}
+
 /** True when `name` is not already on the card. */
 export function isFreeName(name: string, taken: ReadonlySet<string>): boolean {
   return !taken.has(key(name));

@@ -27,6 +27,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The frenzy milestone boss search finds the regular Nightmare for "The Nightmare". The search ignores case, apostrophes and a leading "The", so "phosanis" finds Phosani's Nightmare and "gauntlet" finds The Gauntlet.
 - The frenzy milestone editor offers Sailing as an Experience skill.
 - The frenzy player contribution chart showed only every other player name in a large team. Each player now gets a row of 22px, the chart grows with the team from its 220px minimum, and every name shows.
 - The frenzy card editor starts fresh for each card it opens. The Game Sources text of one card no longer shows on the next card.

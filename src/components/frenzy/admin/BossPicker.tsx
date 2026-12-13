@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { useOsrsBosses } from "@/hooks/useFrenzy";
-import { isFreeName } from "@/lib/frenzyEntryNames";
+import { isFreeName, matchesName } from "@/lib/frenzyEntryNames";
 import type { OsrsBoss } from "@/types/frenzy";
 
 interface Props {
@@ -17,7 +17,7 @@ export function BossPicker({ value, onSelect, placeholder = "Search bosses...", 
   const [open, setOpen] = useState(false);
   const { data: bosses } = useOsrsBosses();
 
-  const filtered = bosses?.filter((b) => b.name.toLowerCase().includes(query.toLowerCase()) && isFreeName(b.name, taken)) ?? [];
+  const filtered = bosses?.filter((b) => matchesName(b.name, query) && isFreeName(b.name, taken)) ?? [];
 
   return (
     <div className="relative">
