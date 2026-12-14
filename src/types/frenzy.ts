@@ -31,6 +31,15 @@ export interface FrenzyActiveEvent {
   signups_open: boolean;
   my_signup: MyFrenzySignup | null;
   teams: FrenzyTeamSummary[];
+  submission_stats: FrenzySubmissionStats;
+}
+
+/** The event's submission counts. `total` includes the ones waiting for review. */
+export interface FrenzySubmissionStats {
+  total: number;
+  rejected: number;
+  auto_accepted: number;
+  manual_accepted: number;
 }
 
 export interface FrenzyTeamProgress {

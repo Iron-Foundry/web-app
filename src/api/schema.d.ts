@@ -1881,7 +1881,8 @@ export interface paths {
          * Get Active Event
          * @description Return the active event with all teams ranked by total points.
          *
-         *     A signed-in caller also gets their own signup as `my_signup`.
+         *     A signed-in caller also gets their own signup as `my_signup`. `submission_stats`
+         *     holds the event's total, rejected, auto-accepted and staff-accepted submissions.
          */
         get: operations["get_active_event_frenzy_active_get"];
         put?: never;

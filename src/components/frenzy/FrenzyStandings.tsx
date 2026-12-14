@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { FrenzyTierBar, FrenzyTierLegend } from "./FrenzyTierBar";
-import type { FrenzyTeamSummary } from "@/types/frenzy";
+import { FrenzySubmissionStats } from "./FrenzySubmissionStats";
+import type { FrenzySubmissionStats as FrenzySubmissionStatsData, FrenzyTeamSummary } from "@/types/frenzy";
 
 const PLACE_COLORS = ["text-yellow-500", "text-slate-400", "text-amber-700"];
 const NUM = "text-right tabular-nums";
@@ -43,7 +44,7 @@ function StandingsRow({ team, place, tiers }: { team: FrenzyTeamSummary; place: 
   );
 }
 
-export function FrenzyStandings({ teams }: { teams: FrenzyTeamSummary[] }): React.ReactElement {
+export function FrenzyStandings({ teams, stats }: { teams: FrenzyTeamSummary[]; stats: FrenzySubmissionStatsData }): React.ReactElement {
   const ranked = [...teams].sort((a, b) => b.total_points - a.total_points);
   const tiers = Array.from(new Set(teams.flatMap((t) => Object.keys(t.tier_points))));
   return (
@@ -72,6 +73,7 @@ export function FrenzyStandings({ teams }: { teams: FrenzyTeamSummary[] }): Reac
             ))}
           </TableBody>
         </Table>
+        <FrenzySubmissionStats stats={stats} />
       </div>
     </section>
   );

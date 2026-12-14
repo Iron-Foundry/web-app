@@ -108,7 +108,7 @@ function FrenzyPage() {
       )}
       {activeEvent && isBeforeDraft(draft) && <FrenzySignupsPanel />}
       {activeEvent && !playing && <FrenzyEventBoard />}
-      {activeEvent && playing && <FrenzyStandings teams={activeEvent.teams} />}
+      {activeEvent && playing && <FrenzyStandings teams={activeEvent.teams} stats={activeEvent.submission_stats} />}
       {playing && <FrenzyEventCharts />}
       {(playing || !activeEvent) && <FrenzyLeaderboard />}
     </div>

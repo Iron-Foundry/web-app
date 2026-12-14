@@ -14,6 +14,8 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The frenzy standings card ends in a strip of the event's submission counts: Total Submissions, Rejected Submissions, Auto Accepted Submissions and Manual Submissions Accepted. The total includes submissions that wait for review.
+
 - The staff frenzy Submissions table has a Credit button on each row. It opens a search of the submission's team, and staff credit the submission to the teammate they pick. The status and the points stay the same.
 - A frenzy card with Frenzy active burns on its bottom edge: the edge glows and flickers, flame tongues lick up from it, and embers rise slowly, each at its own speed and drift. The fire covers the card border, follows the rounded corners, and also plays under reduced motion.
 - All frenzy cards show "Frenzy 1.25x" beside the rates button. It turns green once each item on the card has one copy, and the card points then include it. A hover explains the rule and counts the items still to go.
