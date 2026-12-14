@@ -2741,8 +2741,8 @@ export interface paths {
          *
          *     Adds any metric the card's tracked activities and milestones or the leaderboards
          *     need, and gives a team competition our teams and players when they differ. 409
-         *     when WOM needs a change and no group key is set. 429 when the competition was
-         *     read in the last 30 minutes, by this route or the background sync.
+         *     when WOM needs a change and no group key is set. It reads WOM even inside the
+         *     background sync's 30 minutes, and restarts them.
          */
         post: operations["sync_event_from_wom_frenzy_events__event_id__sync_wom_post"];
         delete?: never;
