@@ -6826,6 +6826,8 @@ export interface components {
         FrenzyDiscordTeamResult: {
             /** Category Id */
             category_id?: number | null;
+            /** Drops Channel Id */
+            drops_channel_id?: number | null;
             /** General Channel Id */
             general_channel_id?: number | null;
             /** Planning Channel Id */
