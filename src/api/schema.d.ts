@@ -304,71 +304,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/ccdispatch": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Dispatch To Clan
-         * @description Push a Discord message out to the connected in-game clients.
-         *
-         *     Published rather than sent directly: the sockets are spread across every
-         *     gunicorn worker and each one's connection manager sees only its own, so
-         *     `CcDispatchService` in each worker does the delivery. Long messages are
-         *     split into chunks the game chat box accepts, on that side.
-         */
-        post: operations["dispatch_to_clan_ccdispatch_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ccingest": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Ingest Chat
-         * @description Receive a batch of clan chat messages from the TrackScape Connector plugin.
-         */
-        post: operations["ingest_chat_ccingest_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/ballot-tokens/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get My Ballot Tokens
-         * @description Return the signed-in member's ballot token balance.
-         */
-        get: operations["get_my_ballot_tokens_clan_ballot_tokens_me_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/clan/bulk-gains/batches": {
         parameters: {
             query?: never;
@@ -443,247 +378,6 @@ export interface paths {
          * @description Fetch a gains snapshot for the whole clan over a date range and store it as a batch.
          */
         post: operations["fetch_bulk_gains_clan_bulk_gains_fetch_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Schedules
-         * @description List every recurring competition schedule with its active run.
-         */
-        get: operations["list_schedules_clan_competition_schedules_get"];
-        put?: never;
-        /**
-         * Create Schedule
-         * @description Create a recurring schedule that polls members, then opens the winning competition.
-         */
-        post: operations["create_schedule_clan_competition_schedules_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Schedule Endpoint
-         * @description Return one schedule with its currently active run, if any.
-         */
-        get: operations["get_schedule_endpoint_clan_competition_schedules__schedule_id__get"];
-        put?: never;
-        post?: never;
-        /**
-         * Delete Schedule
-         * @description Delete a schedule and stop any further runs from being created.
-         */
-        delete: operations["delete_schedule_clan_competition_schedules__schedule_id__delete"];
-        options?: never;
-        head?: never;
-        /**
-         * Patch Schedule
-         * @description Update a schedule's recurrence, poll options, or announcement settings.
-         */
-        patch: operations["patch_schedule_clan_competition_schedules__schedule_id__patch"];
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/adjust-poll": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Adjust Poll
-         * @description Shift the active poll's close time, and re-announce it to Discord.
-         *
-         *     Clamped to at least one minute out. Returns 409 when no poll is open.
-         */
-        post: operations["adjust_poll_clan_competition_schedules__schedule_id__adjust_poll_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/next-poll-at": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Set Next Poll At
-         * @description Set the schedule's next poll time to an explicit UTC timestamp.
-         */
-        patch: operations["set_next_poll_at_clan_competition_schedules__schedule_id__next_poll_at_patch"];
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/override-options": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Override Options
-         * @description Replace the poll options for a run, creating and triggering one if needed.
-         */
-        post: operations["override_options_clan_competition_schedules__schedule_id__override_options_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/pause": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Pause Schedule
-         * @description Stop the schedule from opening new polls, leaving existing runs alone.
-         */
-        post: operations["pause_schedule_clan_competition_schedules__schedule_id__pause_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/resume": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Resume Schedule
-         * @description Resume a paused schedule from its next due poll.
-         */
-        post: operations["resume_schedule_clan_competition_schedules__schedule_id__resume_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Runs
-         * @description List a schedule's past and present runs, newest first.
-         */
-        get: operations["list_runs_clan_competition_schedules__schedule_id__runs_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/runs/{run_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Patch Run
-         * @description Correct a run's status, winning metric, or competition window.
-         *
-         *     Rejects marking a run active with an end time already in the past, which
-         *     would make the scheduler announce results immediately.
-         */
-        patch: operations["patch_run_clan_competition_schedules__schedule_id__runs__run_id__patch"];
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/skip-next": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Skip Next
-         * @description Cancel the active run and push the next poll out one full recurrence.
-         *
-         *     Refunds any ballot tokens the cancelled run had already spent.
-         */
-        post: operations["skip_next_clan_competition_schedules__schedule_id__skip_next_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/clan/competition-schedules/{schedule_id}/trigger-now": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Trigger Now
-         * @description Bring the next poll forward so the scheduler opens it on its next tick.
-         *
-         *     Returns 409 if a poll is already pending or open; skip it first.
-         */
-        post: operations["trigger_now_clan_competition_schedules__schedule_id__trigger_now_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1022,12 +716,37 @@ export interface paths {
          *     A `clan_roster` frame sets the rank each member's chat line carries, and an
          *     `identity` frame marks its world as a league world or not. A clan `chat`
          *     broadcast is stored as a clan event, and a member's line goes to the Discord
-         *     relay. A line that TrackScape already sent counts once. Each drop that
+         *     relay. A line that several members send counts once. Each drop that
          *     matches a frenzy card becomes an item submission, as the frenzy intake
          *     describes. A frame the client models refuse is logged and skipped. A retried
          *     delivery adds nothing.
          */
         post: operations["take_clansocket_batch_clansocket_batches_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clansocket/final-stats/{rsn}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a member's Final Stats facts
+         * @description The facts of a hardcore death's Final Stats images that Wise Old Man lacks.
+         *
+         *     The notable items are the member's 20 most valuable loot drops the clan saw,
+         *     each item once. The collection log and the combat achievements come from the
+         *     member's newest ClanSocket snapshots, and are null when there is none. The
+         *     rarest logged items rank by their best OSRSClans drop chance.
+         */
+        get: operations["read_final_stats_clansocket_final_stats__rsn__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1051,30 +770,6 @@ export interface paths {
          * @description Replace the roles that bypass every page permission check.
          */
         put: operations["set_admin_bypass_roles_config_admin_bypass_roles_put"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/config/ballot-tokens": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Ballot Token Config
-         * @description Return how ballot tokens are granted and what they cost to spend.
-         */
-        get: operations["get_ballot_token_config_config_ballot_tokens_get"];
-        /**
-         * Set Ballot Token Config
-         * @description Replace the ballot token grant and spend rules.
-         */
-        put: operations["set_ballot_token_config_config_ballot_tokens_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6032,11 +5727,6 @@ export interface components {
              */
             rsn: string;
         };
-        /** AdjustPollBody */
-        AdjustPollBody: {
-            /** Delta Hours */
-            delta_hours: number;
-        };
         /** AdminBypassBody */
         AdminBypassBody: {
             /** Roles */
@@ -6098,19 +5788,6 @@ export interface components {
              * @example #ffffff
              */
             text_color: string;
-        };
-        /** BallotTokenConfigBody */
-        BallotTokenConfigBody: {
-            /** Bonus Threshold Pct */
-            bonus_threshold_pct: number;
-            /** Bonus Tokens */
-            bonus_tokens: number;
-            /** Max Hold */
-            max_hold: number;
-            /** Placement Tokens */
-            placement_tokens: number[];
-            /** Vote Cost */
-            vote_cost: number;
         };
         /** Body_upload_asset_assets_upload_post */
         Body_upload_asset_assets_upload_post: {
@@ -6192,30 +5869,6 @@ export interface components {
             type: "channel_toc";
         };
         /**
-         * ClanChatPayload
-         * @description Matches the JSON sent by the TrackScape Connector RuneLite plugin.
-         */
-        ClanChatPayload: {
-            /** Clan Name */
-            clan_name: string;
-            /**
-             * Icon Id
-             * @default 0
-             */
-            icon_id: number;
-            /**
-             * Is League World
-             * @default false
-             */
-            is_league_world: boolean;
-            /** Message */
-            message: string;
-            /** Rank */
-            rank: string;
-            /** Sender */
-            sender: string;
-        };
-        /**
          * ClanStatsOut
          * @description What the clan listened to over a window, and how it splits by source.
          *
@@ -6271,6 +5924,22 @@ export interface components {
             /** Submissions */
             submissions: number;
         };
+        /** CollectionLogItemOut */
+        CollectionLogItemOut: {
+            /** Item Id */
+            item_id: number;
+            /** Name */
+            name: string;
+            /** One In */
+            one_in: number | null;
+        };
+        /** CollectionLogOut */
+        CollectionLogOut: {
+            /** Item Count */
+            item_count: number;
+            /** Rarest */
+            rarest: components["schemas"]["CollectionLogItemOut"][];
+        };
         /**
          * CollectionLogPage
          * @description One collection log page and the count of drop sources that fill it.
@@ -6280,6 +5949,22 @@ export interface components {
             name: string;
             /** Sources */
             sources: number;
+        };
+        /** CombatAchievementTierOut */
+        CombatAchievementTierOut: {
+            /** Done */
+            done: number;
+            /** Tier */
+            tier: string;
+            /** Total */
+            total: number;
+        };
+        /** CombatAchievementsOut */
+        CombatAchievementsOut: {
+            /** Points */
+            points: number;
+            /** Tiers */
+            tiers: components["schemas"]["CombatAchievementTierOut"][];
         };
         /**
          * CommandAccepted
@@ -6447,44 +6132,6 @@ export interface components {
             /** Tracks */
             tracks?: components["schemas"]["TrackIn"][];
         };
-        /** CreateScheduleBody */
-        CreateScheduleBody: {
-            /** Competition Duration Hours */
-            competition_duration_hours: number;
-            /** Description */
-            description?: string | null;
-            /** Name */
-            name: string;
-            /**
-             * Next Poll At
-             * Format: date-time
-             */
-            next_poll_at: string;
-            /** Poll Channel Id */
-            poll_channel_id: string;
-            /** Poll Duration Hours */
-            poll_duration_hours: number;
-            /** Poll Options */
-            poll_options: components["schemas"]["PollOptionBody"][];
-            /**
-             * Poll Version
-             * @default 1
-             */
-            poll_version: number;
-            /** Recurrence Days */
-            recurrence_days: number;
-            /** Results Channel Id */
-            results_channel_id: string;
-            /**
-             * Title Template
-             * @default {metric} Competition
-             */
-            title_template: string;
-            /** Token Config Override */
-            token_config_override?: {
-                [key: string]: unknown;
-            } | null;
-        };
         /**
          * DayOut
          * @description One day's totals, for the shape of a graph.
@@ -6515,15 +6162,6 @@ export interface components {
              * @default 0
              */
             tracks_played: number;
-        };
-        /** DiscordMessage */
-        DiscordMessage: {
-            /** Message */
-            message: string;
-            /** Rank */
-            rank?: string | null;
-            /** Sender */
-            sender: string;
         };
         /**
          * DiscordPermissionsPatch
@@ -6753,6 +6391,18 @@ export interface components {
             period?: string | null;
             /** Start Date */
             start_date?: string | null;
+        };
+        /**
+         * FinalStatsOut
+         * @description None for a part with no ClanSocket snapshot of the member.
+         */
+        FinalStatsOut: {
+            collection_log: components["schemas"]["CollectionLogOut"] | null;
+            combat_achievements: components["schemas"]["CombatAchievementsOut"] | null;
+            /** Notable Items */
+            notable_items: components["schemas"]["NotableItemOut"][];
+            /** Rsn */
+            rsn: string;
         };
         /** FogBody */
         FogBody: {
@@ -7440,6 +7090,13 @@ export interface components {
              */
             kind: "not";
         };
+        /** NotableItemOut */
+        NotableItemOut: {
+            /** Coin Value */
+            coin_value: number;
+            /** Item Name */
+            item_name: string;
+        };
         /** NotificationCategoriesBody */
         NotificationCategoriesBody: {
             /** Categories */
@@ -7522,13 +7179,6 @@ export interface components {
             /** Total */
             total: number;
         };
-        /** OverrideOptionsBody */
-        OverrideOptionsBody: {
-            /** Options */
-            options: components["schemas"]["PollOptionBody"][];
-            /** Run Id */
-            run_id?: number | null;
-        };
         /** Pad */
         Pad: {
             /** Cell X */
@@ -7601,54 +7251,6 @@ export interface components {
             parent_id?: string | null;
             /** Sort Order */
             sort_order?: number | null;
-        };
-        /** PatchRunBody */
-        PatchRunBody: {
-            /** Competition Ends At */
-            competition_ends_at?: string | null;
-            /** Competition Starts At */
-            competition_starts_at?: string | null;
-            /** Competition Title */
-            competition_title?: string | null;
-            /** Error Detail */
-            error_detail?: string | null;
-            /** Status */
-            status?: string | null;
-            /** Winning Metric */
-            winning_metric?: string | null;
-            /** Wom Competition Id */
-            wom_competition_id?: number | null;
-        };
-        /** PatchScheduleBody */
-        PatchScheduleBody: {
-            /** Competition Duration Hours */
-            competition_duration_hours?: number | null;
-            /** Description */
-            description?: string | null;
-            /** Is Active */
-            is_active?: boolean | null;
-            /** Name */
-            name?: string | null;
-            /** Next Poll At */
-            next_poll_at?: string | null;
-            /** Poll Channel Id */
-            poll_channel_id?: string | null;
-            /** Poll Duration Hours */
-            poll_duration_hours?: number | null;
-            /** Poll Options */
-            poll_options?: components["schemas"]["PollOptionBody"][] | null;
-            /** Poll Version */
-            poll_version?: number | null;
-            /** Recurrence Days */
-            recurrence_days?: number | null;
-            /** Results Channel Id */
-            results_channel_id?: string | null;
-            /** Title Template */
-            title_template?: string | null;
-            /** Token Config Override */
-            token_config_override?: {
-                [key: string]: unknown;
-            } | null;
         };
         /** PersonalBestsSection */
         PersonalBestsSection: {
@@ -7765,13 +7367,6 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
-        };
-        /** PollOptionBody */
-        PollOptionBody: {
-            /** Label */
-            label: string;
-            /** Metric */
-            metric: string;
         };
         /** PostReplyBody */
         PostReplyBody: {
@@ -9707,100 +9302,6 @@ export interface operations {
             };
         };
     };
-    dispatch_to_clan_ccdispatch_post: {
-        parameters: {
-            query?: {
-                conn_id?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DiscordMessage"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    ingest_chat_ccingest_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ClanChatPayload"][];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_my_ballot_tokens_clan_ballot_tokens_me_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-        };
-    };
     list_bulk_gains_batches_clan_bulk_gains_batches_get: {
         parameters: {
             query?: never;
@@ -9905,481 +9406,6 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_schedules_clan_competition_schedules_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
-                };
-            };
-        };
-    };
-    create_schedule_clan_competition_schedules_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateScheduleBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_schedule_endpoint_clan_competition_schedules__schedule_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_schedule_clan_competition_schedules__schedule_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    patch_schedule_clan_competition_schedules__schedule_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PatchScheduleBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    adjust_poll_clan_competition_schedules__schedule_id__adjust_poll_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AdjustPollBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    set_next_poll_at_clan_competition_schedules__schedule_id__next_poll_at_patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    [key: string]: unknown;
-                };
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    override_options_clan_competition_schedules__schedule_id__override_options_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OverrideOptionsBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    pause_schedule_clan_competition_schedules__schedule_id__pause_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    resume_schedule_clan_competition_schedules__schedule_id__resume_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_runs_clan_competition_schedules__schedule_id__runs_get: {
-        parameters: {
-            query?: {
-                status?: string | null;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    patch_run_clan_competition_schedules__schedule_id__runs__run_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-                run_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PatchRunBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    skip_next_clan_competition_schedules__schedule_id__skip_next_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    trigger_now_clan_competition_schedules__schedule_id__trigger_now_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                schedule_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10976,6 +10002,37 @@ export interface operations {
             };
         };
     };
+    read_final_stats_clansocket_final_stats__rsn__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                rsn: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinalStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_admin_bypass_roles_endpoint_config_admin_bypass_roles_get: {
         parameters: {
             query?: never;
@@ -11026,99 +10083,6 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AdminBypassBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Credentials are missing, malformed, expired, or have been revoked. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorDetail"];
-                };
-            };
-            /** @description Authenticated, but the caller's Discord roles do not grant this action. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorDetail"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_ballot_token_config_config_ballot_tokens_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Credentials are missing, malformed, expired, or have been revoked. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorDetail"];
-                };
-            };
-            /** @description Authenticated, but the caller's Discord roles do not grant this action. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorDetail"];
-                };
-            };
-        };
-    };
-    set_ballot_token_config_config_ballot_tokens_put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BallotTokenConfigBody"];
             };
         };
         responses: {

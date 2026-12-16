@@ -6,7 +6,6 @@ import {
   BarChart2,
   Cog,
   Trophy,
-  CalendarClock,
   Swords,
   Map,
   Library,
@@ -16,7 +15,6 @@ import {
   Award,
   Image,
   Wrench,
-  Ticket,
   BookOpen,
   type LucideIcon,
 } from "lucide-react";
@@ -27,8 +25,6 @@ import { DiscordConfigPage } from "@/routes/members/config/discord-config";
 import { RankingPage } from "@/routes/members/config/ranking";
 import { TicketConfigPage } from "@/routes/members/config/ticket-config";
 import { StaffCompetitionsPage } from "@/routes/members/config/competitions";
-import { CompSchedulePage } from "@/routes/members/config/competition-schedule";
-import { BallotTokensConfigPage } from "@/routes/members/config/ballot-tokens";
 import { StaffFrenzyPage } from "@/routes/members/config/frenzy";
 import { StaffTileracePage } from "@/routes/members/config/tilerace";
 import { TileRepositoryPage } from "@/routes/members/config/tile-repository";
@@ -70,11 +66,9 @@ export const CONFIG_PAGES: ConfigPage[] = [
   { id: "panel", label: "Info Panel", icon: LayoutTemplate, pageId: "staff.panel", group: "Discord Config", redirectTo: "/members", Component: PanelConfigPage },
 
   { id: "competitions", label: "Competitions", icon: Trophy, pageId: "staff.competitions", group: "Events & Competitions", Component: StaffCompetitionsPage },
-  { id: "competition-schedule", label: "Comp Schedule", icon: CalendarClock, pageId: "staff.comp-schedule", group: "Events & Competitions", Component: CompSchedulePage },
   { id: "frenzy", label: "PVM Frenzy", icon: Swords, pageId: "frenzy.admin", group: "Events & Competitions", Component: StaffFrenzyPage },
   { id: "tilerace", label: "Tile Race", icon: Map, pageId: "tilerace.admin", group: "Events & Competitions", Component: StaffTileracePage },
   { id: "tile-repository", label: "Tile Repository", icon: Library, pageId: "staff.tile-repository", group: "Events & Competitions", Component: TileRepositoryPage },
-  { id: "ballot-tokens", label: "Ballot Tokens", icon: Ticket, pageId: "staff.ballot-tokens", group: "Events & Competitions", Component: BallotTokensConfigPage },
 
   { id: "content", label: "Content", icon: Archive, pageId: "staff.content", group: "Components & Content", Component: StaffContentPage },
   { id: "assets", label: "Asset Library", icon: Image, pageId: "staff.assets", group: "Components & Content", Component: AssetManagerPage },

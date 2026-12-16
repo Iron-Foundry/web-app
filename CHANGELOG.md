@@ -12,6 +12,10 @@ component. Entries land under Unreleased until then.
 
 ## [Unreleased]
 
+### Removed
+
+- The Comp Schedule and Ballot Tokens control panel pages and the ballot token card on the profile page. Another project now owns these systems.
+
 ### Added
 
 - The frenzy standings card ends in a strip of the event's submission counts: Total Submissions, Rejected Submissions, Auto Accepted Submissions and Manual Submissions Accepted. The total includes submissions that wait for review.

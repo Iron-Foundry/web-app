@@ -11,7 +11,6 @@ import { LinkedAccountsCard } from "@/components/profile/LinkedAccountsCard";
 import { YearlyGoalsCard } from "@/components/profile/YearlyGoalsCard";
 import { WomSnapshotCard } from "@/components/profile/WomSnapshotCard";
 import { SkillsCard } from "@/components/profile/SkillsCard";
-import { BallotTokensCard } from "@/components/profile/BallotTokensCard";
 import { BadgeHoverCard } from "@/components/badges/badgeHoverCard";
 import { FactStrip } from "@/components/members/FactStrip";
 import { profileFacts } from "@/components/members/memberFacts";
@@ -86,7 +85,6 @@ function ProfilePage(): React.JSX.Element | null {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-side-main">
         <div className="grid min-w-0 gap-5">
           <LinkedAccountsCard />
-          <BallotTokensCard />
           <WomSnapshotCard rsn={user.rsn} />
         </div>
         <div className="grid min-w-0 gap-5">

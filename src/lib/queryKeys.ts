@@ -84,15 +84,6 @@ export const queryKeys = {
     womRateLimit: () => ["services", "wom-rate-limit"] as const,
     toggles: () => ["services", "toggles"] as const,
   },
-  compSchedule: {
-    list: () => ["comp-schedule"] as const,
-    detail: (id: number) => ["comp-schedule", id] as const,
-    runs: (id: number, status?: string) => ["comp-schedule", id, "runs", status ?? ""] as const,
-  },
-  ballotTokens: {
-    me: () => ["ballot-tokens", "me"] as const,
-    config: () => ["ballot-tokens", "config"] as const,
-  },
   tilerace: {
     active: () => ["tilerace", "active"] as const,
     event: (id: string) => ["tilerace", "event", id] as const,
