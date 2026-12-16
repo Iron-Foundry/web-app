@@ -1006,6 +1006,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clansocket/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a ClanSocket batch from OSRSClans
+         * @description Take a signed OSRSClans batch for the clan feed and for frenzy.
+         *
+         *     A `clan_roster` frame sets the rank each member's chat line carries, and an
+         *     `identity` frame marks its world as a league world or not. A clan `chat`
+         *     broadcast is stored as a clan event, and a member's line goes to the Discord
+         *     relay. A line that TrackScape already sent counts once. Each drop that
+         *     matches a frenzy card becomes an item submission, as the frenzy intake
+         *     describes. A frame the client models refuse is logged and skipped. A retried
+         *     delivery adds nothing.
+         */
+        post: operations["take_clansocket_batch_clansocket_batches_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/config/admin-bypass-roles": {
         parameters: {
             query?: never;
@@ -2012,38 +2040,6 @@ export interface paths {
          *     502 when OSRSClans refuses the message or cannot be reached.
          */
         post: operations["send_broadcast_frenzy_broadcasts_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/frenzy/clansocket/batches": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Take a ClanSocket batch from OSRSClans
-         * @description Store each drop of a signed OSRSClans batch as a frenzy item submission.
-         *
-         *     A drop whose item and source match a card is approved when the event trusts
-         *     `clansocket`. A drop whose item matches a card under another source waits
-         *     for staff review. A frame's `member`, an `identity` event, or the clan's
-         *     proven members on OSRSClans name the account. A card drop from an account
-         *     with no name yet waits until one names it. A frame the client models refuse
-         *     is logged and skipped, and an `identity` frame among them still names its
-         *     account. A
-         *     retried delivery adds nothing. Each event that gains a
-         *     submission redraws its Discord standings card and posts to its feed webhook.
-         *     An approved drop is announced to the clan in game, and a held one goes to
-         *     the player alone.
-         */
-        post: operations["take_clansocket_batch_frenzy_clansocket_batches_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6268,6 +6264,8 @@ export interface components {
          * @description What one ClanSocket batch added.
          */
         ClansocketBatchOut: {
+            /** Chat Lines */
+            chat_lines: number;
             /** Duplicate */
             duplicate: boolean;
             /** Submissions */
@@ -10931,6 +10929,53 @@ export interface operations {
             };
         };
     };
+    take_clansocket_batch_clansocket_batches_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    events: unknown[];
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClansocketBatchOut"];
+                };
+            };
+            /** @description The batch has no `X-OSRSClans-Delivery` header. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `X-OSRSClans-Signature` does not match the destination secret, or `X-OSRSClans-Timestamp` is more than five minutes old. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The body has no `events` list. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     get_admin_bypass_roles_endpoint_config_admin_bypass_roles_get: {
         parameters: {
             query?: never;
@@ -13617,53 +13662,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
-            };
-        };
-    };
-    take_clansocket_batch_frenzy_clansocket_batches_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": {
-                    events: unknown[];
-                };
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClansocketBatchOut"];
-                };
-            };
-            /** @description The batch has no `X-OSRSClans-Delivery` header. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description `X-OSRSClans-Signature` does not match the destination secret, or `X-OSRSClans-Timestamp` is more than five minutes old. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description The body has no `events` list. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
