@@ -31,6 +31,7 @@ component. Entries land under Unreleased until then.
 
 ### Changed
 
+- Your submissions on a frenzy team page shows 4 submissions and scrolls to the rest. The height follows the first 4 rows, so a row with a wrapped date still fits.
 - The frenzy milestone columns share the height of the shortest group, the group with the fewest milestones. A longer group scrolls inside that height. Each group shows whole on a narrow screen, and when the groups wrap onto two rows.
 - The frenzy milestone and activity cards show each tier's threshold over the points it pays, green once reached, and T4 shows the multiplier beside its points. On your own team page, an activity or milestone that Wise Old Man tracks shows "Wise Old Man" in place of Submit, and the submit panel's search leaves it out. The milestone groups share the section's width, so a card without a category leaves no empty column.
 - The frenzy template editor leaves out of the boss and activity search, and of the skill and clue lists, each name already on the card as an activity or a milestone, so a card cannot name one twice.
