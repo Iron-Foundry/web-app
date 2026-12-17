@@ -31,7 +31,14 @@ export interface FrenzyTierData {
   order?: number;
   /** Scales the tier's item points above the base from the cap; 1 when unset. */
   multiplier?: number;
+  /** The OSRSClans sprite the board's section rail shows beside the tier. */
+  icon_url?: string;
 }
+
+/** The board sections that are not tiers, each with an optional rail sprite. */
+export type BoardSection = "Activities" | "Milestones" | "Multipliers" | "Charts";
+export const BOARD_SECTIONS: BoardSection[] = ["Activities", "Milestones", "Multipliers", "Charts"];
+export type SectionIcons = Partial<Record<BoardSection, string>>;
 
 /** An activity or a milestone: four cumulative thresholds, each with its own points. */
 export interface FrenzyTierEntry {
@@ -70,6 +77,7 @@ export interface FrenzyTemplate {
   activities: FrenzyActivity[];
   milestones: Record<string, FrenzyMilestone[]>;
   multipliers: FrenzyMultiplier[];
+  section_icons: SectionIcons;
   version_number: number;
   created_at: string;
   updated_at: string;
@@ -105,4 +113,5 @@ export interface FrenzyVersionDetail extends FrenzyVersionSummary {
   activities: FrenzyActivity[];
   milestones: Record<string, FrenzyMilestone[]>;
   multipliers: FrenzyMultiplier[];
+  section_icons: SectionIcons;
 }

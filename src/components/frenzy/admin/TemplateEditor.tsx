@@ -22,9 +22,9 @@ interface Props {
 }
 
 function draftOf(template?: FrenzyTemplate): FrenzyTemplateUpdate {
-  if (!template) return { name: "", description: null, points_per_ehb: null, tiers: {}, activities: [], milestones: {}, multipliers: [] };
-  const { name, description, points_per_ehb, tiers, activities, milestones, multipliers } = template;
-  return { name, description, points_per_ehb, tiers: assignItemPoints(tiers), activities, milestones, multipliers };
+  if (!template) return { name: "", description: null, points_per_ehb: null, tiers: {}, activities: [], milestones: {}, multipliers: [], section_icons: {} };
+  const { name, description, points_per_ehb, tiers, activities, milestones, multipliers, section_icons } = template;
+  return { name, description, points_per_ehb, tiers: assignItemPoints(tiers), activities, milestones, multipliers, section_icons };
 }
 
 function firstCard(tiers: FrenzyTemplateUpdate["tiers"]): CardRef | null {

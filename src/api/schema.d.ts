@@ -8402,6 +8402,13 @@ export interface components {
             /** Points Per Ehb */
             points_per_ehb?: number | null;
             /**
+             * Section Icons
+             * @default {}
+             */
+            section_icons: {
+                [key: string]: string;
+            };
+            /**
              * Tiers
              * @default {}
              */

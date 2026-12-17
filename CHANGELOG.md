@@ -18,6 +18,7 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- The section rail of a frenzy board shows an icon beside each entry, at all widths. Priorities shows a target and Needs a flag. Each tier, Activities, Milestones, Multipliers and Charts show the OSRS sprite that staff pick for them. In the template editor, a tier's sprite field sits in the tier's header, and the Rail icons block in the side panel holds the four section sprites.
 - The frenzy standings card ends in a strip of the event's submission counts: Total Submissions, Rejected Submissions, Auto Accepted Submissions and Manual Submissions Accepted. The total includes submissions that wait for review.
 
 - The staff frenzy Submissions table has a Credit button on each row. It opens a search of the submission's team, and staff credit the submission to the teammate they pick. The status and the points stay the same.

@@ -33,9 +33,11 @@ export function TemplateTree({ tiers, selected, onSelect, onChange }: Props): Re
   const moveTier = (name: string, step: -1 | 1): void => onChange(reorderTiers(tiers, movedTier(names, name, step)));
   const setMultiplier = (name: string, multiplier: number | undefined): void =>
     onChange({ ...tiers, [name]: { ...tiers[name]!, multiplier } });
+  const setIcon = (name: string, icon_url: string | undefined): void =>
+    onChange({ ...tiers, [name]: { ...tiers[name]!, icon_url } });
   const controls = (name: string): React.ReactElement => (
     <TierControls name={name} data={tiers[name]!} first={names[0] === name} last={names.at(-1) === name}
-      onMove={(step) => moveTier(name, step)} onMultiplier={(m) => setMultiplier(name, m)} />
+      onMove={(step) => moveTier(name, step)} onMultiplier={(m) => setMultiplier(name, m)} onIcon={(url) => setIcon(name, url)} />
   );
 
   function addCard(tier: string): void {

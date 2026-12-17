@@ -15,11 +15,14 @@ function itemCount(board: FrenzyBoard, tierName: string): number {
 }
 
 function railEntries(board: FrenzyBoard): RailEntry[] {
+  const icons = board.section_icons;
   return [
-    ...orderedTiers(board.tiers).map(([name]) => ({ id: sectionId(name), label: name, count: String(itemCount(board, name)), group: "Items" as const })),
-    { id: sectionId("Activities"), label: "Activities", count: String(board.activities.length), group: "Goals" },
-    { id: sectionId("Milestones"), label: "Milestones", count: String(Object.values(board.milestones).flat().length), group: "Goals" },
-    { id: sectionId("Multipliers"), label: "Multipliers", count: String(board.multipliers.length), group: "Goals" },
+    ...orderedTiers(board.tiers).map(([name, tier]) => ({
+      id: sectionId(name), label: name, count: String(itemCount(board, name)), group: "Items" as const, icon: tier.icon_url,
+    })),
+    { id: sectionId("Activities"), label: "Activities", count: String(board.activities.length), group: "Goals", icon: icons.Activities },
+    { id: sectionId("Milestones"), label: "Milestones", count: String(Object.values(board.milestones).flat().length), group: "Goals", icon: icons.Milestones },
+    { id: sectionId("Multipliers"), label: "Multipliers", count: String(board.multipliers.length), group: "Goals", icon: icons.Multipliers },
   ];
 }
 

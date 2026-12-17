@@ -1,4 +1,4 @@
-import type { FrenzyActivity, FrenzyMilestone, FrenzyMultiplier, FrenzyTierData } from "./frenzyTemplate";
+import type { FrenzyActivity, FrenzyMilestone, FrenzyMultiplier, FrenzyTierData, SectionIcons } from "./frenzyTemplate";
 import type { FrenzySubmissionType } from "./frenzySubmission";
 import type { components } from "@/api/schema";
 
@@ -59,6 +59,7 @@ export interface FrenzyTeamDetail {
     activities: FrenzyActivity[];
     milestones: Record<string, FrenzyMilestone[]>;
     multipliers: FrenzyMultiplier[];
+    section_icons: SectionIcons;
   };
   progress: FrenzyTeamProgress;
   scores: TeamScoreBreakdown;

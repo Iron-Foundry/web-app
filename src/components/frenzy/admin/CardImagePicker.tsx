@@ -13,6 +13,7 @@ const KINDS: { value: Kind; label: string }[] = [
   { value: "sprite", label: "Sprite" },
   { value: "item", label: "Item" },
 ];
+const ALL_KINDS: Kind[] = KINDS.map((k) => k.value);
 
 interface Choice {
   key: string;
@@ -26,6 +27,9 @@ interface Props {
   cardName: string;
   items: FrenzyItem[];
   onPick: (url: string) => void;
+  title?: string;
+  kinds?: Kind[];
+  clearLabel?: string;
 }
 
 function useChoices(kind: Kind, q: string, items: FrenzyItem[]): { choices: Choice[]; isLoading: boolean } {
@@ -60,9 +64,12 @@ function ChoiceTile({ choice, onPick }: { choice: Choice; onPick: () => void }):
   );
 }
 
-/** Picks a card image: an NPC still or a sprite from OSRSClans, or one of the card's own item images. */
-export function CardImagePicker({ open, onOpenChange, cardName, items, onPick }: Props): React.ReactElement {
-  const [kind, setKind] = useState<Kind>("npc");
+/** Picks an image: an NPC still or a sprite from OSRSClans, or one of the card's own item images. `kinds` limits the sources. */
+export function CardImagePicker({
+  open, onOpenChange, cardName, items, onPick,
+  title = "Card image", kinds = ALL_KINDS, clearLabel = "No image: show the item images",
+}: Props): React.ReactElement {
+  const [kind, setKind] = useState<Kind>(kinds[0] ?? "npc");
   const [q, setQ] = useState(cardName);
   const term = useDebounce(q.trim(), SEARCH_SETTLE_MS);
   const { choices: shown, isLoading } = useChoices(kind, term, items);
@@ -80,9 +87,11 @@ export function CardImagePicker({ open, onOpenChange, cardName, items, onPick }:
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Card image</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
-        <FrenzyFilterLine label="From" options={KINDS} value={kind} onChange={setKind} />
+        {kinds.length > 1 && (
+          <FrenzyFilterLine label="From" options={KINDS.filter((k) => kinds.includes(k.value))} value={kind} onChange={setKind} />
+        )}
         {kind !== "item" && <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name" className="h-8 text-sm" />}
         <div className="grid max-h-96 grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-5">
           {shown.map((c) => (
@@ -91,7 +100,7 @@ export function CardImagePicker({ open, onOpenChange, cardName, items, onPick }:
         </div>
         {searching && <p className="text-sm text-muted-foreground">Loading...</p>}
         {!searching && shown.length === 0 && <p className="text-sm text-muted-foreground">No images found.</p>}
-        <Button variant="outline" onClick={() => pick("")}>No image: show the item images</Button>
+        <Button variant="outline" onClick={() => pick("")}>{clearLabel}</Button>
       </DialogContent>
     </Dialog>
   );
