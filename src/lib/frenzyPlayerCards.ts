@@ -66,7 +66,7 @@ export function rankName(rank: string): string {
 
 export function bossModel(card: string, models: PlayerCardModels | null): StageModel | null {
   const url = models?.bosses[card];
-  return url ? { url, scale: BOSS_SCALE[card] ?? 1, player: false } : null;
+  return url ? { url, scale: BOSS_SCALE[card] ?? 1 } : null;
 }
 
 /** The player in their rank's gear, facing their top boss. */
@@ -74,7 +74,7 @@ export function duelModels(player: PlayerCard, models: PlayerCardModels | null):
   const gear = models?.gear[gearRank(player.clan_rank)];
   const top = topBoss(player, models);
   const boss = top ? bossModel(top.name, models) : null;
-  return [...(gear ? [{ url: gear, scale: PLAYER_SCALE, player: true }] : []), ...(boss ? [boss] : [])];
+  return [...(gear ? [{ url: gear, scale: PLAYER_SCALE }] : []), ...(boss ? [boss] : [])];
 }
 
 /** Each player with a card as a view, in event place order, the team colours by team order. */

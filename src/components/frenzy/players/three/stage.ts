@@ -1,8 +1,9 @@
 // One stage of a player card: its models at the game's own scale and origin, standing on the
-// game's ground, the player on a disc in the team colour. glTF models face +z
+// game's ground. A duel stands on the marble floor. glTF models face +z
 // (osrsclans-frontend src/lib/model-framing.ts).
 import * as THREE from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { floorOf } from "./floor";
 import { modelOf, type Measured } from "./measure";
 
 export const FOV = 30;
@@ -12,7 +13,6 @@ export type StageKind = "head" | "dialog" | "tile" | "compare";
 export interface StageModel {
   url: string;
   scale: number;
-  player: boolean;
 }
 
 export interface StageSpec {
@@ -31,7 +31,6 @@ export interface Shape {
 
 export interface Part {
   holder: THREE.Group;
-  disc: THREE.Object3D;
   mixer: THREE.AnimationMixer;
   duration: number;
   box: THREE.Box3;
@@ -46,6 +45,7 @@ export interface Stage {
   parts: Part[];
   box: THREE.Box3;
   ground: THREE.Vector3;
+  floor: THREE.Mesh | null;
   view: { yaw: number; pitch: number };
   shape?: Shape;
   frame?: { across: number; top: number };
@@ -64,25 +64,15 @@ function sceneOf(): THREE.Scene {
   return scene;
 }
 
-function discOf(team: string, contact: THREE.Vector3, width: number): THREE.Mesh {
-  const material = new THREE.MeshBasicMaterial({ color: team, transparent: true, opacity: 0.45, depthWrite: false });
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 48), material);
-  disc.rotation.x = -Math.PI / 2;
-  disc.position.copy(contact).setY(0.002);
-  disc.scale.setScalar(width * 0.55);
-  return disc;
-}
-
-function placed(m: Measured, team: string, model: StageModel): Part {
+function placed(m: Measured, model: StageModel): Part {
   const body = clone(m.gltf.scene);
   const width = Math.max(m.box.max.x - m.box.min.x, m.box.max.z - m.box.min.z);
-  const disc: THREE.Object3D = model.player ? discOf(team, m.contact, width) : new THREE.Group();
-  const holder = new THREE.Group().add(body, disc);
+  const holder = new THREE.Group().add(body);
   holder.scale.setScalar(model.scale);
   const mixer = new THREE.AnimationMixer(body);
   m.gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
   const mid = ((m.box.min.x + m.box.max.x) / 2) * model.scale;
-  return { holder, disc, mixer, duration: m.duration, box: m.box, width: width * model.scale, mid };
+  return { holder, mixer, duration: m.duration, box: m.box, width: width * model.scale, mid };
 }
 
 // Side by side on the ground, the first model's half width apart; a duel turns them to face.
@@ -103,14 +93,16 @@ function arranged(parts: Part[], view: StageView): void {
 export async function stageOf(el: HTMLElement, spec: StageSpec): Promise<Stage> {
   const models = await Promise.all(spec.models.map((m) => modelOf(m.url)));
   const scene = sceneOf();
-  const parts = models.map((m, i) => placed(m, spec.team, spec.models[i] as StageModel));
+  const parts = models.map((m, i) => placed(m, spec.models[i] as StageModel));
   arranged(parts, spec.view);
   parts.forEach((p) => scene.add(p.holder));
   const box = new THREE.Box3();
   parts.forEach((p) => box.union(p.box.clone().applyMatrix4(p.holder.matrixWorld)));
   const centre = box.getCenter(new THREE.Vector3());
   const ground = new THREE.Vector3(centre.x, 0, centre.z);
-  return { el, spec, scene, parts, box, ground, view: { ...VIEWS[spec.view] } };
+  const floor = spec.view === "duel" ? floorOf(spec.team, ground, box.max.x - box.min.x) : null;
+  if (floor) scene.add(floor);
+  return { el, spec, scene, parts, box, ground, floor, view: { ...VIEWS[spec.view] } };
 }
 
 export const stageKey = (spec: StageSpec): string =>

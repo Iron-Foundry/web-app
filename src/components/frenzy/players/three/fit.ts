@@ -52,10 +52,10 @@ function litBox(renderer: THREE.WebGLRenderer, stage: Stage): { x0: number; x1: 
 
 /** The stage's outline: its width, its height above the ground, and its offset to the right. */
 export function outlineOf(renderer: THREE.WebGLRenderer, stage: Stage): Shape | undefined {
-  stage.parts.forEach((p) => { p.disc.visible = false; });
+  if (stage.floor) stage.floor.visible = false;
   const reach = looking(stage);
   const box = litBox(renderer, stage);
-  stage.parts.forEach((p) => { p.disc.visible = true; });
+  if (stage.floor) stage.floor.visible = true;
   if (box.x1 < 0) return undefined;
   const unit = (2 * reach) / SIDE;
   const ground = ((stage.ground.clone().project(ortho).y + 1) / 2) * SIDE;
@@ -77,23 +77,29 @@ export function kindFrame(shapes: (Shape | undefined)[]): { across: number; top:
   return frame;
 }
 
-// How far the near edge of a player's disc shows below the ground point, with room for
-// perspective. A stage with no player has no disc.
+// How far the floor in front of the feet shows below the ground point, with room for
+// perspective. A stage with no floor shows none.
 function below(stage: Stage, frame: { across: number }): number {
-  const hasDisc = stage.parts.some((p) => p.disc instanceof THREE.Mesh);
-  return hasDisc ? frame.across * 0.5 * Math.sin(stage.view.pitch) * 1.4 : 0;
+  return stage.floor ? frame.across * 0.5 * Math.sin(stage.view.pitch) * 1.4 : 0;
 }
 
-/** Where the camera looks: between the frame top and the near disc edge, at the outline middle. */
+// A floored stage draws its models larger, grown up from the floor line: the camera comes closer
+// by the zoom and aims lower by it, so the ground stays where it shows. At 1.25 the tallest
+// boss of the head stages ends 3 px under the top edge (bench round 7).
+const FLOOR_ZOOM = 1.25;
+const zoomOf = (stage: Stage): number => (stage.floor ? FLOOR_ZOOM : 1);
+
+/** Where the camera looks: between the frame top and the near floor edge, at the outline middle. */
 export function aimOf(stage: Stage, frame: { across: number; top: number }): THREE.Vector3 {
   const { yaw } = stage.view;
   const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
   const centre = stage.ground.clone().addScaledVector(right, stage.shape?.right ?? 0);
-  return centre.setY((frame.top - below(stage, frame)) / 2);
+  return centre.setY((frame.top - below(stage, frame)) / 2 / zoomOf(stage));
 }
 
 export function distanceOf(stage: Stage, frame: { across: number; top: number }, aspect: number): number {
   const half = Math.tan((FOV * Math.PI) / 360);
   const tall = frame.top + below(stage, frame);
-  return Math.max(tall / 2 / half, frame.across / 2 / (half * aspect)) / FILL + frame.across * 0.25;
+  const fit = Math.max(tall / 2 / half, frame.across / 2 / (half * aspect)) / FILL + frame.across * 0.25;
+  return fit / zoomOf(stage);
 }

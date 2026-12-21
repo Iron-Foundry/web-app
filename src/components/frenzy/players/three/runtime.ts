@@ -4,6 +4,7 @@
 // stages waits for a measure, so all stages of a kind share one camera scale.
 import * as THREE from "three";
 import { aimOf, distanceOf, kindFrame, outlineOf } from "./fit";
+import { dropFloors } from "./floor";
 import { currentGl, dropGl, glOf, type Gl } from "./gl";
 import { stageKey, stageOf, type Shape, type Stage, type StageKind, type StageSpec } from "./stage";
 import { turning } from "./turning";
@@ -48,8 +49,13 @@ function draw(): void {
   if (!gl) return;
   const delta = gl.clock.getDelta();
   const size = gl.renderer.getSize(new THREE.Vector2());
-  if (size.x !== innerWidth || size.y !== innerHeight) gl.renderer.setSize(innerWidth, innerHeight, false);
-  gl.renderer.setScissor(0, 0, innerWidth, innerHeight);
+  // The CSS size follows the buffer: 100vh is the tallest mobile viewport, and a canvas that
+  // tall stretches every frame drawn at innerHeight.
+  // innerWidth counts the scrollbar, and a canvas that wide in the page scrolls it sideways.
+  const width = document.documentElement.clientWidth;
+  if (size.x !== width || size.y !== innerHeight) gl.renderer.setSize(width, innerHeight);
+  gl.canvas.style.transform = `translate(${scrollX}px, ${scrollY}px)`;
+  gl.renderer.setScissor(0, 0, width, innerHeight);
   gl.renderer.clear();
   const open = document.querySelector('[role="dialog"][data-state="open"]');
   gl.canvas.style.zIndex = open ? "55" : "10";
@@ -133,5 +139,6 @@ function stopAll(): void {
   looping = false;
   removeEventListener("scroll", requestDraw);
   removeEventListener("resize", requestDraw);
+  dropFloors();
   dropGl();
 }

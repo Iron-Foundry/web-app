@@ -1,4 +1,7 @@
-// The one WebGL canvas of the players page: fixed over the window, clicks pass through it.
+// The one WebGL canvas of the players page: one window tall over the page, clicks pass through it.
+// The browser scrolls the page before the next frame draws, so a fixed canvas lags its boxes. The
+// canvas sits in the page and moves to the scroll position at each draw, as three.js's
+// webgl_multiple_elements example does, so a drawn frame scrolls with its boxes.
 import * as THREE from "three";
 import { FOV } from "./stage";
 
@@ -18,7 +21,7 @@ export function currentGl(): Gl | null {
 export function glOf(): Gl {
   if (gl) return gl;
   const canvas = Object.assign(document.createElement("canvas"), { ariaHidden: "true" });
-  canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10";
+  canvas.style.cssText = "position:absolute;top:0;left:0;pointer-events:none;z-index:10";
   document.body.append(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
