@@ -2,10 +2,9 @@
 // page stays inside the browser's limit of WebGL contexts. A stage builds as it nears the
 // screen. The first stage of each model set is measured, and a kind draws once none of its
 // stages waits for a measure, so all stages of a kind share one camera scale.
-import * as THREE from "three";
 import { aimOf, distanceOf, kindFrame, outlineOf } from "./fit";
 import { dropFloors } from "./floor";
-import { currentGl, dropGl, glOf, type Gl } from "./gl";
+import { currentGl, dropGl, glOf, placedView, type Gl, type View } from "./gl";
 import { stageKey, stageOf, type Shape, type Stage, type StageKind, type StageSpec } from "./stage";
 import { turning } from "./turning";
 
@@ -25,7 +24,7 @@ function frameOf(stage: Stage): { across: number; top: number } | null {
   return kindFrame([...keys].map((k) => outlines.get(k)));
 }
 
-function drawOne({ renderer, camera }: Gl, stage: Stage, rect: DOMRect, delta: number): void {
+function drawOne({ renderer, camera }: Gl, stage: Stage, rect: DOMRect, view: View, delta: number): void {
   const frame = frameOf(stage);
   if (!frame || frame.across === 0) return;
   if (!still) stage.parts.forEach((p) => p.mixer.update(delta));
@@ -38,9 +37,10 @@ function drawOne({ renderer, camera }: Gl, stage: Stage, rect: DOMRect, delta: n
   Object.assign(camera, { aspect, near: radius / 100, far: radius * 12 });
   camera.updateProjectionMatrix();
   camera.lookAt(centre);
-  const y = innerHeight - rect.bottom;
-  renderer.setViewport(rect.left, y, rect.width, rect.height);
-  renderer.setScissor(rect.left, y, rect.width, rect.height);
+  const x = rect.left - view.left;
+  const y = view.top + view.height - rect.bottom;
+  renderer.setViewport(x, y, rect.width, rect.height);
+  renderer.setScissor(x, y, rect.width, rect.height);
   renderer.render(stage.scene, camera);
 }
 
@@ -48,21 +48,15 @@ function draw(): void {
   const gl = currentGl();
   if (!gl) return;
   const delta = gl.clock.getDelta();
-  const size = gl.renderer.getSize(new THREE.Vector2());
-  // The CSS size follows the buffer: 100vh is the tallest mobile viewport, and a canvas that
-  // tall stretches every frame drawn at innerHeight.
-  // innerWidth counts the scrollbar, and a canvas that wide in the page scrolls it sideways.
-  const width = document.documentElement.clientWidth;
-  if (size.x !== width || size.y !== innerHeight) gl.renderer.setSize(width, innerHeight);
-  gl.canvas.style.transform = `translate(${scrollX}px, ${scrollY}px)`;
-  gl.renderer.setScissor(0, 0, width, innerHeight);
-  gl.renderer.clear();
   const open = document.querySelector('[role="dialog"][data-state="open"]');
-  gl.canvas.style.zIndex = open ? "55" : "10";
+  const view = placedView(gl, Boolean(open));
+  gl.renderer.setScissor(0, 0, view.width, view.height);
+  gl.renderer.clear();
   for (const stage of stages.values()) {
     const rect = stage.el.getBoundingClientRect();
-    const shown = rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight && (!open || open.contains(stage.el));
-    if (shown) drawOne(gl, stage, rect, delta);
+    const inView = rect.bottom > view.top && rect.top < view.top + view.height;
+    const shown = rect.width > 0 && inView && (!open || open.contains(stage.el));
+    if (shown) drawOne(gl, stage, rect, view, delta);
   }
 }
 
@@ -79,7 +73,8 @@ export function requestDraw(): void {
 
 function startLoop(): void {
   if (still) {
-    addEventListener("scroll", requestDraw, { passive: true });
+    // A scroll inside <main> reaches the window only in the capture phase.
+    addEventListener("scroll", requestDraw, { passive: true, capture: true });
     addEventListener("resize", requestDraw);
   } else if (!looping) {
     looping = true;
@@ -93,11 +88,11 @@ async function build(el: HTMLElement, spec: StageSpec): Promise<void> {
   if (first) measuring.set(key, spec.kind);
   try {
     const stage = await stageOf(el, spec);
-    if (first) outlines.set(key, outlineOf(glOf().renderer, stage));
+    if (first) outlines.set(key, outlineOf(glOf(el).renderer, stage));
     stage.shape = outlines.get(key);
     if (spec.turn) {
       turning(stage, requestDraw, () => {
-        stage.shape = outlineOf(glOf().renderer, stage);
+        stage.shape = outlineOf(glOf(el).renderer, stage);
         requestDraw();
       });
     }
@@ -123,7 +118,7 @@ function observerOf(): IntersectionObserver {
 
 /** Draw `spec` into `el` from the moment it nears the screen; the returned call stops it. */
 export function registerStage(el: HTMLElement, spec: StageSpec): () => void {
-  glOf();
+  glOf(el);
   specs.set(el, spec);
   observerOf().observe(el);
   startLoop();
@@ -137,7 +132,7 @@ export function registerStage(el: HTMLElement, spec: StageSpec): () => void {
 
 function stopAll(): void {
   looping = false;
-  removeEventListener("scroll", requestDraw);
+  removeEventListener("scroll", requestDraw, { capture: true });
   removeEventListener("resize", requestDraw);
   dropFloors();
   dropGl();

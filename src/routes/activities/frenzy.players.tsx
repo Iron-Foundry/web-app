@@ -12,7 +12,7 @@ export const frenzyPlayersRoute = createRoute({
 
 function FrenzyPlayersRoutePage(): React.ReactElement {
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6">
+    <div data-stage-host className="relative mx-auto w-full max-w-6xl space-y-6 px-4 py-6">
       <Button asChild variant="ghost" size="sm" className="-ml-2">
         <Link to="/activities/frenzy">
           <ChevronLeft className="mr-1 h-4 w-4" />
