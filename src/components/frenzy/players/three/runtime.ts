@@ -5,9 +5,10 @@
 // every registered stage of it has its outline: a scale found part way changes as more cards
 // load, and the models then jump in size. A boss tile fits its own boss, so it builds as it
 // nears the screen and draws as soon as it has its outline.
-import { aimOf, distanceOf, outlineOf, settledFrame } from "./fit";
+import { drawDialog, drawPage, largestStage } from "./draws";
+import { outlineOf, settledFrame } from "./fit";
 import { dropFloors } from "./floor";
-import { currentGl, dropGl, glOf, placedView, type Gl, type View } from "./gl";
+import { currentGl, dropGl, glOf, placedView } from "./gl";
 import { outlineFor, outlines } from "./outlines";
 import { stageKey, stageOf, type Stage, type StageSpec } from "./stage";
 import { turning } from "./turning";
@@ -26,41 +27,14 @@ function frameOf(stage: Stage): { across: number; top: number } | null {
   return settledFrame(keys, outlines);
 }
 
-function drawOne({ renderer, camera, clock }: Gl, stage: Stage, rect: DOMRect, view: View, delta: number): void {
-  const frame = frameOf(stage);
-  if (!frame || frame.across === 0) return;
-  if (!still) stage.parts.forEach((p) => p.mixer.update(delta));
-  if (!still) stage.drops?.move(clock.elapsedTime);
-  const { yaw, pitch } = stage.view;
-  const aspect = rect.width / rect.height;
-  const radius = distanceOf(stage, frame, aspect);
-  const centre = aimOf(stage, frame);
-  const level = Math.cos(pitch) * radius;
-  camera.position.set(centre.x + Math.sin(yaw) * level, centre.y + Math.sin(pitch) * radius, centre.z + Math.cos(yaw) * level);
-  Object.assign(camera, { aspect, near: radius / 100, far: radius * 12 });
-  camera.updateProjectionMatrix();
-  camera.lookAt(centre);
-  const x = rect.left - view.left;
-  const y = view.top + view.height - rect.bottom;
-  renderer.setViewport(x, y, rect.width, rect.height);
-  renderer.setScissor(x, y, rect.width, rect.height);
-  renderer.render(stage.scene, camera);
-}
-
 function draw(): void {
   const gl = currentGl();
   if (!gl) return;
-  const delta = gl.clock.getDelta();
   const open = document.querySelector('[role="dialog"][data-state="open"]');
-  const view = placedView(gl, Boolean(open));
-  gl.renderer.setScissor(0, 0, view.width, view.height);
-  gl.renderer.clear();
-  for (const stage of stages.values()) {
-    const rect = stage.el.getBoundingClientRect();
-    const inView = rect.bottom > view.top && rect.top < view.top + view.height;
-    const shown = rect.width > 0 && inView && (!open || open.contains(stage.el));
-    if (shown) drawOne(gl, stage, rect, view, delta);
-  }
+  const view = placedView(gl, open ? largestStage(open, stages.values()) : null);
+  const frame = { gl, view, delta: gl.clock.getDelta(), moving: !still, frameOf };
+  if (open) drawDialog(frame, stages.values(), open);
+  else drawPage(frame, stages.values());
 }
 
 function tick(): void {

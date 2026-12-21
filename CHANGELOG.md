@@ -43,6 +43,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The 3D models in the frenzy player dialog stay inside their boxes and keep up with the dialog's scroll. Each model of the dialog now draws into its own box. The boss tiles drew on one canvas over the window, so they showed over the dialog's head and trailed the scroll by a frame.
 - The frenzy Players page fits a phone screen with no sideways scroll. A player card grew wider than the column, because the card's points legend could not shrink beside its donut. The legend now wraps under the donut on a narrow card, and the page's card grids keep each card to its column.
 - The 3D models on the frenzy Players page stay in their cards and keep their size while the page scrolls. The cards share one model scale, which grew each time a card came near the screen, so all models jumped in size. The card heads now draw once all their models are measured. The model canvas scrolls with the cards and draws a quarter of the screen past each edge, and the page has no rubber band at its ends. On a phone, the models stretched when the address bar hid.
 - A frenzy player card with the same player gear and top boss as an earlier card shows its models and floor. It showed only the wall.

@@ -85,19 +85,21 @@ function padded(view: View): View {
 }
 
 /**
- * Put the canvas over the visible part of the scrolling box, or over the whole window while a
- * dialog is open: the dialog sits outside that box, and a fixed canvas escapes its clip.
+ * Put the canvas over the visible part of the scrolling box. While a dialog is open the canvas
+ * is hidden and as large as the dialog's largest stage (`dialog`): each dialog stage draws on
+ * it and copies into its own box. The view is then the window, where the dialog stages show.
  */
-export function placedView({ canvas, renderer, host, scroller }: Gl, dialog: boolean): View {
+export function placedView({ canvas, renderer, host, scroller }: Gl, dialog: { width: number; height: number } | null): View {
   const view = dialog ? { left: 0, top: 0, width: innerWidth, height: innerHeight } : padded(scrollerView(scroller));
+  const want = dialog ? { width: Math.ceil(dialog.width), height: Math.ceil(dialog.height) } : view;
   const size = renderer.getSize(new THREE.Vector2());
-  if (size.x !== view.width || size.y !== view.height) renderer.setSize(view.width, view.height);
+  if (size.x !== want.width || size.y !== want.height) renderer.setSize(want.width, want.height);
   if (dialog) {
-    Object.assign(canvas.style, { position: "fixed", transform: "none", zIndex: "55" });
+    Object.assign(canvas.style, { position: "fixed", transform: "none", visibility: "hidden" });
   } else {
     const box = host.getBoundingClientRect();
     const shift = `translate(${view.left - box.left}px, ${view.top - box.top}px)`;
-    Object.assign(canvas.style, { position: "absolute", transform: shift, zIndex: "10" });
+    Object.assign(canvas.style, { position: "absolute", transform: shift, visibility: "visible" });
   }
   return view;
 }

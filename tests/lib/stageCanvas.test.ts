@@ -29,16 +29,20 @@ describe("stage canvas", () => {
   // above and below it.
   test("canvas covers the scrolled box, padded", () => {
     const { gl, sizes } = scrolledGl();
-    expect(placedView(gl, false)).toEqual({ left: 0, top: 64 - 209, width: 1280, height: 836 + 418 });
+    expect(placedView(gl, null)).toEqual({ left: 0, top: 64 - 209, width: 1280, height: 836 + 418 });
     expect(gl.canvas.style.position).toBe("absolute");
     expect(gl.canvas.style.transform).toBe(`translate(-100px, ${900 - 209}px)`);
     expect(sizes).toEqual([[1280, 836 + 418]]);
   });
 
-  test("an open dialog fixes the canvas", () => {
-    const { gl } = scrolledGl();
-    expect(placedView(gl, true)).toEqual({ left: 0, top: 0, width: innerWidth, height: innerHeight });
-    expect(gl.canvas.style.position).toBe("fixed");
-    expect(gl.canvas.style.zIndex).toBe("55");
+  // The dialog's stages copy their drawing into their own boxes, so the shared canvas only
+  // draws and never shows over the dialog.
+  test("an open dialog hides the canvas", () => {
+    const { gl, sizes } = scrolledGl();
+    expect(placedView(gl, { width: 511.5, height: 224 })).toEqual({ left: 0, top: 0, width: innerWidth, height: innerHeight });
+    expect(gl.canvas.style.visibility).toBe("hidden");
+    expect(sizes).toEqual([[512, 224]]);
+    placedView(gl, null);
+    expect(gl.canvas.style.visibility).toBe("visible");
   });
 });
