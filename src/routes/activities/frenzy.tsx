@@ -13,6 +13,8 @@ import { FrenzyLeaderboard } from "@/components/frenzy/FrenzyLeaderboard";
 import { FrenzyEventBoard } from "@/components/frenzy/FrenzyEventBoard";
 import { FrenzySignupsPanel } from "@/components/frenzy/FrenzySignupsPanel";
 import { hasTeamsPlaying, isBeforeDraft } from "@/lib/frenzyDraft";
+import { formatLocalDateTime } from "@/lib/localDateTime";
+import { timeLeft } from "@/components/members/DashboardCompetitions";
 import { FrenzySignup } from "@/components/frenzy/FrenzySignup";
 import { Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,13 +32,7 @@ export const frenzyRoute = createRoute({
   component: FrenzyPage,
 });
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
+const THREE_DAYS_MS = 3 * 86_400_000;
 
 function FrenzyPage() {
   const { user } = useAuth();
@@ -49,10 +45,8 @@ function FrenzyPage() {
   const canManage = hasPermission("frenzy.admin", "edit", effectiveRoles);
   const playing = activeEvent ? hasTeamsPlaying(activeEvent.signups_open, draft) : false;
 
-  const daysLeft =
-    activeEvent?.ends_at
-      ? Math.max(0, Math.ceil((new Date(activeEvent.ends_at).getTime() - Date.now()) / 86_400_000))
-      : null;
+  const endsAt = activeEvent?.ends_at ?? null;
+  const remainingMs = endsAt ? new Date(endsAt).getTime() - Date.now() : null;
 
   return (
     <div className="mx-auto max-w-6xl w-full space-y-6 py-6 px-4">
@@ -68,15 +62,15 @@ function FrenzyPage() {
             {activeEvent?.ends_at && (
               <p className="text-sm text-muted-foreground">
                 {activeEvent.starts_at
-                  ? `${formatDate(activeEvent.starts_at)} - ${formatDate(activeEvent.ends_at)}`
-                  : `Ends ${formatDate(activeEvent.ends_at)}`}
+                  ? `${formatLocalDateTime(activeEvent.starts_at)} - ${formatLocalDateTime(activeEvent.ends_at)}`
+                  : `Ends ${formatLocalDateTime(activeEvent.ends_at)}`}
               </p>
             )}
           </div>
           <div className="flex flex-col items-end gap-2">
-            {daysLeft !== null && (
-              <Badge variant={daysLeft <= 3 ? "destructive" : "secondary"}>
-                {daysLeft === 0 ? "Ends today" : `${daysLeft}d remaining`}
+            {endsAt && remainingMs !== null && (
+              <Badge variant={remainingMs <= THREE_DAYS_MS ? "destructive" : "secondary"}>
+                {remainingMs <= 0 ? "Ended" : `${timeLeft(endsAt)} remaining`}
               </Badge>
             )}
             <div className="flex items-center gap-2">

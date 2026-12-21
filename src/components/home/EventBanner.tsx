@@ -4,6 +4,7 @@ import { useActiveTileraceEvent } from "@/hooks/useTilerace";
 import { useActiveEvent } from "@/hooks/useFrenzy";
 import type { TileRacePublicEvent } from "@/types/tilerace";
 import type { FrenzyActiveEvent } from "@/types/frenzy";
+import { timeLeft } from "@/components/members/DashboardCompetitions";
 
 type Phase = "signups" | "running";
 
@@ -19,13 +20,8 @@ interface Banner {
 
 const ACCENT: Record<Phase, string> = { signups: "text-mk-blue", running: "text-mk-green" };
 
-function fmtDuration(ms: number): string {
-  if (ms <= 0) return "soon";
-  const days = Math.floor(ms / 86_400_000);
-  if (days > 0) return `${days}d`;
-  const hours = Math.floor(ms / 3_600_000);
-  if (hours > 0) return `${hours}h`;
-  return `${Math.max(1, Math.floor(ms / 60_000))}m`;
+function untilText(iso: string, now: number): string {
+  return new Date(iso).getTime() <= now ? "soon" : timeLeft(iso, now);
 }
 
 function tileraceBanner(ev: TileRacePublicEvent): Banner | null {
@@ -37,7 +33,7 @@ function tileraceBanner(ev: TileRacePublicEvent): Banner | null {
       name: ev.name,
       type: "Tilerace",
       phase: "signups",
-      timeText: ev.starts_at ? `Starts in ${fmtDuration(new Date(ev.starts_at).getTime() - now)}` : null,
+      timeText: ev.starts_at ? `Starts in ${untilText(ev.starts_at, now)}` : null,
       to: "/activities/tilerace",
       icon: Dices,
     };
@@ -48,7 +44,7 @@ function tileraceBanner(ev: TileRacePublicEvent): Banner | null {
       name: ev.name,
       type: "Tilerace",
       phase: "running",
-      timeText: ev.ends_at ? `Ends in ${fmtDuration(new Date(ev.ends_at).getTime() - now)}` : null,
+      timeText: ev.ends_at ? `Ends in ${untilText(ev.ends_at, now)}` : null,
       to: "/activities/tilerace",
       icon: Dices,
     };
@@ -61,13 +57,13 @@ function frenzyBanner(ev: FrenzyActiveEvent): Banner | null {
   const start = ev.starts_at ? new Date(ev.starts_at).getTime() : null;
   const end = ev.ends_at ? new Date(ev.ends_at).getTime() : null;
   if (end && now > end) return null;
-  if (start && now < start) {
+  if (ev.starts_at && start && now < start) {
     return {
       key: `frenzy-${ev.id}`,
       name: ev.name,
       type: "Frenzy",
       phase: "signups",
-      timeText: `Starts in ${fmtDuration(start - now)}`,
+      timeText: `Starts in ${untilText(ev.starts_at, now)}`,
       to: "/activities/frenzy",
       icon: Zap,
     };
@@ -77,7 +73,7 @@ function frenzyBanner(ev: FrenzyActiveEvent): Banner | null {
     name: ev.name,
     type: "Frenzy",
     phase: "running",
-    timeText: end ? `Ends in ${fmtDuration(end - now)}` : null,
+    timeText: ev.ends_at ? `Ends in ${untilText(ev.ends_at, now)}` : null,
     to: "/activities/frenzy",
     icon: Zap,
   };

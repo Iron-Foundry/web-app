@@ -40,6 +40,8 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The frenzy team charts split a card bonus or a goal tier between the players by share. The player who unlocked the bonus got all of it. One player's chart shows only their own share of each submission.
+- The frenzy event countdown shows days and hours, or hours and minutes, on the event page and the home banner. It shows "Ended" after the end. The event page and the staff event list show the start and end with the time and the zone of the browser.
 - The frenzy chart tooltips list the teams or players from the highest points to the lowest, in the order of the lines on the chart. The order followed the team or player list.
 - The frenzy card editor keeps the KPH field open while you type a kill rate for an item whose rate source has no kill rate. The field closed after the first digit, so "90" saved as 9.
 - The frenzy team page's Points over time chart draws one line for each player, each player's running total in its own colour, in place of one team line. The tooltip lists the 10 highest players at that point. The Type and Player filters still apply.

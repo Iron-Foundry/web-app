@@ -8,6 +8,7 @@ import { useTemplates } from "@/hooks/useFrenzyTemplates";
 import type { FrenzyEventSummary } from "@/types/frenzy";
 import { ChevronRight, Plus } from "lucide-react";
 import { toast } from "sonner";
+import { formatLocalDateTime } from "@/lib/localDateTime";
 import { EventDetailEditor } from "./EventDetailEditor";
 
 export function EventList() {
@@ -107,8 +108,8 @@ export function EventList() {
             </div>
             <p className="text-xs text-muted-foreground mt-0.5">
               {e.starts_at
-                ? `${new Date(e.starts_at).toLocaleDateString()} - ${
-                    e.ends_at ? new Date(e.ends_at).toLocaleDateString() : "ongoing"
+                ? `${formatLocalDateTime(e.starts_at)} - ${
+                    e.ends_at ? formatLocalDateTime(e.ends_at) : "ongoing"
                   }`
                 : "No dates set"}
             </p>
