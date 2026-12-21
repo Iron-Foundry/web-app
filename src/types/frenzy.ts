@@ -134,6 +134,8 @@ export interface FrenzyHistoryPoint {
   timestamp: string;
   total_points: number;
   player_rsn: string;
+  /** Each player's points change from this submission: a card bonus or a goal tier splits by share. */
+  player_gains: Record<string, number>;
   submission_type: FrenzySubmissionType;
   payload: Record<string, unknown>;
 }

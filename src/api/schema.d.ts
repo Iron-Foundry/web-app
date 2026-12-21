@@ -1708,7 +1708,7 @@ export interface paths {
         };
         /**
          * Get Team History
-         * @description Time-series of cumulative approved points for a team, plus per-player contribution.
+         * @description The team's points after each approved submission, and each player's share.
          */
         get: operations["get_team_history_frenzy_active_teams__team_slug__history_get"];
         put?: never;
