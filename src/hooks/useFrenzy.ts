@@ -93,3 +93,11 @@ export function useEventHistory() {
     staleTime: STALE_5M,
   });
 }
+
+export function usePlayerCards() {
+  return useQuery({
+    queryKey: queryKeys.frenzy.playerCards(),
+    queryFn: frenzyApi.getPlayerCards,
+    staleTime: STALE_5M,
+  });
+}

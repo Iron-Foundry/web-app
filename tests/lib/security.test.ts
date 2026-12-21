@@ -47,6 +47,12 @@ describe("buildCsp", () => {
     );
   });
 
+  test("allows the OSRSClans models and their embedded images", () => {
+    const csp = buildCsp("https://api.ironfoundry.cc", NONCE);
+    expect(csp).toContain("https://cloudflareinsights.com https://osrsclans.cc blob:;");
+    expect(csp).toContain("img-src 'self' data: blob: https:");
+  });
+
   test("collapses whitespace when the API origin is empty", () => {
     const csp = buildCsp("", NONCE);
     expect(csp).toContain("connect-src 'self' https://esm.sh https://cloudflareinsights.com");

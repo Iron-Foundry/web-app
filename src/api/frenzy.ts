@@ -1,5 +1,6 @@
 import { apiFetch } from "@/api/client";
 import type { DraftMember } from "@/types/frenzyDraft";
+import type { PlayerCards } from "@/types/frenzyPlayerCards";
 import type { FrenzyActiveEvent, FrenzyBoard, FrenzyEventDetail, FrenzyEventHistory, FrenzyEventSummary, FrenzyLeaderboardEntry, FrenzyTeamDetail, FrenzyTeamHistory, OsrsActivity, OsrsBoss, OsrsItem } from "@/types/frenzy";
 
 export const frenzyApi = {
@@ -16,6 +17,7 @@ export const frenzyApi = {
   getTeamHistory: (teamSlug: string) =>
     apiFetch<FrenzyTeamHistory>(`/frenzy/active/teams/${teamSlug}/history`),
   getEventHistory: () => apiFetch<FrenzyEventHistory>("/frenzy/active/history"),
+  getPlayerCards: () => apiFetch<PlayerCards>("/frenzy/active/players"),
 
   // OSRS reference data
   searchItems: (q: string) =>

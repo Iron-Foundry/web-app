@@ -1656,6 +1656,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frenzy/active/players": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Active Player Cards
+         * @description Each player with points: their sources by kind, their WOM stats and the 3D models.
+         */
+        get: operations["get_active_player_cards_frenzy_active_players_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frenzy/active/signups": {
         parameters: {
             query?: never;
@@ -5645,6 +5665,19 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AccountOut */
+        AccountOut: {
+            /** Ehb */
+            ehb: number;
+            /** Ehp */
+            ehp: number;
+            /** Level */
+            level: number;
+            /** Type */
+            type: string;
+            /** Xp */
+            xp: number;
+        };
         /** AccountRankingSchema */
         AccountRankingSchema: {
             /** Boss Points */
@@ -5842,6 +5875,16 @@ export interface components {
         BroadcastOut: {
             /** Delivered */
             delivered: number;
+        };
+        /** CardKcOut */
+        CardKcOut: {
+            /** Card */
+            card: string;
+            /**
+             * Kc
+             * @description Kill count at the event end; null without a WOM metric.
+             */
+            kc: number | null;
         };
         /** ChannelEntry */
         ChannelEntry: {
@@ -6382,6 +6425,15 @@ export interface components {
              * @example Invalid token
              */
             detail: string;
+        };
+        /** EventGainsOut */
+        EventGainsOut: {
+            /** Ehb */
+            ehb: number;
+            /** Ehp */
+            ehp: number;
+            /** Xp */
+            xp: number;
         };
         /** FetchBulkGainsBody */
         FetchBulkGainsBody: {
@@ -6954,6 +7006,18 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** LuckOut */
+        LuckOut: {
+            /** Drops */
+            drops: number;
+            /** Expected */
+            expected: number;
+            /**
+             * Ratio
+             * @description Drops over expected drops; null with no kills.
+             */
+            ratio: number | null;
+        };
         /** MetricReportBody */
         MetricReportBody: {
             /**
@@ -7275,6 +7339,59 @@ export interface components {
             /** Tier */
             tier: string;
         };
+        /** PlayerCardModelsOut */
+        PlayerCardModelsOut: {
+            /**
+             * Bosses
+             * @description Each boss card's GLB address.
+             */
+            bosses: {
+                [key: string]: string | null;
+            };
+            /**
+             * Gear
+             * @description Each clan rank's gear GLB address.
+             */
+            gear: {
+                [key: string]: string;
+            };
+        };
+        /** PlayerCardOut */
+        PlayerCardOut: {
+            /** Clan Rank */
+            clan_rank: string | null;
+            /** Rsn */
+            rsn: string;
+            /** Sources */
+            sources: components["schemas"]["PlayerSourceOut"][];
+            /** @description Null for a player outside the clan's WOM group, or before the first build. */
+            stats: components["schemas"]["PlayerStatsOut"] | null;
+            /** Team Slug */
+            team_slug: string;
+            /** Total */
+            total: number;
+        };
+        /** PlayerCardTeamOut */
+        PlayerCardTeamOut: {
+            /** Icon Url */
+            icon_url: string | null;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+        };
+        /** PlayerCardsOut */
+        PlayerCardsOut: {
+            /** Event Name */
+            event_name: string;
+            models: components["schemas"]["PlayerCardModelsOut"] | null;
+            /** Players */
+            players: components["schemas"]["PlayerCardOut"][];
+            /** Stats Built At */
+            stats_built_at: string | null;
+            /** Teams */
+            teams: components["schemas"]["PlayerCardTeamOut"][];
+        };
         /** PlayerProfileSchema */
         PlayerProfileSchema: {
             /** Accounts */
@@ -7319,6 +7436,29 @@ export interface components {
             stats_opt_out: boolean;
             /** Total Loot Value */
             total_loot_value: number | null;
+        };
+        /** PlayerSourceOut */
+        PlayerSourceOut: {
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "card" | "activity" | "milestone";
+            /** Name */
+            name: string;
+            parts: components["schemas"]["PointsByKindOut"];
+        };
+        /** PlayerStatsOut */
+        PlayerStatsOut: {
+            account: components["schemas"]["AccountOut"];
+            /** Cards */
+            cards: components["schemas"]["CardKcOut"][];
+            /** Days */
+            days: components["schemas"]["StatDayOut"][];
+            event: components["schemas"]["EventGainsOut"];
+            luck: components["schemas"]["LuckOut"];
+            /** Points Per Ehb */
+            points_per_ehb: number | null;
         };
         /** PlaylistDetailOut */
         PlaylistDetailOut: {
@@ -7367,6 +7507,34 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** PointsByKindOut */
+        PointsByKindOut: {
+            /**
+             * Activities
+             * @default 0
+             */
+            activities: number;
+            /**
+             * Frenzy
+             * @default 0
+             */
+            frenzy: number;
+            /**
+             * Items
+             * @default 0
+             */
+            items: number;
+            /**
+             * Milestones
+             * @default 0
+             */
+            milestones: number;
+            /**
+             * Multipliers
+             * @default 0
+             */
+            multipliers: number;
         };
         /** PostReplyBody */
         PostReplyBody: {
@@ -7829,6 +7997,20 @@ export interface components {
         StaffRsnUpdate: {
             /** Rsn */
             rsn: string | null;
+        };
+        /** StatDayOut */
+        StatDayOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Ehb */
+            ehb: number;
+            /** Ehp */
+            ehp: number;
+            /** Points */
+            points: number;
         };
         /**
          * SubCandidate
@@ -12513,6 +12695,26 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    get_active_player_cards_frenzy_active_players_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerCardsOut"];
                 };
             };
         };

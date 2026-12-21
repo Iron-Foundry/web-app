@@ -80,6 +80,11 @@ function FrenzyPage() {
                   <Link to="/activities/frenzy/board">Board</Link>
                 </Button>
               )}
+              {playing && (
+                <Button asChild size="sm" variant="outline">
+                  <Link to="/activities/frenzy/players">Players</Link>
+                </Button>
+              )}
               {draft && (
                 <Button asChild size="sm" variant="outline">
                   <Link to="/activities/frenzy/draft">Draft</Link>

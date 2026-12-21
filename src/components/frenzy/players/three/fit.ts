@@ -1,0 +1,99 @@
+// One camera scale for every stage of a kind (card head, boss tile, dialog, compare), so a
+// player is the same size on every card and each boss keeps its game size beside it. A stage
+// draws itself over its clip into a small target from its own view: the lit pixels give its
+// outline above the ground, and the largest outline of the kind sets the frame. Some
+// OSRSClans models carry faces that never show, so the outline comes from pixels.
+import * as THREE from "three";
+import { FOV, type Shape, type Stage } from "./stage";
+
+const SIDE = 160;
+const SAMPLES = 6;
+const FILL = 0.9;
+const pixels = new Uint8Array(SIDE * SIDE * 4);
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.001, 1000);
+let target: THREE.WebGLRenderTarget | null = null;
+
+function looking(stage: Stage): number {
+  const { yaw, pitch } = stage.view;
+  const reach = stage.box.getSize(new THREE.Vector3()).length();
+  const centre = stage.box.getCenter(new THREE.Vector3());
+  const from = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  Object.assign(ortho, { left: -reach, right: reach, top: reach, bottom: -reach, near: reach * 0.01, far: reach * 4 });
+  ortho.position.copy(centre).addScaledVector(from, reach * 2);
+  ortho.lookAt(centre);
+  ortho.updateProjectionMatrix();
+  ortho.updateMatrixWorld();
+  return reach;
+}
+
+function litBox(renderer: THREE.WebGLRenderer, stage: Stage): { x0: number; x1: number; y0: number; y1: number } {
+  target ??= new THREE.WebGLRenderTarget(SIDE, SIDE);
+  const box = { x0: SIDE, x1: -1, y0: SIDE, y1: -1 };
+  for (let sample = 0; sample < SAMPLES; sample++) {
+    stage.parts.forEach((p) => p.mixer.setTime((p.duration * sample) / SAMPLES));
+    renderer.setRenderTarget(target);
+    renderer.clear();
+    renderer.render(stage.scene, ortho);
+    renderer.readRenderTargetPixels(target, 0, 0, SIDE, SIDE, pixels);
+    for (let y = 0; y < SIDE; y++) {
+      for (let x = 0; x < SIDE; x++) {
+        if (pixels[(y * SIDE + x) * 4 + 3] === 0) continue;
+        box.x0 = Math.min(box.x0, x);
+        box.x1 = Math.max(box.x1, x);
+        box.y0 = Math.min(box.y0, y);
+        box.y1 = Math.max(box.y1, y);
+      }
+    }
+  }
+  renderer.setRenderTarget(null);
+  stage.parts.forEach((p) => p.mixer.setTime(0));
+  return box;
+}
+
+/** The stage's outline: its width, its height above the ground, and its offset to the right. */
+export function outlineOf(renderer: THREE.WebGLRenderer, stage: Stage): Shape | undefined {
+  stage.parts.forEach((p) => { p.disc.visible = false; });
+  const reach = looking(stage);
+  const box = litBox(renderer, stage);
+  stage.parts.forEach((p) => { p.disc.visible = true; });
+  if (box.x1 < 0) return undefined;
+  const unit = (2 * reach) / SIDE;
+  const ground = ((stage.ground.clone().project(ortho).y + 1) / 2) * SIDE;
+  return {
+    across: (box.x1 - box.x0 + 1) * unit,
+    top: (box.y1 + 1 - ground) * unit,
+    right: ((box.x0 + box.x1 + 1) / 2 - SIDE / 2) * unit,
+  };
+}
+
+/** The frame of a kind: the widest and the tallest outline of all its stages. */
+export function kindFrame(shapes: (Shape | undefined)[]): { across: number; top: number } {
+  const frame = { across: 0, top: 0 };
+  for (const shape of shapes) {
+    if (!shape) continue;
+    frame.across = Math.max(frame.across, shape.across);
+    frame.top = Math.max(frame.top, shape.top);
+  }
+  return frame;
+}
+
+// How far the near edge of a player's disc shows below the ground point, with room for
+// perspective. A stage with no player has no disc.
+function below(stage: Stage, frame: { across: number }): number {
+  const hasDisc = stage.parts.some((p) => p.disc instanceof THREE.Mesh);
+  return hasDisc ? frame.across * 0.5 * Math.sin(stage.view.pitch) * 1.4 : 0;
+}
+
+/** Where the camera looks: between the frame top and the near disc edge, at the outline middle. */
+export function aimOf(stage: Stage, frame: { across: number; top: number }): THREE.Vector3 {
+  const { yaw } = stage.view;
+  const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+  const centre = stage.ground.clone().addScaledVector(right, stage.shape?.right ?? 0);
+  return centre.setY((frame.top - below(stage, frame)) / 2);
+}
+
+export function distanceOf(stage: Stage, frame: { across: number; top: number }, aspect: number): number {
+  const half = Math.tan((FOV * Math.PI) / 360);
+  const tall = frame.top + below(stage, frame);
+  return Math.max(tall / 2 / half, frame.across / 2 / (half * aspect)) / FILL + frame.across * 0.25;
+}

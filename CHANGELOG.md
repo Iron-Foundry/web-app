@@ -18,6 +18,8 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- A Players page at `/activities/frenzy/players`, linked beside Board on the frenzy page while teams play. A card for each player shows the player in the gear of their clan rank against their top boss, both animated in 3D, their points by kind and their top 3 bosses. A press on a card opens the player with all their boss cards and goals, and their event stats: how far behind the event leader they are, their Wise Old Man numbers and their points per day. Compare on up to four cards, then Compare in the tray, shows the players side by side with the best of each stat in gold. Filters pick a team and sort by points or name. A rank that is unknown or not a gem wears the Zenyte gear. Under reduced motion the models stand still.
+- The page CSP lets the browser fetch OSRSClans 3D models and the images inside them.
 - The section rail of a frenzy board shows an icon beside each entry, at all widths. Priorities shows a target and Needs a flag. Each tier, Activities, Milestones, Multipliers and Charts show the OSRS sprite that staff pick for them. In the template editor, a tier's sprite field sits in the tier's header, and the Rail icons block in the side panel holds the four section sprites.
 - The frenzy standings card ends in a strip of the event's submission counts: Total Submissions, Rejected Submissions, Auto Accepted Submissions and Manual Submissions Accepted. The total includes submissions that wait for review.
 

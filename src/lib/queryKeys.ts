@@ -119,6 +119,7 @@ export const queryKeys = {
     team: (slug: string) => ["frenzy", "active", "team", slug] as const,
     teamHistory: (slug: string) => ["frenzy", "active", "team", slug, "history"] as const,
     eventHistory: () => ["frenzy", "active", "history"] as const,
+    playerCards: () => ["frenzy", "active", "players"] as const,
     leaderboards: () => ["frenzy", "leaderboards"] as const,
     osrsItems: (q: string) => ["frenzy", "osrs", "items", q] as const,
     osrsBosses: () => ["frenzy", "osrs", "bosses"] as const,

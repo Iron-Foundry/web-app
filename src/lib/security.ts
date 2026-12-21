@@ -21,8 +21,10 @@ export function buildCsp(apiOrigin: string, nonce: string): string {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' https://esm.sh https://static.cloudflareinsights.com`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https:",
-    `connect-src 'self' ${apiOrigin} ${socketOrigin(apiOrigin)} https://esm.sh https://cloudflareinsights.com`
+    // three.js hands a model's embedded image over as a blob: URL: fetched where image
+    // bitmaps exist (GLTFLoader.js loadImageSource), drawn into an img elsewhere.
+    "img-src 'self' data: blob: https:",
+    `connect-src 'self' ${apiOrigin} ${socketOrigin(apiOrigin)} https://esm.sh https://cloudflareinsights.com https://osrsclans.cc blob:`
       .replace(/\s+/g, " ")
       .trim(),
     "font-src 'self' data:",
