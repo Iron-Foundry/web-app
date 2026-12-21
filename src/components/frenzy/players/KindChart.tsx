@@ -72,7 +72,7 @@ export function KindLegend({ byKind, compact = false }: { byKind: ByKind; compac
     );
   }
   return (
-    <ul className="min-w-0 flex-1 space-y-1 text-sm">
+    <ul className="min-w-48 flex-1 space-y-1 text-sm">
       {shownKinds(byKind).map((k) => (
         <li key={k.key} className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ background: k.colour }} />

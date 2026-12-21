@@ -1,4 +1,4 @@
-import { duelModels, topBoss, type PlayerView } from "@/lib/frenzyPlayerCards";
+import { duelModels, stageDrops, topBoss, type PlayerView } from "@/lib/frenzyPlayerCards";
 import type { StageKind } from "./three/stage";
 import { PlayerStage } from "./PlayerStage";
 
@@ -22,6 +22,7 @@ export function PlayerDuel({ view, kind, size, turn = false }: Props): React.Rea
       label={label}
       size={size}
       turn={turn}
+      drops={stageDrops(view.player)}
     />
   );
 }

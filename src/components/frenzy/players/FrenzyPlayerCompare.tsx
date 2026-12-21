@@ -89,7 +89,7 @@ export function CompareView({ picked, onClose }: { picked: PlayerView[]; onClose
   return (
     <section className="relative space-y-4 rounded-xl border bg-card p-5">
       <h2 className="font-rs-bold text-2xl text-primary">Compare</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {picked.map((v) => (
           <CompareColumn key={v.player.rsn} view={v} lead={lead} rows={rows} index={withStats.indexOf(v.player.rsn)} />
         ))}

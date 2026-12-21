@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { floorOf } from "./floor";
 import { modelOf, type Measured } from "./measure";
+import { wispsOf, type StageDrop, type Wisps } from "./wisps";
 
 export const FOV = 30;
 export type StageView = "boss" | "duel";
@@ -21,6 +22,8 @@ export interface StageSpec {
   view: StageView;
   team: string;
   turn: boolean;
+  /** The player's drops, which spiral round a duel stage. */
+  drops?: StageDrop[];
 }
 
 export interface Shape {
@@ -46,6 +49,7 @@ export interface Stage {
   box: THREE.Box3;
   ground: THREE.Vector3;
   floor: THREE.Mesh | null;
+  drops: Wisps | null;
   view: { yaw: number; pitch: number };
   shape?: Shape;
   frame?: { across: number; top: number };
@@ -102,7 +106,10 @@ export async function stageOf(el: HTMLElement, spec: StageSpec): Promise<Stage> 
   const ground = new THREE.Vector3(centre.x, 0, centre.z);
   const floor = spec.view === "duel" ? floorOf(spec.team, ground, box.max.x - box.min.x) : null;
   if (floor) scene.add(floor);
-  return { el, spec, scene, parts, box, ground, floor, view: { ...VIEWS[spec.view] } };
+  const view = { ...VIEWS[spec.view] };
+  const drops = spec.view === "duel" && spec.drops?.length ? wispsOf(spec.drops, box, ground, view) : null;
+  if (drops) scene.add(drops.group);
+  return { el, spec, scene, parts, box, ground, floor, drops, view };
 }
 
 export const stageKey = (spec: StageSpec): string =>

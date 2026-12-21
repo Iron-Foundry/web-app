@@ -1665,7 +1665,7 @@ export interface paths {
         };
         /**
          * Get Active Player Cards
-         * @description Each player with points: their sources by kind, their WOM stats and the 3D models.
+         * @description Each player with points: their sources, drops, WOM stats and the 3D models.
          */
         get: operations["get_active_player_cards_frenzy_active_players_get"];
         put?: never;
@@ -1734,6 +1734,53 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/active/votes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Community Votes
+         * @description The live counts of each category, and the caller's own votes when they may vote.
+         */
+        get: operations["get_community_votes_frenzy_active_votes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frenzy/active/votes/{category}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Community Vote
+         * @description Give the caller's vote in `category` to another player of the event.
+         *
+         *     403 for a caller who is not signed up; 422 for a name outside the event or the
+         *     caller's own name. A second vote in the category moves the first.
+         */
+        put: operations["put_community_vote_frenzy_active_votes__category__put"];
+        post?: never;
+        /**
+         * Delete Community Vote
+         * @description Withdraw the caller's vote in `category`; 404 when they hold none there.
+         */
+        delete: operations["delete_community_vote_frenzy_active_votes__category__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5886,6 +5933,19 @@ export interface components {
              */
             kc: number | null;
         };
+        /** CategoryVotesOut */
+        CategoryVotesOut: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "luckiest_spoon" | "rate_champion" | "hardest_grinder" | "best_vibe";
+            /**
+             * Counts
+             * @description The most votes first, then by name.
+             */
+            counts: components["schemas"]["VoteCountOut"][];
+        };
         /** ChannelEntry */
         ChannelEntry: {
             /** Channel Id */
@@ -6054,6 +6114,23 @@ export interface components {
             tracks?: components["schemas"]["TrackIn"][] | null;
             /** Volume */
             volume?: number | null;
+        };
+        /** CommunityVotesOut */
+        CommunityVotesOut: {
+            /** Categories */
+            categories: components["schemas"]["CategoryVotesOut"][];
+            /**
+             * Mine
+             * @description The caller's own vote a category.
+             */
+            mine: {
+                [key: string]: string;
+            };
+            /**
+             * Voter Rsn
+             * @description The caller's name in the event; null when not logged in or not signed up.
+             */
+            voter_rsn: string | null;
         };
         /** CompetitionMetricMapBody */
         CompetitionMetricMapBody: {
@@ -7360,6 +7437,11 @@ export interface components {
         PlayerCardOut: {
             /** Clan Rank */
             clan_rank: string | null;
+            /**
+             * Drops
+             * @description The player's rarest distinct items, rarest first, at most 12.
+             */
+            drops: components["schemas"]["PlayerDropOut"][];
             /** Rsn */
             rsn: string;
             /** Sources */
@@ -7391,6 +7473,24 @@ export interface components {
             stats_built_at: string | null;
             /** Teams */
             teams: components["schemas"]["PlayerCardTeamOut"][];
+        };
+        /** PlayerDropOut */
+        PlayerDropOut: {
+            /**
+             * Drop Denom
+             * @description The item's drop rate, one in this many.
+             */
+            drop_denom: number | null;
+            /**
+             * Icon Url
+             * @description The card item's image.
+             */
+            icon_url: string;
+            /**
+             * Price
+             * @description The Grand Exchange price from OSRSClans; null before the first build.
+             */
+            price: number | null;
         };
         /** PlayerProfileSchema */
         PlayerProfileSchema: {
@@ -8465,6 +8565,21 @@ export interface components {
         VisibilityUpdate: {
             /** Visibility */
             visibility: string[] | null;
+        };
+        /** VoteBody */
+        VoteBody: {
+            /**
+             * Rsn
+             * @description The player voted for.
+             */
+            rsn: string;
+        };
+        /** VoteCountOut */
+        VoteCountOut: {
+            /** Rsn */
+            rsn: string;
+            /** Votes */
+            votes: number;
         };
         /** WebsiteLinksSection */
         WebsiteLinksSection: {
@@ -12793,6 +12908,88 @@ export interface operations {
                         [key: string]: unknown;
                     };
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_community_votes_frenzy_active_votes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityVotesOut"];
+                };
+            };
+        };
+    };
+    put_community_vote_frenzy_active_votes__category__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                category: "luckiest_spoon" | "rate_champion" | "hardest_grinder" | "best_vibe";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoteBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_community_vote_frenzy_active_votes__category__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                category: "luckiest_spoon" | "rate_champion" | "hardest_grinder" | "best_vibe";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

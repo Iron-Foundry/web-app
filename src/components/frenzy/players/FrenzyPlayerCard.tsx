@@ -49,7 +49,7 @@ export function FrenzyPlayerCard({ view, picked, canPick, onOpen, onPick }: Prop
               <p className="text-xs text-muted-foreground">points</p>
             </div>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <KindDonut byKind={byKind} size={96} />
             <KindLegend byKind={byKind} />
           </div>

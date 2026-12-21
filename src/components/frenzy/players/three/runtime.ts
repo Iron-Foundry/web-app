@@ -11,6 +11,7 @@ import { currentGl, dropGl, glOf, placedView, type Gl, type View } from "./gl";
 import { outlineFor, outlines } from "./outlines";
 import { stageKey, stageOf, type Stage, type StageSpec } from "./stage";
 import { turning } from "./turning";
+import { dropWisps } from "./wisps";
 
 const specs = new Map<HTMLElement, StageSpec>();
 const stages = new Map<HTMLElement, Stage>();
@@ -25,10 +26,11 @@ function frameOf(stage: Stage): { across: number; top: number } | null {
   return settledFrame(keys, outlines);
 }
 
-function drawOne({ renderer, camera }: Gl, stage: Stage, rect: DOMRect, view: View, delta: number): void {
+function drawOne({ renderer, camera, clock }: Gl, stage: Stage, rect: DOMRect, view: View, delta: number): void {
   const frame = frameOf(stage);
   if (!frame || frame.across === 0) return;
   if (!still) stage.parts.forEach((p) => p.mixer.update(delta));
+  if (!still) stage.drops?.move(clock.elapsedTime);
   const { yaw, pitch } = stage.view;
   const aspect = rect.width / rect.height;
   const radius = distanceOf(stage, frame, aspect);
@@ -136,5 +138,6 @@ function stopAll(): void {
   removeEventListener("scroll", requestDraw, { capture: true });
   removeEventListener("resize", requestDraw);
   dropFloors();
+  dropWisps();
   dropGl();
 }

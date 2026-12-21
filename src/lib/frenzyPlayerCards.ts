@@ -1,6 +1,7 @@
 import { buildTeamColors } from "@/lib/frenzy";
 import type { PlayerCard, PlayerCardModels, PlayerCards, PlayerSource, PointsByKind } from "@/types/frenzyPlayerCards";
 import type { StageModel } from "@/components/frenzy/players/three/stage";
+import type { StageDrop } from "@/components/frenzy/players/three/wisps";
 
 export type KindKey = keyof PointsByKind;
 
@@ -67,6 +68,11 @@ export function rankName(rank: string): string {
 export function bossModel(card: string, models: PlayerCardModels | null): StageModel | null {
   const url = models?.bosses[card];
   return url ? { url, scale: BOSS_SCALE[card] ?? 1 } : null;
+}
+
+/** The player's drops as the duel stage draws them. */
+export function stageDrops(player: PlayerCard): StageDrop[] {
+  return player.drops.map((d) => ({ iconUrl: d.icon_url, dropDenom: d.drop_denom, price: d.price }));
 }
 
 /** The player in their rank's gear, facing their top boss. */

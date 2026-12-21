@@ -3,6 +3,7 @@ import { ApiRequestError } from "@/api/client";
 import { usePlayerCards } from "@/hooks/useFrenzy";
 import { shownViews, viewsOf, type PlayerSort, type PlayerView } from "@/lib/frenzyPlayerCards";
 import { FrenzyFilterLine } from "../FrenzyFilterLine";
+import { CommunityVotes } from "./CommunityVotes";
 import { FrenzyPlayerCard } from "./FrenzyPlayerCard";
 import { COMPARE_MAX, CompareTray, CompareView } from "./FrenzyPlayerCompare";
 import { FrenzyPlayerDialog } from "./FrenzyPlayerDialog";
@@ -51,12 +52,13 @@ export function FrenzyPlayersPage(): React.ReactElement {
           </p>
         </div>
       </div>
+      <CommunityVotes views={views} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <FrenzyFilterLine label="Team" options={teams} value={team} onChange={setTeam} />
         <FrenzyFilterLine label="Sort" options={SORTS} value={sort} onChange={setSort} />
       </div>
       {comparing && pickedViews.length > 1 && <CompareView picked={pickedViews} onClose={() => setComparing(false)} />}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shownViews(views, team, sort).map((v) => (
           <FrenzyPlayerCard
             key={v.player.rsn}

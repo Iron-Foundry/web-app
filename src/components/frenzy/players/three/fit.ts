@@ -29,8 +29,14 @@ function looking(stage: Stage): number {
 
 // Each sample draws into its own SIDE-wide tile of one target, and one read takes all tiles.
 // The read waits on a GPU fence, never stalls the page (WebGLRenderer readRenderTargetPixelsAsync).
+// The floor and the drops are no part of the outline: only the models set the frame.
+function grounds(stage: Stage): THREE.Object3D[] {
+  const all: (THREE.Object3D | null | undefined)[] = [stage.floor, stage.drops?.group];
+  return all.filter((o): o is THREE.Object3D => Boolean(o));
+}
+
 function drawnSamples(renderer: THREE.WebGLRenderer, stage: Stage, target: THREE.WebGLRenderTarget): void {
-  if (stage.floor) stage.floor.visible = false;
+  grounds(stage).forEach((o) => { o.visible = false; });
   target.scissorTest = true;
   for (let sample = 0; sample < SAMPLES; sample++) {
     stage.parts.forEach((p) => p.mixer.setTime((p.duration * sample) / SAMPLES));
@@ -41,7 +47,7 @@ function drawnSamples(renderer: THREE.WebGLRenderer, stage: Stage, target: THREE
     renderer.render(stage.scene, ortho);
   }
   renderer.setRenderTarget(null);
-  if (stage.floor) stage.floor.visible = true;
+  grounds(stage).forEach((o) => { o.visible = true; });
   stage.parts.forEach((p) => p.mixer.setTime(0));
 }
 

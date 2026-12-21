@@ -16,6 +16,7 @@ function player(rank: string | null): PlayerCard {
     clan_rank: rank,
     total: 380,
     stats: null,
+    drops: [],
     sources: [
       { name: "Wintertodt", group: "card", parts: { ...NONE, items: 300 } },
       { name: "Vorkath", group: "card", parts: { ...NONE, items: 50, frenzy: 10 } },
