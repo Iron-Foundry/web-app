@@ -1,17 +1,19 @@
 // Draws every registered stage box of the players page with one shared WebGL canvas, so the
-// page stays inside the browser's limit of WebGL contexts. A stage builds as it nears the
-// screen. The first stage of each model set is measured, and a kind draws once none of its
-// stages waits for a measure, so all stages of a kind share one camera scale.
-import { aimOf, distanceOf, kindFrame, outlineOf } from "./fit";
+// page stays inside the browser's limit of WebGL contexts. All stages of a duel kind (head,
+// dialog, compare) share one camera scale, and that scale grows with the tallest outline. So a
+// duel stage builds at once, each model set is measured once, and a duel kind draws only when
+// every registered stage of it has its outline: a scale found part way changes as more cards
+// load, and the models then jump in size. A boss tile fits its own boss, so it builds as it
+// nears the screen and draws as soon as it has its outline.
+import { aimOf, distanceOf, outlineOf, settledFrame } from "./fit";
 import { dropFloors } from "./floor";
 import { currentGl, dropGl, glOf, placedView, type Gl, type View } from "./gl";
-import { stageKey, stageOf, type Shape, type Stage, type StageKind, type StageSpec } from "./stage";
+import { outlineFor, outlines } from "./outlines";
+import { stageKey, stageOf, type Stage, type StageSpec } from "./stage";
 import { turning } from "./turning";
 
 const specs = new Map<HTMLElement, StageSpec>();
 const stages = new Map<HTMLElement, Stage>();
-const outlines = new Map<string, Shape | undefined>();
-const measuring = new Map<string, StageKind>();
 const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 let looping = false;
 let observer: IntersectionObserver | null = null;
@@ -19,9 +21,8 @@ let observer: IntersectionObserver | null = null;
 function frameOf(stage: Stage): { across: number; top: number } | null {
   if (!stage.shape) return null;
   if (stage.spec.kind === "tile") return stage.shape;
-  if ([...measuring.values()].includes(stage.spec.kind)) return null;
-  const keys = new Set([...specs.values()].filter((s) => s.kind === stage.spec.kind).map(stageKey));
-  return kindFrame([...keys].map((k) => outlines.get(k)));
+  const keys = [...specs.values()].filter((s) => s.kind === stage.spec.kind).map(stageKey);
+  return settledFrame(keys, outlines);
 }
 
 function drawOne({ renderer, camera }: Gl, stage: Stage, rect: DOMRect, view: View, delta: number): void {
@@ -84,23 +85,22 @@ function startLoop(): void {
 
 async function build(el: HTMLElement, spec: StageSpec): Promise<void> {
   const key = stageKey(spec);
-  const first = !outlines.has(key) && !measuring.has(key);
-  if (first) measuring.set(key, spec.kind);
   try {
     const stage = await stageOf(el, spec);
-    if (first) outlines.set(key, outlineOf(glOf(el).renderer, stage));
-    stage.shape = outlines.get(key);
+    stage.shape = await outlineFor(key, () => outlineOf(glOf(el).renderer, stage));
     if (spec.turn) {
       turning(stage, requestDraw, () => {
-        stage.shape = outlineOf(glOf(el).renderer, stage);
-        requestDraw();
+        void outlineOf(glOf(el).renderer, stage).then((shape) => {
+          stage.shape = shape;
+          requestDraw();
+        });
       });
     }
     if (specs.get(el) === spec) stages.set(el, stage);
   } catch (error) {
     el.dataset.failed = String(error);
+    void outlineFor(key, () => Promise.resolve(undefined));
   } finally {
-    if (first) measuring.delete(key);
     requestDraw();
   }
 }
@@ -116,11 +116,12 @@ function observerOf(): IntersectionObserver {
   return observer;
 }
 
-/** Draw `spec` into `el` from the moment it nears the screen; the returned call stops it. */
+/** Draw `spec` into `el`: a duel at once, a boss tile from the moment it nears the screen. */
 export function registerStage(el: HTMLElement, spec: StageSpec): () => void {
   glOf(el);
   specs.set(el, spec);
-  observerOf().observe(el);
+  if (spec.kind === "tile") observerOf().observe(el);
+  else void build(el, spec);
   startLoop();
   return () => {
     specs.delete(el);

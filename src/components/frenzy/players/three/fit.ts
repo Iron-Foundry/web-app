@@ -9,7 +9,8 @@ import { FOV, type Shape, type Stage } from "./stage";
 const SIDE = 160;
 const SAMPLES = 6;
 const FILL = 0.9;
-const pixels = new Uint8Array(SIDE * SIDE * 4);
+const WIDE = SIDE * SAMPLES;
+const pixels = new Uint8Array(WIDE * SIDE * 4);
 const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.001, 1000);
 let target: THREE.WebGLRenderTarget | null = null;
 
@@ -26,36 +27,55 @@ function looking(stage: Stage): number {
   return reach;
 }
 
-function litBox(renderer: THREE.WebGLRenderer, stage: Stage): { x0: number; x1: number; y0: number; y1: number } {
-  target ??= new THREE.WebGLRenderTarget(SIDE, SIDE);
-  const box = { x0: SIDE, x1: -1, y0: SIDE, y1: -1 };
+// Each sample draws into its own SIDE-wide tile of one target, and one read takes all tiles.
+// The read waits on a GPU fence, never stalls the page (WebGLRenderer readRenderTargetPixelsAsync).
+function drawnSamples(renderer: THREE.WebGLRenderer, stage: Stage, target: THREE.WebGLRenderTarget): void {
+  if (stage.floor) stage.floor.visible = false;
+  target.scissorTest = true;
   for (let sample = 0; sample < SAMPLES; sample++) {
     stage.parts.forEach((p) => p.mixer.setTime((p.duration * sample) / SAMPLES));
+    target.viewport.set(sample * SIDE, 0, SIDE, SIDE);
+    target.scissor.set(sample * SIDE, 0, SIDE, SIDE);
     renderer.setRenderTarget(target);
     renderer.clear();
     renderer.render(stage.scene, ortho);
-    renderer.readRenderTargetPixels(target, 0, 0, SIDE, SIDE, pixels);
-    for (let y = 0; y < SIDE; y++) {
-      for (let x = 0; x < SIDE; x++) {
-        if (pixels[(y * SIDE + x) * 4 + 3] === 0) continue;
-        box.x0 = Math.min(box.x0, x);
-        box.x1 = Math.max(box.x1, x);
-        box.y0 = Math.min(box.y0, y);
-        box.y1 = Math.max(box.y1, y);
-      }
-    }
   }
   renderer.setRenderTarget(null);
+  if (stage.floor) stage.floor.visible = true;
   stage.parts.forEach((p) => p.mixer.setTime(0));
+}
+
+async function litBox(renderer: THREE.WebGLRenderer, stage: Stage): Promise<{ x0: number; x1: number; y0: number; y1: number }> {
+  target ??= new THREE.WebGLRenderTarget(WIDE, SIDE);
+  drawnSamples(renderer, stage, target);
+  await renderer.readRenderTargetPixelsAsync(target, 0, 0, WIDE, SIDE, pixels);
+  const box = { x0: SIDE, x1: -1, y0: SIDE, y1: -1 };
+  for (let y = 0; y < SIDE; y++) {
+    for (let x = 0; x < WIDE; x++) {
+      if (pixels[(y * WIDE + x) * 4 + 3] === 0) continue;
+      const column = x % SIDE;
+      box.x0 = Math.min(box.x0, column);
+      box.x1 = Math.max(box.x1, column);
+      box.y0 = Math.min(box.y0, y);
+      box.y1 = Math.max(box.y1, y);
+    }
+  }
   return box;
 }
 
+// One outline at a time: they share the target, the pixels and the camera.
+let queue: Promise<unknown> = Promise.resolve();
+
 /** The stage's outline: its width, its height above the ground, and its offset to the right. */
-export function outlineOf(renderer: THREE.WebGLRenderer, stage: Stage): Shape | undefined {
-  if (stage.floor) stage.floor.visible = false;
+export function outlineOf(renderer: THREE.WebGLRenderer, stage: Stage): Promise<Shape | undefined> {
+  const next = queue.then(() => measuredOutline(renderer, stage));
+  queue = next.catch(() => undefined);
+  return next;
+}
+
+async function measuredOutline(renderer: THREE.WebGLRenderer, stage: Stage): Promise<Shape | undefined> {
   const reach = looking(stage);
-  const box = litBox(renderer, stage);
-  if (stage.floor) stage.floor.visible = true;
+  const box = await litBox(renderer, stage);
   if (box.x1 < 0) return undefined;
   const unit = (2 * reach) / SIDE;
   const ground = ((stage.ground.clone().project(ortho).y + 1) / 2) * SIDE;
@@ -64,6 +84,15 @@ export function outlineOf(renderer: THREE.WebGLRenderer, stage: Stage): Shape | 
     top: (box.y1 + 1 - ground) * unit,
     right: ((box.x0 + box.x1 + 1) / 2 - SIDE / 2) * unit,
   };
+}
+
+/**
+ * The frame of a kind once all its stages have their outline, null before. A stage that has
+ * its outline as undefined (its models failed, or nothing drew) does not hold the kind back.
+ */
+export function settledFrame(keys: string[], outlines: Map<string, Shape | undefined>): { across: number; top: number } | null {
+  if (keys.some((k) => !outlines.has(k))) return null;
+  return kindFrame(keys.map((k) => outlines.get(k)));
 }
 
 /** The frame of a kind: the widest and the tallest outline of all its stages. */

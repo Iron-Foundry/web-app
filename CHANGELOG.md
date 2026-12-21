@@ -42,7 +42,8 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
-- The 3D models on the frenzy Players page stay in their cards while the page scrolls. They jittered up and down, because the site scrolls inside its main box and the model canvas stayed still while that box scrolled. The canvas now scrolls with the cards. On a phone, the models stretched when the address bar hid.
+- The 3D models on the frenzy Players page stay in their cards and keep their size while the page scrolls. The cards share one model scale, which grew each time a card came near the screen, so all models jumped in size. The card heads now draw once all their models are measured. The model canvas scrolls with the cards and draws a quarter of the screen past each edge, and the page has no rubber band at its ends. On a phone, the models stretched when the address bar hid.
+- A frenzy player card with the same player gear and top boss as an earlier card shows its models and floor. It showed only the wall.
 - The frenzy team charts split a card bonus or a goal tier between the players by share. The player who unlocked the bonus got all of it. One player's chart shows only their own share of each submission.
 - The frenzy event countdown shows days and hours, or hours and minutes, on the event page and the home banner. It shows "Ended" after the end. The event page and the staff event list show the start and end with the time and the zone of the browser.
 - The frenzy chart tooltips list the teams or players from the highest points to the lowest, in the order of the lines on the chart. The order followed the team or player list.

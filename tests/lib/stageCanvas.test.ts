@@ -25,12 +25,14 @@ function scrolledGl(): { gl: Gl; sizes: number[][] } {
 }
 
 describe("stage canvas", () => {
-  test("canvas covers the scrolled box", () => {
+  // The visible part is 836 px tall, and the canvas draws a quarter of that (209 px) again
+  // above and below it.
+  test("canvas covers the scrolled box, padded", () => {
     const { gl, sizes } = scrolledGl();
-    expect(placedView(gl, false)).toEqual({ left: 0, top: 64, width: 1280, height: 836 });
+    expect(placedView(gl, false)).toEqual({ left: 0, top: 64 - 209, width: 1280, height: 836 + 418 });
     expect(gl.canvas.style.position).toBe("absolute");
-    expect(gl.canvas.style.transform).toBe("translate(-100px, 900px)");
-    expect(sizes).toEqual([[1280, 836]]);
+    expect(gl.canvas.style.transform).toBe(`translate(-100px, ${900 - 209}px)`);
+    expect(sizes).toEqual([[1280, 836 + 418]]);
   });
 
   test("an open dialog fixes the canvas", () => {
