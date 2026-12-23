@@ -17,6 +17,7 @@ const LOOP_SIZE = [800, 420] as const;
 const GROUND = "#0a0b0e";
 const DARK = "rgba(10,11,14,0.74)";
 const BARE_COLUMN = "#6d4a3c";
+const CLIFF_FADE = 210;
 /** The models load and the boss rises in this many steps before the first frame is kept. */
 const WARM_UP = 120;
 
@@ -64,6 +65,15 @@ function shadeOf(ctx: CanvasRenderingContext2D, isDark = false): string | Canvas
   return shade;
 }
 
+/** The cliff of the lake is taller than the card, so its top fades into the ground. */
+function cliffFade(ctx: CanvasRenderingContext2D): CanvasGradient {
+  const fade = ctx.createLinearGradient(0, 0, 0, CLIFF_FADE);
+  fade.addColorStop(0, "rgba(10,11,14,1)");
+  fade.addColorStop(0.15, "rgba(10,11,14,0.94)");
+  fade.addColorStop(1, "rgba(10,11,14,0)");
+  return fade;
+}
+
 /** All frames of a loop, as PNG addresses. */
 async function draw(name: string, bake: Bake): Promise<string[]> {
   await stageFont();
@@ -75,7 +85,7 @@ async function draw(name: string, bake: Bake): Promise<string[]> {
   }
   const full = canvasOf(CARD);
   const small = canvasOf(LOOP_SIZE);
-  const shade = shadeOf(full, shot.isDark);
+  const shades = [shadeOf(full, shot.isDark), ...(shot.scene === "lake" ? [cliffFade(full)] : [])];
   const { x, y, width, height } = shot.view;
   const frames: string[] = [];
   for (let i = 0; i < FRAMES; i += 1) {
@@ -84,8 +94,10 @@ async function draw(name: string, bake: Bake): Promise<string[]> {
     full.fillStyle = GROUND;
     full.fillRect(0, 0, ...CARD);
     full.drawImage(scene, x, y, width, height);
-    full.fillStyle = shade;
-    full.fillRect(0, 0, ...CARD);
+    for (const shade of shades) {
+      full.fillStyle = shade;
+      full.fillRect(0, 0, ...CARD);
+    }
     small.drawImage(full.canvas, 0, 0, ...LOOP_SIZE);
     frames.push(small.canvas.toDataURL("image/png"));
     await wait(0);

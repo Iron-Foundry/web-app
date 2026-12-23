@@ -11,7 +11,8 @@ import { renderStill, renderTextLayer } from "./render";
 const MOST_KEPT = 40;
 const kept = new Map<string, Promise<Buffer>>();
 
-const cardNode = ({ text }: Card): ReactNode => (text === "rules" ? createElement(RulesCard) : createElement(StageCard, text));
+/** The text of a card, without its loop. */
+export const cardNode =({ text }: Card): ReactNode => (text === "rules" ? createElement(RulesCard) : createElement(StageCard, text));
 
 async function drawCard(card: Card): Promise<Buffer> {
   const loop = await readLoop(card.loop);

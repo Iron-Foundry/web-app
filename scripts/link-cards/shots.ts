@@ -17,13 +17,15 @@ export type Shot = { view: View; isDark?: boolean } & (
   | { scene: "mountain" }
 );
 
-const BESIDE_TEXT: View = { width: 1200, height: 740, x: 275, y: -50 };
-const LAKE: View = { width: 1160, height: 690, x: 255, y: -30 };
-const WHOLE_CARD: View = { width: 1500, height: 880, x: -150, y: -130 };
+const BESIDE_TEXT: View = { width: 700, height: 630, x: 495, y: 0 };
+const LAKE: View = { width: 900, height: 900, x: 345, y: -23 };
+const WHOLE_CARD: View = { width: 940, height: 940, x: 130, y: -42 };
 const SHORE = ["sapphire", "emerald", "ruby", "zenyte", "onyx", "dragonstone", "diamond"];
 const IRONMAN_HELM = 12810;
 const COLLECTION_LOG = 22711;
 const BOSS_TALL = 10;
+/** Bosses whose idle animation reaches past the top of the card at full size. */
+const LOWER_BOSS: Record<string, number> = { kreearra: 2.7, chaos_elemental: 1.4 };
 
 const itemShot = (id: number): Shot => ({ scene: "lake", view: LAKE, lake: { one: { model: itemModelUrl(id), tall: 1.9, rock: 0.5, turn: -0.35 } } });
 
@@ -36,7 +38,7 @@ function bossShots(models: LeaderboardModels): Record<string, Shot> {
   const metrics = [...new Set([...Object.keys(BOSS_FIGURE), ...Object.keys(NAMED_MODEL)])].filter((metric) => (SAME_BOSS[metric] ?? metric) === metric);
   return Object.fromEntries(metrics.flatMap((metric) => {
     const { model, floor } = bossArt(metric, models);
-    return model ? [[`boss-${metric}`, podiumShot({ model, floor, height: BOSS_TALL }, models.gear.sapphire!)]] : [];
+    return model ? [[`boss-${metric}`, podiumShot({ model, floor, height: LOWER_BOSS[metric] ?? BOSS_TALL }, models.gear.sapphire!)]] : [];
   }));
 }
 

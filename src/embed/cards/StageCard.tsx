@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactElement } from "react";
-import { Brand, CLAMP, HOT, PAGE, SOFT, TEXT, VALUE } from "./parts";
+import { Brand, CLAMP, COLUMN, HOT, PAGE, SOFT, TEXT, VALUE } from "./parts";
 import type { Fact, Place, StageText } from "./card";
 
 const PLACE_COLOURS = ["#ffd76a", "#d5d9e2", "#e08a4a"];
@@ -45,7 +45,7 @@ export function StageCard({ kicker, title, line, facts = [], places = [], art }:
   return (
     <div style={PAGE}>
       {art ? <img src={art} alt={title} width={1200} height={630} style={{ position: "absolute", left: 0, top: 0 }} /> : null}
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 620, height: 630, padding: "48px 0 48px 60px" }}>
+      <div style={{ ...COLUMN, width: 620, padding: "48px 0 48px 60px" }}>
         <Brand size={110} />
         <div style={{ display: "flex", flexDirection: "column", gap: 10, width: 540 }}>
           <div style={{ fontSize: 36, color: SOFT }}>{kicker}</div>

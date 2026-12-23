@@ -52,6 +52,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- A link card shows all of its text and its whole scene. The lowest line of text was cut off, and the scene ran past the right edge.
 - A competition over both modes of Tombs of Amascut shows them as one raid, as the other raids do. The expert mode had a wrong metric name.
 - A link to a leaderboard has the title of the leaderboards. It had the title of Home.
 - On Staff Portal → Surveys, "New template" shows to a role with the create permission on Staff - Surveys, which the API checks to save a new template. It showed to a role with edit, so a role without create saw the button and got a refusal on save.
