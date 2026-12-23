@@ -1,150 +1,60 @@
-import {
-  serveClanStats,
-  serveCompetition,
-  serveCompetitionById,
-  serveCompetitionTop5,
-  serveMember,
-  serveContentEntry,
-} from "./handlers";
-import { renderCard } from "./utils";
-import { CompetitionCard } from "./competition";
-import { MemberCard } from "./member";
-import { ContentEntryCard, type ContentPageType } from "./content-entry";
-import { FIXTURES } from "./fixtures";
+import type { Card } from "./cards/card";
+import { pageCard, RULES_CARD } from "./cards/clanCards";
+import type { ContentPageType } from "./cards/entryCard";
+import { drawnCard, stillCard } from "./drawnCards";
+import { loadBoardCard, loadCompetitionCard, loadCurrentCompetitionCard, loadEntryCard, loadHomeCard, loadMemberCard, loadTopFive } from "./sources";
 
-function pngResponse(png: Buffer, maxAgeSeconds: number): Response {
-  return new Response(png as unknown as BodyInit, {
-    headers: {
-      "Content-Type": "image/png",
-      "Cache-Control": `public, max-age=${maxAgeSeconds}, s-maxage=0`,
-    },
+const MAX_AGE_SECONDS = 60;
+
+type CardSource = (api: string, parts: string[]) => Promise<Card | null> | Card | null;
+
+/** The address of each card, without its ending. A null card is a 404. */
+const CARDS: [RegExp, CardSource][] = [
+  [/^home$/, loadHomeCard],
+  [/^rules$/, () => RULES_CARD],
+  [/^page\/([a-z]+)$/, (_, [name]) => pageCard(name!)],
+  [/^leaderboard\/([a-z]+)$/, (api, [name]) => loadBoardCard(name!, api)],
+  [/^competition$/, loadCurrentCompetitionCard],
+  [/^competition\/(\d+)$/, (api, [id]) => loadCompetitionCard(id!, api)],
+  [/^member\/([^/]+)$/, (api, [rsn]) => loadMemberCard(rsn!, api)],
+  [/^content\/(resource|plugin)\/(.+)$/, (api, [type, slug]) => loadEntryCard(type as ContentPageType, slug!, api)],
+];
+
+async function answerCard(name: string, api: string): Promise<Response | null> {
+  for (const [pattern, source] of CARDS) {
+    const match = pattern.exec(name);
+    if (!match) continue;
+    const card = await source(api, match.slice(1).map(decodeURIComponent));
+    if (!card) return new Response("Not found", { status: 404 });
+    return new Response(new Uint8Array(await drawnCard(card)), {
+      headers: { "Content-Type": "image/gif", "Cache-Control": `public, max-age=${MAX_AGE_SECONDS}, s-maxage=0` },
+    });
+  }
+  return null;
+}
+
+/** The download of the Export Top 5 action. */
+async function answerTopFive({ searchParams }: URL, api: string): Promise<Response> {
+  const id = searchParams.get("id") ?? "";
+  const metrics = searchParams.getAll("metric");
+  if (!id || metrics.length === 0) return new Response("Missing id or metric", { status: 400 });
+  const topFive = await loadTopFive(id, metrics, searchParams.get("label") ?? undefined, api);
+  if (!topFive) return new Response("Not found", { status: 404 });
+  return new Response(new Uint8Array(await stillCard(topFive.loop, topFive.text)), {
+    headers: { "Content-Type": "image/png", "Content-Disposition": 'attachment; filename="competition-top5.png"', "Cache-Control": "no-store" },
   });
 }
 
-function buildPreviewHtml(): string {
-  const cards = [
-    ["/embed/clan-stats.png", "Clan Stats (live)"],
-    ["/embed/competition.png", "Competition (live)"],
-    ["/embed/_fixtures/competition-upcoming.png", "Competition - Upcoming"],
-    ["/embed/_fixtures/competition-none.png", "Competition - None"],
-    ["/embed/member/LD salt.png", "Member (live)"],
-    ["/embed/_fixtures/member-opted-out.png", "Member - Opted Out"],
-    ["/embed/_fixtures/member-unlinked.png", "Member - Unlinked"],
-    ["/embed/_fixtures/member-not-found.png", "Member - Not Found"],
-    ["/embed/_fixtures/content-resource.png", "Content - Resource"],
-    ["/embed/_fixtures/content-not-found.png", "Content - Not Found"],
-  ];
-
-  const items = cards
-    .map(
-      ([src, label]) => `
-    <div style="margin-bottom:24px">
-      <div style="font:14px monospace;margin-bottom:6px;color:#888">${label}</div>
-      <img src="${src}" style="width:100%;border:1px solid #333;display:block">
-    </div>`,
-    )
-    .join("");
-
-  return `<!DOCTYPE html>
-<html>
-<head><title>Embed Preview</title>
-<style>body{background:#0a0a0a;margin:0;padding:32px;box-sizing:border-box;max-width:900px}</style>
-</head>
-<body>${items}</body>
-</html>`;
-}
-
-export async function handleEmbedRoutes(
-  req: Request,
-  apiUrl: string,
-): Promise<Response | null> {
+/** Answers `/embed/*`, for the dev server and the production server. Null for any other address. */
+export async function handleEmbedRoutes(req: Request, api: string): Promise<Response | null> {
   const url = new URL(req.url);
   const { pathname } = url;
-
   if (!pathname.startsWith("/embed/")) return null;
-
-  // --- Live image routes ---
-
-  if (pathname === "/embed/clan-stats.png") {
-    return pngResponse(await serveClanStats(apiUrl), 60);
+  try {
+    if (pathname === "/embed/competition-top5.png") return await answerTopFive(url, api);
+    return pathname.endsWith(".gif") ? await answerCard(pathname.slice("/embed/".length, -".gif".length), api) : null;
+  } catch (error) {
+    console.error(`[embed] ${pathname} failed:`, error);
+    return new Response("Failed to render", { status: 500 });
   }
-
-  if (pathname === "/embed/competition.png") {
-    return pngResponse(await serveCompetition(apiUrl), 60);
-  }
-
-  if (pathname === "/embed/competition-top5.png") {
-    const id = url.searchParams.get("id") ?? "";
-    const metrics = url.searchParams.getAll("metric");
-    const label = url.searchParams.get("label") ?? undefined;
-    if (!id || metrics.length === 0) return new Response("Missing id or metric", { status: 400 });
-    try {
-      const png = await serveCompetitionTop5(id, metrics, apiUrl, label);
-      return new Response(png as unknown as BodyInit, {
-        headers: {
-          "Content-Type": "image/png",
-          "Content-Disposition": `attachment; filename="competition-top5.png"`,
-          "Cache-Control": "no-store",
-        },
-      });
-    } catch (err) {
-      console.error("[embed] competition-top5 failed:", err);
-      return new Response("Failed to render", { status: 500 });
-    }
-  }
-
-  const compEmbedMatch = pathname.match(/^\/embed\/competition\/(\d+)\.png$/);
-  if (compEmbedMatch) {
-    const id = compEmbedMatch[1]!;
-    try {
-      return pngResponse(await serveCompetitionById(id, apiUrl), 60);
-    } catch (err) {
-      console.error(`[embed] competition/${id} failed:`, err);
-      return new Response("Not found", { status: 404 });
-    }
-  }
-
-  const contentEmbedMatch = pathname.match(/^\/embed\/content\/(resource|plugin)\/(.+)\.png$/);
-  if (contentEmbedMatch) {
-    const pageType = contentEmbedMatch[1] as ContentPageType;
-    const slug = decodeURIComponent(contentEmbedMatch[2]!);
-    return pngResponse(await serveContentEntry(pageType, slug, apiUrl), 60);
-  }
-
-  if (pathname.startsWith("/embed/member/") && pathname.endsWith(".png")) {
-    const rsn = decodeURIComponent(pathname.slice("/embed/member/".length, -4));
-    return pngResponse(await serveMember(rsn, apiUrl), 60);
-  }
-
-  // --- Fixture routes (preview only, never cached by CDN) ---
-
-  if (pathname === "/embed/_fixtures/competition-upcoming.png") {
-    return pngResponse(await renderCard(CompetitionCard({ competition: FIXTURES.competitionUpcoming })), 0);
-  }
-  if (pathname === "/embed/_fixtures/competition-none.png") {
-    return pngResponse(await renderCard(CompetitionCard({ competition: FIXTURES.competitionNone })), 0);
-  }
-  if (pathname === "/embed/_fixtures/member-opted-out.png") {
-    return pngResponse(await renderCard(MemberCard({ player: FIXTURES.memberOptedOut })), 0);
-  }
-  if (pathname === "/embed/_fixtures/member-unlinked.png") {
-    return pngResponse(await renderCard(MemberCard({ player: FIXTURES.memberUnlinked })), 0);
-  }
-  if (pathname === "/embed/_fixtures/member-not-found.png") {
-    return pngResponse(await renderCard(MemberCard({ player: FIXTURES.memberNotFound })), 0);
-  }
-  if (pathname === "/embed/_fixtures/content-resource.png") {
-    return pngResponse(await renderCard(ContentEntryCard(FIXTURES.contentResource)), 0);
-  }
-  if (pathname === "/embed/_fixtures/content-not-found.png") {
-    return pngResponse(await renderCard(ContentEntryCard(FIXTURES.contentNotFound)), 0);
-  }
-
-  // --- Dev preview page ---
-
-  if (pathname === "/embed/_preview") {
-    return new Response(buildPreviewHtml(), { headers: { "Content-Type": "text/html" } });
-  }
-
-  return null;
 }

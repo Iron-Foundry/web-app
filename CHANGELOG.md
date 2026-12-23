@@ -20,6 +20,7 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
+- A link to the site shows a moving card in the lava look. Home shows a player of each clan gem on the shore of the lake, with the members, the loot value and the total EHB. Each leaderboard has its own card, and Ranking and Collection Logs show the top 3. A competition shows its boss behind the podium, its dates and its top 3. A guide, a plugin and a member have their own text, Clan Rules shows all six rules, and the other pages show their title. An app that plays no moving images shows the first frame. The Export Top 5 image has the same look.
 - Home and the leaderboards have the lava look. On Home, one stream of metal runs down the page past the raids, the clan's numbers, the achievements and the ranks, and cools behind the reader. Under reduced motion the stream stands still.
 - Killcounts and Personal Bests open on a 3D arena of basalt columns in a lava pool. The boss plays its idle animation, and the top 3 stand on the podium in the gear of their clan rank. Beside it is the top 10, with View all for the rest, and under it all boards by group. Personal Bests shows one board for each activity, with its modes, team sizes and kinds of time as choices. A team record shows all its members with their ranks, and says how many have no recorded name.
 - Collection Logs shows the highest logs as columns, as tall as the logs are full, with the full list under them. It has a search.
@@ -51,6 +52,8 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- A competition over both modes of Tombs of Amascut shows them as one raid, as the other raids do. The expert mode had a wrong metric name.
+- A link to a leaderboard has the title of the leaderboards. It had the title of Home.
 - On Staff Portal → Surveys, "New template" shows to a role with the create permission on Staff - Surveys, which the API checks to save a new template. It showed to a role with edit, so a role without create saw the button and got a refusal on save.
 - The survey template editor has a Delete button for a role with the delete permission. It asks for a confirm, and a template that has answers is kept, with the reason shown.
 - The 3D models in the frenzy player dialog stay inside their boxes and keep up with the dialog's scroll. Each model of the dialog now draws into its own box. The boss tiles drew on one canvas over the window, so they showed over the dialog's head and trailed the scroll by a frame.

@@ -88,7 +88,8 @@ src/
     ui/              - Shadcn component library (button, card, dialog, table, chart, …)
   hooks/             - Shared React hooks
   context/           - React context providers (LayoutContext)
-  embed/             - Server-rendered OG/embed images
+  embed/             - Link cards: live text on the baked loops of embed/loops (bun run bake-link-cards)
+  page-head/         - Title, link card and structured data of each page, for the production server
   lib/               - Shared utilities (navigation.ts, utils.ts)
   types/             - Shared type declarations
   assets/            - Images, logos, gem icons, fonts

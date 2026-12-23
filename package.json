@@ -8,7 +8,7 @@
     "start": "NODE_ENV=production bun src/index.tsx",
     "build": "bun run build.ts",
     "typecheck": "bun node_modules/typescript/bin/tsc --noEmit",
-    "preview-embeds": "bun run scripts/preview-embeds.ts",
+    "bake-link-cards": "node scripts/link-cards/bake.mjs",
     "test": "bun test tests/",
     "test:e2e": "playwright test",
     "gen:api-types": "bun node_modules/openapi-typescript/bin/cli.js ../api-backend/openapi.json -o src/api/schema.d.ts"
