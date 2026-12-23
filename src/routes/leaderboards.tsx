@@ -2,8 +2,9 @@ import { createRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import { rootRoute } from "./__root";
 import { PageHead } from "@/components/layout/PageHead";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { LeaderboardProvider } from "@/components/leaderboards/LeaderboardContext";
+import { LeaderboardProvider, useLeaderboardContext } from "@/components/leaderboards/LeaderboardContext";
 import { registerPage } from "@/lib/permissions";
+import { cn } from "@/lib/utils";
 
 registerPage({
   id: "leaderboards",
@@ -33,8 +34,18 @@ export const leaderboardsRoute = createRoute({
 function LeaderboardsLayout(): React.ReactElement {
   return (
     <TooltipProvider delayDuration={200}>
-    <LeaderboardProvider>
-      <div className="mx-auto max-w-7xl w-full space-y-6 py-6">
+      <LeaderboardProvider>
+        <LeaderboardsPage />
+      </LeaderboardProvider>
+    </TooltipProvider>
+  );
+}
+
+function LeaderboardsPage(): React.ReactElement {
+  const { compact } = useLeaderboardContext();
+  return (
+    <div className={cn("lava-page boards", compact && "is-compact")}>
+      <div className="lava-inner space-y-6 pt-6">
         <PageHead title="Leaderboards" />
         <nav aria-label="Leaderboard" className="flex gap-7 overflow-x-auto border-b border-border">
           {TABS.map(({ to, label }) => (
@@ -51,7 +62,6 @@ function LeaderboardsLayout(): React.ReactElement {
           <Outlet />
         </div>
       </div>
-    </LeaderboardProvider>
-    </TooltipProvider>
+    </div>
   );
 }

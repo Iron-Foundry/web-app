@@ -4,6 +4,7 @@ import type { OsrsItem, OsrsSprite, OsrsSpriteCategory, OsrsSpritePage } from "@
 
 /** Foundry's image route: it fetches each OSRSClans image once and serves its own copy after. */
 const OSRS_IMAGES = `${API_URL}/reference/osrs/images`;
+const OSRSCLANS_MODELS = "https://osrsclans.cc/api/v1/osrs";
 
 /** OSRSClans item image scales: 1x is 36 x 32, max is 512 x 455. */
 export const ITEM_SCALES = [
@@ -25,6 +26,21 @@ export type SpriteScale = (typeof SPRITE_SCALES)[number];
 export function itemImageUrl(itemId: number, scale?: ItemScale): string {
   const query = scale && scale !== "max" ? `?scale=${scale}` : "";
   return `${OSRS_IMAGES}/items/${itemId}.webp${query}`;
+}
+
+/** The still image of an NPC. */
+export function npcImageUrl(npcId: number): string {
+  return `${OSRS_IMAGES}/npcs/${npcId}.webp`;
+}
+
+/** The 3D model of an item, straight from OSRSClans. */
+export function itemModelUrl(itemId: number): string {
+  return `${OSRSCLANS_MODELS}/items/${itemId}.glb`;
+}
+
+/** The 3D model of an NPC with one of its animations, straight from OSRSClans. */
+export function npcModelUrl(npcId: number, animation: number): string {
+  return `${OSRSCLANS_MODELS}/npcs/${npcId}/animations/${animation}.glb`;
 }
 
 /** The image of one sprite frame. */

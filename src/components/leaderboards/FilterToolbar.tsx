@@ -1,79 +1,47 @@
+import { useState } from "react";
 import { Filter, LayoutGrid, LayoutList, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { RankFilterPills } from "@/components/leaderboards/RankFilterPills";
+import { RankFilterList } from "@/components/leaderboards/RankFilterList";
+import { useLeaderboardContext } from "@/components/leaderboards/LeaderboardContext";
 import { cn } from "@/lib/utils";
 
-function SearchBar({
-  value,
-  onChange,
-  placeholder,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  placeholder?: string;
-}): React.ReactElement {
-  return (
-    <div className="relative flex-1 min-w-0">
-      <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
-      <Input
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder ?? "Search..."}
-        className="pl-8 h-8 text-sm w-full"
-      />
-    </div>
-  );
+interface FilterToolbarProps {
+  search: string;
+  onSearchChange: (search: string) => void;
+  placeholder: string;
+  rank: string | null;
+  onRankChange: (rank: string | null) => void;
+  rankCounts: Record<string, number>;
 }
 
-export function FilterToolbar({
-  search,
-  onSearchChange,
-  rankFilter,
-  onRankFilterChange,
-  compact,
-  onCompactToggle,
-  searchPlaceholder,
-  rankCounts,
-  showSearch = true,
-}: {
-  search: string;
-  onSearchChange: (v: string) => void;
-  rankFilter?: string | null;
-  onRankFilterChange?: (r: string | null) => void;
-  compact: boolean;
-  onCompactToggle: () => void;
-  searchPlaceholder?: string;
-  rankCounts?: Record<string, number>;
-  showSearch?: boolean;
-}): React.ReactElement {
+/** The search, the rank filter and the density of a leaderboard. */
+export function FilterToolbar({ search, onSearchChange, placeholder, rank, onRankChange, rankCounts }: FilterToolbarProps): React.ReactElement {
+  const { compact, setDensity } = useLeaderboardContext();
+  const [isOpen, setOpen] = useState(false);
   return (
     <div className="flex items-center gap-2">
-      {showSearch && (
-        <SearchBar value={search} onChange={onSearchChange} placeholder={searchPlaceholder} />
-      )}
-      {onRankFilterChange && (
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              className={cn("gap-1.5 h-8 shrink-0", rankFilter && "border-primary text-primary")}
-            >
-              <Filter className="h-3.5 w-3.5" />
-              {rankFilter ? `Filter (${rankFilter})` : "Filter"}
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-72 p-3" align="end">
-            <RankFilterPills active={rankFilter ?? null} onChange={onRankFilterChange} compact={false} counts={rankCounts} />
-          </PopoverContent>
-        </Popover>
-      )}
+      <div className="relative flex-1 min-w-0">
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+        <Input aria-label="Search" value={search} onChange={(e) => onSearchChange(e.target.value)} placeholder={placeholder} className="pl-8 h-8 text-sm w-full" />
+      </div>
+      <Popover open={isOpen} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button variant="outline" size="sm" className={cn("gap-1.5 h-8 shrink-0", rank && "border-primary text-primary")}>
+            <Filter className="h-3.5 w-3.5" />
+            {rank ?? "Filter"}
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-52 p-1.5" align="end">
+          <RankFilterList active={rank} counts={rankCounts} onChange={(next) => { onRankChange(next); setOpen(false); }} />
+        </PopoverContent>
+      </Popover>
       <Button
         variant="ghost"
         size="sm"
-        onClick={onCompactToggle}
+        aria-pressed={compact}
+        onClick={() => setDensity(compact ? "comfortable" : "compact")}
         title={compact ? "Switch to comfortable view" : "Switch to compact view"}
         className="gap-1.5 text-muted-foreground hover:text-foreground h-8 shrink-0"
       >

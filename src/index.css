@@ -1,4 +1,8 @@
 @import "../styles/globals.css";
+@import "../styles/lava.css";
+@import "../styles/home.css";
+@import "../styles/leaderboards.css";
+@import "../styles/ranking.css";
 
 @layer base {
   html {

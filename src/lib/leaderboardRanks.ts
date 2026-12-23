@@ -19,18 +19,6 @@ export const GEM_RANK_COLOR: Record<string, string> = {
   Guest:       "text-muted-foreground",
 };
 
-export const GEM_RANK_DOT_COLOR: Record<string, string> = {
-  Sapphire:    "bg-blue-400",
-  Emerald:     "bg-emerald-400",
-  Ruby:        "bg-red-400",
-  Diamond:     "bg-cyan-300",
-  Dragonstone: "bg-violet-400",
-  Onyx:        "bg-slate-400",
-  Zenyte:      "bg-orange-400",
-  Achiever:    "bg-muted-foreground",
-  Guest:       "bg-muted-foreground",
-};
-
 export const WOM_RANK_COLOR: Record<string, string> = {
   "Rank 10": "text-yellow-500 font-semibold",
   "Rank 9":  "text-amber-500 font-semibold",
@@ -76,20 +64,6 @@ export const WOM_RANK_HEX: Record<string, string> = {
   "No Rank": "#334155",
 };
 
-export const WOM_RANK_BAR_COLOR: Record<string, string> = {
-  "Rank 10": "bg-yellow-500",
-  "Rank 9":  "bg-amber-500",
-  "Rank 8":  "bg-orange-500",
-  "Rank 7":  "bg-purple-500",
-  "Rank 6":  "bg-violet-500",
-  "Rank 5":  "bg-indigo-500",
-  "Rank 4":  "bg-blue-500",
-  "Rank 3":  "bg-teal-500",
-  "Rank 2":  "bg-green-600",
-  "Rank 1":  "bg-muted-foreground",
-  "No Rank": "bg-muted",
-};
-
 export function resolveFilterRank(e: { clan_rank?: string | null; discord_rank?: string | null }): string | null {
   if (e.discord_rank) {
     const match = GEM_RANKS.find((r) => r.toLowerCase() === e.discord_rank!.toLowerCase());
@@ -97,15 +71,4 @@ export function resolveFilterRank(e: { clan_rank?: string | null; discord_rank?:
   }
   const display = INGAME_TO_DISPLAY[e.clan_rank ?? ""];
   return display && GEM_RANKS_SET.has(display) ? display : null;
-}
-
-export function gemRankCounts(
-  entries: { clan_rank?: string | null; discord_rank?: string | null }[],
-): Record<string, number> {
-  const counts: Record<string, number> = {};
-  for (const e of entries) {
-    const r = resolveFilterRank(e);
-    if (r) counts[r] = (counts[r] ?? 0) + 1;
-  }
-  return counts;
 }

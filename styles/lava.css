@@ -1,0 +1,37 @@
+/* The lava pages: Home and the leaderboards. A page box over the whole width, the hot text, and the stream of Home. */
+:root {
+  --glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --lava-heat: linear-gradient(to top, #ffe14d, #ff9a2e 45%, #f0540f);
+}
+.light { --lava-heat: linear-gradient(to top, #d97a00, #cc4e00 50%, #a83200); }
+
+/* The margin takes back the padding of the site's scroll column (RootLayout). */
+.lava-page { position: relative; isolation: isolate; flex: 1 0 auto; margin: -1.5rem; padding: 0 1.5rem 5rem; background: var(--background); overflow-x: clip; }
+.lava-inner { position: relative; z-index: 1; width: 100%; max-width: 72rem; margin: 0 auto; }
+.lava-hot { width: fit-content; background: var(--lava-heat); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* The stream: painted tiles, and two fixed veils of the page colour over them. The clip keeps the veils off the site's header and footer. */
+.lava-stream { position: absolute; inset: 0; pointer-events: none; visibility: hidden; clip-path: inset(0); }
+.lava-stream.is-painted { visibility: visible; }
+.lava-tiles canvas { position: absolute; display: block; }
+.lava-cool, .lava-tip { position: fixed; left: 0; right: 0; }
+.lava-cool { top: 0; height: 52vh; background: linear-gradient(to bottom, color-mix(in srgb, var(--background) 74%, transparent), color-mix(in srgb, var(--background) 52%, transparent) 45%, transparent); }
+.lava-tip { bottom: 0; height: 26vh; background: linear-gradient(to top, var(--background) calc(100% - 4.5rem), transparent); }
+.lava-stream.is-painted .lava-tip { animation: lava-pour 1.6s cubic-bezier(0.3, 0.1, 0.3, 1) backwards; }
+@keyframes lava-pour {
+  from { transform: translateY(-78vh); box-shadow: 0 78vh 0 var(--background); }
+  to { box-shadow: 0 78vh 0 var(--background); }
+}
+
+.lava-burst { position: absolute; }
+.lava-burst i { position: absolute; width: 0.4rem; height: 0.4rem; background: #ffc53a; opacity: 0; animation: lava-spark 0.9s ease-out var(--d); }
+@keyframes lava-spark {
+  0% { opacity: 1; transform: none; }
+  45% { opacity: 1; transform: translate(calc(var(--x) * 0.6), var(--y)); }
+  100% { opacity: 0; transform: translate(var(--x), 1.5rem) scale(0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lava-tip { display: none; }
+}

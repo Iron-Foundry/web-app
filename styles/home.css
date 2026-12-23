@@ -1,0 +1,86 @@
+/* Home. Each box the stream runs through has a fixed size, so an image that arrives never moves the page. */
+.home-page { --sway: 1.75rem; }
+.home-sections { display: grid; gap: 7rem; }
+.home-sections > * { min-width: 0; }
+.home-h2 { position: relative; width: fit-content; margin-bottom: 2.5rem; padding-right: 1rem; border-radius: 1rem; background: var(--background); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
+.home-over { position: relative; }
+
+/* Text slides once when it comes into view, and is readable from the start. */
+.home-slide { transform: translateX(1.5rem); transition: transform 0.7s var(--glide); }
+.home-slide.is-in { transform: none; }
+
+.home-hero { display: grid; justify-items: center; gap: 1.5rem; padding-top: 5rem; text-align: center; }
+.home-hero-text { position: relative; display: grid; justify-items: center; gap: 1.25rem; padding: 0.5rem 0; border-radius: 1.5rem; background: var(--background); }
+.home-title { font-size: 21vw; line-height: 0.84; }
+.home-title span { display: inline-block; white-space: nowrap; }
+.home-title i { display: inline-block; font-style: normal; background: var(--lava-heat); -webkit-background-clip: text; background-clip: text; color: transparent; animation: home-letter 0.8s var(--spring) backwards; animation-delay: calc(var(--n) * 45ms + 100ms); }
+@keyframes home-letter { from { transform: translateY(110%) rotate(12deg); opacity: 0; } }
+.home-crest { order: -1; width: 9rem; height: 9rem; }
+.home-crest img { display: block; width: 100%; }
+
+.home-photo { position: relative; width: 100%; margin-top: 1rem; }
+.home-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 48% 50%; border-radius: 2rem; }
+
+.home-row { display: grid; gap: 1rem; align-items: center; }
+.home-art { position: relative; display: grid; place-items: center; }
+.home-text { position: relative; padding: 0.75rem 0; border-radius: 1.5rem; background: var(--background); }
+.home-raids { display: grid; gap: 6rem; }
+.home-raids .home-art { width: 100%; height: 13rem; }
+.home-raids .home-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.home-figure { display: block; font-size: clamp(2.6rem, 6vw, 4.75rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.home-top { margin-top: 1.25rem; max-width: 26rem; }
+.home-top li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 1.4rem auto; gap: 0.75rem; align-items: center; padding: 0.4rem 0; border-top: 1px solid var(--border); }
+.home-top img { width: 1.4rem; height: 1.4rem; object-fit: contain; }
+
+/* Each column is as wide as its longest number needs. */
+.home-stats { position: relative; padding-left: 8rem; }
+.home-stats dl { display: grid; gap: 1.5rem; }
+.home-bend { position: absolute; left: 0.5rem; top: 50%; width: 1px; height: 1px; }
+
+/* One long bend: each gem and drop sits where the stream already runs. --bend goes 0, 1, 0. */
+.home-ranks { display: grid; gap: 1.75rem; }
+.home-ranks li { position: relative; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.25rem; align-items: center; min-height: 7rem; }
+.home-gem { position: relative; width: 3.5rem; height: 3.5rem; margin-left: calc(var(--bend) * var(--sway)); }
+.home-gem > * { width: 100%; height: 100%; object-fit: contain; }
+.home-ranks b { margin-right: 0.75rem; }
+.home-drops { display: grid; gap: 1.25rem; }
+.home-drops li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 1.25rem; align-items: center; min-height: 6rem; }
+.home-drops li > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+.home-drops b { width: 100%; }
+.home-item { position: relative; width: 3.75rem; height: 3.75rem; margin-left: calc(var(--bend) * var(--sway)); }
+.home-item > * { width: 100%; height: 100%; object-fit: contain; }
+
+@media (max-width: 47.99rem) {
+  .home-ranks li > div > b, .home-ranks li > div > span { display: block; }
+}
+@media (min-width: 48rem) {
+  .home-page { --sway: 7rem; }
+  .home-text, .home-hero-text { background: none; }
+  .home-hero { grid-template-columns: 3fr 2fr; align-items: center; justify-items: start; padding-top: 7rem; text-align: left; }
+  .home-hero-text { justify-items: start; }
+  .home-title { font-size: min(12vw, 10rem); }
+  .home-title span { display: block; }
+  .home-crest { order: 0; width: 12rem; height: 12rem; max-width: 100%; justify-self: center; }
+  .home-photo img { aspect-ratio: 1792 / 719; }
+  .home-row { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .home-raids { gap: 14rem; max-width: 58rem; width: 100%; margin-inline: auto; }
+  .home-raids .home-row { align-items: end; }
+  .home-raids .home-art { height: 17rem; }
+  .home-raids .home-row:nth-child(even) .home-art { order: 2; }
+  .home-stats { padding-left: 9rem; }
+  .home-stats dl { grid-template-columns: 2fr 3fr 4fr 3fr; }
+  .home-stats .home-figure { font-size: clamp(2.1rem, 4.4vw, 3.75rem); }
+  .home-bend { left: 2.5rem; }
+  .home-ranks { gap: 2.5rem; }
+  .home-ranks li { grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem; }
+  .home-rank-section > .home-h2 { margin-left: 19.5rem; }
+  .home-gem { width: 4.5rem; height: 4.5rem; }
+  .home-drops li { grid-template-columns: minmax(0, 1fr) 15rem; gap: 4rem; }
+  .home-item { width: 4.75rem; height: 4.75rem; }
+}
+@media (min-width: 64rem) {
+  .home-stats { padding-left: 15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-slide { transform: none; transition: none; }
+}

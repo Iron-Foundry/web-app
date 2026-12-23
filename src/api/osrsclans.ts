@@ -40,6 +40,8 @@ export const osrsclansApi = {
     apiFetch<LootRatePage>(`/reference/loot-rates/collection-log?${new URLSearchParams({ name })}`),
   sourceRates: (source: string) =>
     apiFetch<LootRatePage>(`/reference/loot-rates?${new URLSearchParams({ source, limit: "500" })}`),
+  casketRates: (tier: string) =>
+    apiFetch<LootRatePage>(`/reference/loot-rates?${new URLSearchParams({ page: `Reward casket (${tier})`, limit: "500" })}`),
   setKillRate: (source: string, killsPerHour: number) =>
     apiFetch<KillRate>(killRatePath(source), { method: "PUT", body: JSON.stringify({ kills_per_hour: killsPerHour }) }),
   removeKillRate: (source: string) => apiFetch<undefined>(killRatePath(source), { method: "DELETE" }),

@@ -3235,9 +3235,9 @@ export interface paths {
          * Metrics History
          * @description Return merged raw + compact metric history for a service/module pair.
          *
-         *     Uses time-bucket sampling (DISTINCT ON) to return at most max_points evenly
-         *     distributed records across the requested range, fixing the display issue where
-         *     long ranges appeared identical to short ones due to a tail-only LIMIT.
+         *     The raw records fall into at most about max_points even time buckets. A
+         *     bucket is its first record, or the sum of its records for a module that
+         *     counts events, such as `clansocket`.
          */
         get: operations["metrics_history_metrics_history_get"];
         put?: never;
@@ -4012,6 +4012,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/reference/leaderboard-models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Leaderboard Models
+         * @description Return the OSRSClans 3D model addresses of the leaderboard stages.
+         *
+         *     `gear` holds a player in the gear of each clan rank gem, in the stand stance of
+         *     the weapon. `bosses` holds the bosses that the page finds by name, with null for
+         *     a boss OSRSClans has no model of. A copy lasts a day.
+         */
+        get: operations["get_leaderboard_models_reference_leaderboard_models_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/reference/loot-rates": {
         parameters: {
             query?: never;
@@ -4682,7 +4706,7 @@ export interface paths {
         put?: never;
         /**
          * Create Template
-         * @description Create a new survey/application template. Requires Senior Moderator or higher.
+         * @description Create a new survey/application template. Requires create on Staff - Surveys.
          */
         post: operations["create_template_surveys__post"];
         delete?: never;
@@ -4725,11 +4749,17 @@ export interface paths {
         get: operations["get_template_surveys__template_id__get"];
         /**
          * Update Template
-         * @description Update a template's title, category, description, and fields. Requires Senior Moderator or higher.
+         * @description Update a template's title, category, description and fields. Requires edit.
          */
         put: operations["update_template_surveys__template_id__put"];
         post?: never;
-        delete?: never;
+        /**
+         * Delete Template
+         * @description Delete a template. Requires delete on Staff - Surveys.
+         *
+         *     404 for an unknown template, 409 for one with answers or the one the Discord bot runs.
+         */
+        delete: operations["delete_template_surveys__template_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4750,7 +4780,7 @@ export interface paths {
         head?: never;
         /**
          * Set Open
-         * @description Publish or close a survey. Requires Senior Moderator or higher.
+         * @description Publish or close a survey. Requires edit on Staff - Surveys.
          */
         patch: operations["set_open_surveys__template_id__open_patch"];
         trace?: never;
@@ -4794,7 +4824,7 @@ export interface paths {
         head?: never;
         /**
          * Set Visibility
-         * @description Set which roles can read responses. Requires Senior Moderator or higher.
+         * @description Set which roles can read responses; an empty list means none set. Requires edit.
          */
         patch: operations["set_visibility_surveys__template_id__visibility_patch"];
         trace?: never;
@@ -6882,6 +6912,20 @@ export interface components {
             /** Type */
             type: string;
         };
+        /**
+         * LeaderboardModels
+         * @description A model address per clan rank gem and per named boss, null for a boss without one.
+         */
+        LeaderboardModels: {
+            /** Bosses */
+            bosses: {
+                [key: string]: string | null;
+            };
+            /** Gear */
+            gear: {
+                [key: string]: string;
+            };
+        };
         /** LeafRequirement */
         LeafRequirement: {
             /**
@@ -8714,7 +8758,7 @@ export interface components {
             };
         };
         /** TemplateBody */
-        app__routers__surveys__management__TemplateBody: {
+        app__routers__surveys__management_schemas__TemplateBody: {
             /**
              * Category
              * @default survey
@@ -17844,6 +17888,44 @@ export interface operations {
             };
         };
     };
+    get_leaderboard_models_reference_leaderboard_models_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaderboardModels"];
+                };
+            };
+            /** @description No record matches the identifier in the path. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The internal service behind this proxy did not respond. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
     list_loot_rates_reference_loot_rates_get: {
         parameters: {
             query?: {
@@ -19643,7 +19725,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__routers__surveys__management__TemplateBody"];
+                "application/json": components["schemas"]["app__routers__surveys__management_schemas__TemplateBody"];
             };
         };
         responses: {
@@ -19789,7 +19871,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__routers__surveys__management__TemplateBody"];
+                "application/json": components["schemas"]["app__routers__surveys__management_schemas__TemplateBody"];
             };
         };
         responses: {
@@ -19803,6 +19885,53 @@ export interface operations {
                         [key: string]: unknown;
                     };
                 };
+            };
+            /** @description Credentials are missing, malformed, expired, or have been revoked. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description No record matches the identifier in the path. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_template_surveys__template_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                template_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Credentials are missing, malformed, expired, or have been revoked. */
             401: {
