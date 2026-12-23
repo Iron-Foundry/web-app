@@ -3,7 +3,7 @@ import type { components } from "@/api/schema";
 export type MySubmission = components["schemas"]["MySubmissionOut"];
 export type MySubmissionBody = components["schemas"]["MySubmissionBody"];
 
-export type FrenzySubmissionSource = "trackscape" | "discord_ocr" | "discord_manual" | "web" | "clansocket";
+export type FrenzySubmissionSource = "discord_ocr" | "discord_manual" | "web" | "clansocket";
 export type FrenzySubmissionType = "item" | "activity" | "milestone";
 export type FrenzySubmissionStatus = "pending" | "approved" | "rejected";
 

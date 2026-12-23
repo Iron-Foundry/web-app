@@ -1,7 +1,6 @@
 import type { FrenzySubmission, FrenzySubmissionSource } from "@/types/frenzySubmission";
 
 export const SOURCE_LABELS: Record<FrenzySubmissionSource, string> = {
-  trackscape: "Trackscape",
   discord_ocr: "Discord OCR",
   discord_manual: "Discord Manual",
   web: "Web",

@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useMetricHistory } from "@/hooks/useServices";
 import type { MetricRecord } from "@/types/services";
+import { CHART_CURSOR, formatXTick } from "./chartParts";
 
 const RANGES = [
   { label: "1D", days: 1 },
@@ -31,12 +32,6 @@ const FALLBACK_COLORS = ["#ec4899", "#14b8a6", "#f97316", "#a855f7"];
 
 function targetColor(target: string, index: number): string {
   return TARGET_COLORS[target] ?? FALLBACK_COLORS[index % FALLBACK_COLORS.length] ?? "#94a3b8";
-}
-
-function formatXTick(iso: string, rangeDays: number): string {
-  const d = new Date(iso);
-  if (rangeDays <= 1) return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  return d.toLocaleDateString([], { month: "short", day: "numeric" });
 }
 
 interface TargetEntry {
@@ -81,8 +76,6 @@ function buildChartData(
 
   return { volumeData, errorData, targets };
 }
-
-const CHART_CURSOR = { stroke: "var(--border)", strokeWidth: 1 };
 
 /** Staff portal chart showing outbound call volume and error rates per 3rd party service. */
 export function OutboundMetricsChart(): React.ReactElement {

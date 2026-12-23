@@ -14,7 +14,6 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import type { TooltipProps } from "recharts";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -31,6 +30,8 @@ import { usePermissions } from "@/context/PermissionsContext";
 import { useEffectiveRoles } from "@/context/ViewAsContext";
 import { useAuth } from "@/context/AuthContext";
 import { useServicesStatus, useMetricHistory, useServicesUptime, useBandwidth, useWomRateLimit, useServiceToggles } from "@/hooks/useServices";
+import { CHART_CURSOR, ChartTooltip, formatXTick } from "@/components/metrics/chartParts";
+import { ClanSocketView } from "@/components/metrics/ClanSocketView";
 import { OutboundMetricsChart } from "@/components/metrics/OutboundMetricsChart";
 import { servicesApi } from "@/api/services";
 import type { MetricRecord, ServiceStatus, ServiceUptime } from "@/types/services";
@@ -63,57 +64,6 @@ const RANGES = [
 ] as const;
 
 const LINE_COLORS = ["#6366f1", "#22c55e", "#f59e0b", "#ec4899", "#14b8a6"];
-
-const CHART_CURSOR = { stroke: "var(--border)", strokeWidth: 1 };
-
-function ChartTooltip({ active, payload, label }: TooltipProps<number, string>) {
-  if (!active || !payload?.length) return null;
-  const items = payload.filter((p) => p.value != null);
-  return (
-    <div
-      style={{
-        backgroundColor: "var(--card)",
-        border: "1px solid var(--border)",
-        borderRadius: 6,
-        padding: "8px 12px",
-        fontSize: 11,
-        boxShadow: "0 4px 12px rgba(0,0,0,0.4)",
-        minWidth: 160,
-      }}
-    >
-      <p style={{ color: "var(--muted-foreground)", marginBottom: 6, fontSize: 10 }}>
-        {label ? new Date(String(label)).toLocaleString() : ""}
-      </p>
-      {items.map((item) => (
-        <div
-          key={item.dataKey}
-          style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 2 }}
-        >
-          <span
-            style={{
-              display: "inline-block",
-              width: 7,
-              height: 7,
-              borderRadius: "50%",
-              backgroundColor: item.color,
-              flexShrink: 0,
-            }}
-          />
-          <span style={{ color: item.color, flex: 1 }}>{item.name}</span>
-          <span
-            style={{
-              color: "var(--card-foreground)",
-              fontVariantNumeric: "tabular-nums",
-              paddingLeft: 12,
-            }}
-          >
-            {(item.value ?? 0).toLocaleString()}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 function timeAgo(iso: string): string {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -149,12 +99,6 @@ function fmtBytes(bytes: number | null | undefined): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
   return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;
-}
-
-function formatXTick(iso: string, rangeDays: number): string {
-  const d = new Date(iso);
-  if (rangeDays <= 1) return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  return d.toLocaleDateString([], { month: "short", day: "numeric" });
 }
 
 // ── Uptime history chart ──────────────────────────────────────────────────────
@@ -931,60 +875,6 @@ function MembersView({ records, rangeDays }: { records: MetricRecord[]; rangeDay
   );
 }
 
-// ── CCIngest helpers (used in WebSocketView) ─────────────────────────────────
-
-const CCINGEST_EVENT_COLORS: Record<string, string> = {
-  chat: "#6366f1",
-  loot: "#f59e0b",
-  level_up: "#22c55e",
-  pet: "#ec4899",
-  xp_milestone: "#14b8a6",
-  quest: "#8b5cf6",
-  combat_achievement: "#f97316",
-  collection_log: "#06b6d4",
-  personal_best: "#84cc16",
-  new_member: "#10b981",
-  coffer_donation: "#eab308",
-  coffer_withdrawal: "#ef4444",
-  left_clan: "#6b7280",
-  expelled: "#dc2626",
-  pk: "#b91c1c",
-  loot_key: "#d97706",
-  clue_item: "#7c3aed",
-  hcim_death: "#991b1b",
-  diary: "#0ea5e9",
-  unknown: "#374151",
-};
-
-const CCINGEST_EVENT_LABELS: Record<string, string> = {
-  chat: "Chat",
-  loot: "Loot",
-  level_up: "Level Up",
-  pet: "Pet",
-  xp_milestone: "XP Milestone",
-  quest: "Quest",
-  combat_achievement: "Combat Achievement",
-  collection_log: "Collection Log",
-  personal_best: "Personal Best",
-  new_member: "New Member",
-  coffer_donation: "Coffer Donation",
-  coffer_withdrawal: "Coffer Withdrawal",
-  left_clan: "Left Clan",
-  expelled: "Expelled",
-  pk: "PK",
-  loot_key: "Loot Key",
-  clue_item: "Clue Item",
-  hcim_death: "HCIM Death",
-  diary: "Diary",
-  duplicate_skipped: "Duplicates",
-  unknown: "Unknown",
-};
-
-const CCINGEST_CHART_KEYS = [
-  "chat", "loot", "level_up", "pet", "xp_milestone", "quest",
-  "combat_achievement", "collection_log", "personal_best",
-];
-
 // ── Generic module view ───────────────────────────────────────────────────────
 
 function GenericModuleView({ records, rangeDays }: { records: MetricRecord[]; rangeDays: number }) {
@@ -1035,230 +925,6 @@ function GenericModuleView({ records, rangeDays }: { records: MetricRecord[]; ra
         ))}
       </LineChart>
     </ResponsiveContainer>
-  );
-}
-
-// ── WebSocket module view ─────────────────────────────────────────────────────
-
-function WebSocketView({ records, rangeDays }: { records: MetricRecord[]; rangeDays: number }) {
-  const reversedRecords = useMemo(() => [...records].reverse(), [records]);
-
-  const chartData = useMemo(() => {
-    return reversedRecords.map((r) => ({
-      t: r.recorded_at,
-      connected_clients: (r.metrics.connected_clients as number) ?? null,
-      active_guilds: (r.metrics.active_guilds as number) ?? null,
-      messages_dispatched: (r.metrics.messages_dispatched as number) ?? null,
-    }));
-  }, [reversedRecords]);
-
-  const combinedChartData = useMemo(() => {
-    return reversedRecords.map((r) => {
-      const cc = (r.metrics.ccingest as Record<string, number> | undefined) ?? {};
-      const entry: Record<string, unknown> = {
-        t: r.recorded_at,
-        messages_dispatched: (r.metrics.messages_dispatched as number) ?? null,
-      };
-      for (const key of CCINGEST_CHART_KEYS) entry[key] = cc[key] ?? 0;
-      const tracked = CCINGEST_CHART_KEYS.reduce((s, k) => s + (cc[k] ?? 0), 0);
-      const total = cc.total_messages ?? 0;
-      entry.other = Math.max(0, total - tracked);
-      return entry;
-    });
-  }, [reversedRecords]);
-
-  const ingestTotals = useMemo(() => {
-    const agg: Record<string, number> = {};
-    for (const r of records) {
-      const cc = (r.metrics.ccingest as Record<string, number> | undefined) ?? {};
-      for (const [k, v] of Object.entries(cc)) {
-        if (k !== "total_messages") agg[k] = (agg[k] ?? 0) + v;
-      }
-    }
-    return Object.entries(agg).sort(([, a], [, b]) => b - a);
-  }, [records]);
-
-  const totalIngestMessages = ingestTotals
-    .filter(([k]) => k !== "duplicate_skipped")
-    .reduce((s, [, v]) => s + v, 0);
-
-  const latest = records[0]?.metrics ?? {};
-  const totalDispatched = chartData.reduce((s, r) => s + (r.messages_dispatched ?? 0), 0);
-  const peakClients = Math.max(...chartData.map((r) => r.connected_clients ?? 0));
-  const coveredMinutes = chartData.filter((r) => (r.connected_clients ?? 0) > 0).length;
-  const coveragePct = chartData.length > 0 ? ((coveredMinutes / chartData.length) * 100).toFixed(1) : "-";
-
-  return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <StatChip label="Connected now" value={fmtNum(latest.connected_clients as number)} />
-        <StatChip label="Active guilds" value={fmtNum(latest.active_guilds as number)} />
-        <StatChip label="Peak clients" value={fmtNum(peakClients || null)} />
-        <StatChip label={`Coverage (${rangeDays}d)`} value={coveragePct !== "-" ? `${coveragePct}%` : "-"} />
-      </div>
-
-      {chartData.length > 0 && (
-        <>
-          <div>
-            <p className="text-xs text-muted-foreground mb-2 font-medium">
-              Connected clients - {rangeDays === 1 ? "1-minute" : "sampled"} resolution
-            </p>
-            <ResponsiveContainer width="100%" height={200}>
-              <AreaChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
-                <defs>
-                  <linearGradient id="clientGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis
-                  dataKey="t"
-                  tick={{ fontSize: 10 }}
-                  tickFormatter={(v) => formatXTick(v, rangeDays)}
-                  interval="preserveStartEnd"
-                />
-                <YAxis tick={{ fontSize: 10 }} width={32} allowDecimals={false} />
-                <Tooltip content={ChartTooltip} cursor={CHART_CURSOR} />
-                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11 }} />
-                <Area
-                  type="monotone"
-                  dataKey="connected_clients"
-                  stroke="#6366f1"
-                  strokeWidth={2}
-                  fill="url(#clientGradient)"
-                  dot={false}
-                  name="connected clients"
-                  connectNulls={false}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="active_guilds"
-                  stroke="#22c55e"
-                  strokeWidth={1.5}
-                  fill="none"
-                  dot={false}
-                  name="active guilds"
-                  connectNulls={false}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-
-        </>
-      )}
-
-      <div className="border-t border-border/60 pt-4 space-y-4">
-        <p className="text-xs text-muted-foreground font-medium">
-          Clan chat - ingest events &amp; dispatched messages
-        </p>
-
-        <ResponsiveContainer width="100%" height={220}>
-          <ComposedChart data={combinedChartData} margin={{ top: 4, right: 44, bottom: 0, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-            <XAxis
-              dataKey="t"
-              tick={{ fontSize: 10 }}
-              tickFormatter={(v) => formatXTick(v, rangeDays)}
-              interval="preserveStartEnd"
-            />
-            <YAxis yAxisId="left" tick={{ fontSize: 10 }} width={36} allowDecimals={false} />
-            <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} width={40} allowDecimals={false} />
-            <Tooltip content={ChartTooltip} cursor={CHART_CURSOR} />
-            <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11 }} />
-            {CCINGEST_CHART_KEYS.map((key) => (
-              <Area
-                key={key}
-                yAxisId="left"
-                type="monotone"
-                dataKey={key}
-                stackId="ingest"
-                stroke={CCINGEST_EVENT_COLORS[key] ?? "#6b7280"}
-                fill={CCINGEST_EVENT_COLORS[key] ?? "#6b7280"}
-                fillOpacity={0.6}
-                dot={false}
-                strokeWidth={1}
-                name={CCINGEST_EVENT_LABELS[key] ?? key}
-                connectNulls={false}
-              />
-            ))}
-            <Area
-              yAxisId="left"
-              type="monotone"
-              dataKey="other"
-              stackId="ingest"
-              stroke="#374151"
-              fill="#374151"
-              fillOpacity={0.4}
-              dot={false}
-              strokeWidth={1}
-              name="Other"
-              connectNulls={false}
-            />
-            <Line
-              yAxisId="right"
-              type="monotone"
-              dataKey="messages_dispatched"
-              stroke="#f59e0b"
-              strokeWidth={2}
-              dot={false}
-              name="Dispatched"
-              connectNulls={false}
-            />
-          </ComposedChart>
-        </ResponsiveContainer>
-
-        <div>
-          <p className="text-xs text-muted-foreground mb-2 font-medium">
-            Event breakdown - totals over {rangeDays}d
-          </p>
-          <div className="overflow-x-auto rounded-md border border-border">
-            <table className="w-full text-xs">
-              <thead className="border-b border-border bg-muted/30">
-                <tr>
-                  <th className="px-3 py-2 text-left font-medium text-muted-foreground">Event type</th>
-                  <th className="px-3 py-2 text-right font-medium text-muted-foreground">Count</th>
-                  <th className="px-3 py-2 text-right font-medium text-muted-foreground">Share</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {ingestTotals.length === 0
-                  ? Object.entries(CCINGEST_EVENT_LABELS).map(([key, label]) => (
-                      <tr key={key} className="opacity-40">
-                        <td className="px-3 py-2 flex items-center gap-2">
-                          <span
-                            className="inline-block h-2 w-2 rounded-full shrink-0"
-                            style={{ background: CCINGEST_EVENT_COLORS[key] ?? "#6b7280" }}
-                          />
-                          {label}
-                        </td>
-                        <td className="px-3 py-2 text-right tabular-nums">-</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">-</td>
-                      </tr>
-                    ))
-                  : ingestTotals.map(([key, count]) => (
-                      <tr key={key} className="hover:bg-muted/20">
-                        <td className="px-3 py-2 flex items-center gap-2">
-                          <span
-                            className="inline-block h-2 w-2 rounded-full shrink-0"
-                            style={{ background: CCINGEST_EVENT_COLORS[key] ?? "#6b7280" }}
-                          />
-                          {CCINGEST_EVENT_LABELS[key] ?? key.replace(/_/g, " ")}
-                        </td>
-                        <td className="px-3 py-2 text-right tabular-nums font-medium">
-                          {count.toLocaleString()}
-                        </td>
-                        <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
-                          {totalIngestMessages > 0 ? `${((count / totalIngestMessages) * 100).toFixed(1)}%` : "-"}
-                        </td>
-                      </tr>
-                    ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -1342,8 +1008,8 @@ function ServiceDetailPanel({ svc }: { svc: ServiceStatus }) {
           </p>
         ) : activeModule === "endpoints" ? (
           <EndpointsView records={data.records} rangeDays={rangeDays} service={svc.service_name} />
-        ) : activeModule === "websocket" ? (
-          <WebSocketView records={data.records} rangeDays={rangeDays} />
+        ) : activeModule === "clansocket" ? (
+          <ClanSocketView records={data.records} rangeDays={rangeDays} />
         ) : activeModule === "tickets" ? (
           <TicketsView records={data.records} rangeDays={rangeDays} />
         ) : activeModule === "members" ? (

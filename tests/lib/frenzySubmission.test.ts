@@ -3,9 +3,9 @@ import { gameSource, withTrustedSource } from "@/lib/frenzySubmission";
 
 describe("withTrustedSource", () => {
   test.each([
-    [["trackscape"], "clansocket", true, ["trackscape", "clansocket"]],
+    [["web"], "clansocket", true, ["web", "clansocket"]],
     [["clansocket"], "clansocket", true, ["clansocket"]],
-    [["trackscape", "clansocket"], "clansocket", false, ["trackscape"]],
+    [["web", "clansocket"], "clansocket", false, ["web"]],
   ])("%p with %s set to %p gives %p", (trusted, source, on, expected) => {
     expect(withTrustedSource(trusted, source, on)).toEqual(expected);
   });
