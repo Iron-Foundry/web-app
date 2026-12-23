@@ -17,7 +17,7 @@ export const RAID_GROUPS: Record<string, { label: string; variants: string[] }> 
   },
   tombs_of_amascut: {
     label: "Tombs of Amascut",
-    variants: ["tombs_of_amascut", "tombs_of_amascut_expert_mode"],
+    variants: ["tombs_of_amascut", "tombs_of_amascut_expert"],
   },
   nightmare: {
     label: "Nightmare",
@@ -31,7 +31,7 @@ export const VARIANT_LABELS: Record<string, string> = {
   theatre_of_blood: "Standard",
   theatre_of_blood_hard_mode: "Hard Mode",
   tombs_of_amascut: "Entry Mode",
-  tombs_of_amascut_expert_mode: "Expert Mode",
+  tombs_of_amascut_expert: "Expert Mode",
   nightmare: "Nightmare",
   phosanis_nightmare: "Phosani's Nightmare",
 };
