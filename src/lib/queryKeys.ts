@@ -35,6 +35,9 @@ export const queryKeys = {
     apiKey: () => ["members", "api-key"] as const,
     snapshot: (rsn: string) => ["members", "snapshot", rsn] as const,
   },
+  goals: {
+    clan: () => ["goals", "clan"] as const,
+  },
   home: {
     womStats: () => ["home", "wom-stats"] as const,
     clanVault: () => ["home", "clan-vault"] as const,

@@ -38,6 +38,10 @@ const PAGE_META: Record<string, PageMeta> = {
     title: "Competitions | Iron Foundry OSRS Clan",
     description: "Active and upcoming clan competitions for Iron Foundry, an OSRS Ironman clan.",
   },
+  "/goals": {
+    title: "Clan Goals | Iron Foundry OSRS Clan",
+    description: "The yearly goals of the members of Iron Foundry, an OSRS Ironman clan.",
+  },
   "/leaderboards": {
     title: "Leaderboards | Iron Foundry OSRS Clan",
     description: "Iron Foundry OSRS clan leaderboards - boss kills, collection log, and more.",
@@ -45,7 +49,7 @@ const PAGE_META: Record<string, PageMeta> = {
 };
 
 /** The pages whose sub-pages share their title. */
-const SECTIONS = ["/members", "/competitions", "/leaderboards"];
+const SECTIONS = ["/members", "/competitions", "/goals", "/leaderboards"];
 
 export function getMeta(pathname: string): PageMeta {
   const section = SECTIONS.find((path) => pathname.startsWith(path));

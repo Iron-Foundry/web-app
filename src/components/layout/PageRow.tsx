@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { getSectionForPath, rowSectionFor } from "@/lib/navigation";
+import { getSectionForPath, hasSectionRail, rowSectionFor } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 const ROW_LINK = cn(
@@ -8,17 +8,16 @@ const ROW_LINK = cn(
   "[&.active]:border-primary [&.active]:text-foreground",
 );
 
-/** The pages of the current section, in a row under the top bar. The members rail replaces it from md up. */
+/** The pages of the current section, in a row under the top bar. The rail of the members area and the staff portal replaces it from md up. */
 export function PageRow(): React.ReactElement | null {
   const { pathname } = useLocation();
-  const tab = getSectionForPath(pathname);
-  const section = rowSectionFor(tab);
+  const section = rowSectionFor(getSectionForPath(pathname));
   if (!section) return null;
 
   return (
     <nav
       aria-label={`${section.label} pages`}
-      className={cn("border-b border-border", tab === "members" && "md:hidden")}
+      className={cn("border-b border-border", hasSectionRail(pathname) && "md:hidden")}
     >
       <div className="mx-auto flex max-w-7xl gap-7 overflow-x-auto px-4 md:px-8">
         {section.links.map((link) => (

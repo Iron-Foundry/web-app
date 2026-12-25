@@ -14,12 +14,14 @@ component. Entries land under Unreleased until then.
 
 ### Removed
 
+- The Calendar page, its menu link and its link card. The page framed a Teamup calendar with no events.
 - The Trackscape option of the source filter on the staff frenzy Submissions table.
 - The WebSocket view of the staff Services page, with its connected clients, active guilds and dispatched messages. The plugin sockets it counted are gone. The `clansocket` module of api-backend shows the clan chat lines by kind, as a stacked chart and a totals table.
 - The Comp Schedule and Ballot Tokens control panel pages and the ballot token card on the profile page. Another project now owns these systems.
 
 ### Added
 
+- The Suggestions and Bug Reports pages of the members area have a submit button. It opens the form of the Feedback Board, and the new post shows at the top of the list.
 - A link to the site shows a moving card in the lava look. Home shows a player of each clan gem on the shore of the lake, with the members, the loot value and the total EHB. Each leaderboard has its own card, and Ranking and Collection Logs show the top 3. A competition shows its boss behind the podium, its dates and its top 3. A guide, a plugin and a member have their own text, Clan Rules shows all six rules, and the other pages show their title. An app that plays no moving images shows the first frame. The Export Top 5 image has the same look.
 - Home and the leaderboards have the lava look. On Home, one stream of metal runs down the page past the raids, the clan's numbers, the achievements and the ranks, and cools behind the reader. Under reduced motion the stream stands still.
 - Killcounts and Personal Bests open on a 3D arena of basalt columns in a lava pool. The boss plays its idle animation, and the top 3 stand on the podium in the gear of their clan rank. Beside it is the top 10, with View all for the rest, and under it all boards by group. Personal Bests shows one board for each activity, with its modes, team sizes and kinds of time as choices. A team record shows all its members with their ranks, and says how many have no recorded name.
@@ -30,28 +32,35 @@ component. Entries land under Unreleased until then.
 - The frenzy Players page has a Community Votes section above the players, with a card for each of Luckiest Spoon, 5x Rate Champion, Hardest Grinder and Best Vibe. A card shows the leader with their player and boss in 3D, the leader's vote count, and the next four players with their counts. A player of the event votes with Vote or Change, which opens a search of the event's players without themselves, and can remove their vote there. A visitor sees Log in to vote, and a member who is not signed up sees that only the event's players can vote. The counts refresh when the page comes back into view and after a vote.
 - A Players page at `/activities/frenzy/players`, linked beside Board on the frenzy page while teams play. A card for each player shows the player in the gear of their clan rank against their top boss, both animated in 3D, their points by kind and their top 3 bosses. The player and the boss stand in a hall of the game's stone brick, lit in the team colour, on the game's marble floor in 3D with seams in the team colour. The boss tiles keep a wash in the team colour. Up to 12 of the player's rarest drops spiral up round the player and the boss, each over a dark backing and with a thin trail: its colour is the drop's Grand Exchange price, and its length its rarity. A drop fades in at the floor and out before the top. Under reduced motion the drops stand still. A press on a card opens the player with all their boss cards and goals, and their event stats: how far behind the event leader they are, their Wise Old Man numbers and their points per day. Compare on up to four cards, then Compare in the tray, shows the players side by side with the best of each stat in gold. Filters pick a team and sort by points or name. A rank that is unknown or not a gem wears the Zenyte gear. Under reduced motion the models stand still.
 - The page CSP lets the browser fetch OSRSClans 3D models and the images inside them.
-- The section rail of a frenzy board shows an icon beside each entry, at all widths. Priorities shows a target and Needs a flag. Each tier, Activities, Milestones, Multipliers and Charts show the OSRS sprite that staff pick for them. In the template editor, a tier's sprite field sits in the tier's header, and the Rail icons block in the side panel holds the four section sprites.
-- The frenzy standings card ends in a strip of the event's submission counts: Total Submissions, Rejected Submissions, Auto Accepted Submissions and Manual Submissions Accepted. The total includes submissions that wait for review.
+- Staff pick an OSRS sprite for each tier of a frenzy board. The board shows it beside the tier's name. In the template editor, the sprite field sits in the tier's header.
+- The frenzy event page shows the event's submission counts: Total Submissions, Rejected Submissions, Auto Accepted Submissions and Manual Submissions Accepted. The total includes submissions that wait for review.
 
 - The staff frenzy Submissions table has a Credit button on each row. It opens a search of the submission's team, and staff credit the submission to the teammate they pick. The status and the points stay the same.
-- A frenzy card with Frenzy active burns on its bottom edge: the edge glows and flickers, flame tongues lick up from it, and embers rise slowly, each at its own speed and drift. The fire covers the card border, follows the rounded corners, and also plays under reduced motion.
+- Lava flows in the foot of a frenzy boss row with Frenzy active and through its empty places, with embers and a warm light. Rows that touch share one lava. It never covers text, and it also plays under reduced motion.
 - All frenzy cards show "Frenzy 1.25x" beside the rates button. It turns green once each item on the card has one copy, and the card points then include it. A hover explains the rule and counts the items still to go.
 - The frenzy card editor opens the rate source dialog after you pick an item, when OSRSClans has a rate for that item. A pick of a different item clears the old item's rate, so the item does not keep a rate that is not its own.
 - The frenzy card editor has a Points multiplier field. It scales the points of all items on the card, and the drop and kill rates stay the same.
 
 - A Group button on a frenzy KC milestone adds up to two more bosses whose kills count towards the same tiers. The milestone is named for its bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. No boss of a group shows in another row's search.
 
+- A Clan Goals page at `/goals`, in the Community menu. It shows the goals of all members by year, with a player search and the open player beside the list. A member adds and edits their own goals there.
+
 ### Changed
 
+- The staff portal, Staff, About, Clan Rules, Login, the Feedback Board, the members area, Resources & Guides, Plugins, Staff Resources, the competitions and PVM Frenzy have the lava look of Home.
+- The PVM Frenzy board is one table with a row for each boss. All items show with their image and their own value, and an item that the team does not hold is grey. The event page compares the teams in it. The milestones and the multipliers stand in two lists under it, and a milestone opens its tiers in a dialog.
+- The search on the staff All Tickets page also finds words in the transcripts of closed tickets. It searches all tickets, where it searched only the newest 200. The transcript of a found ticket shows the count of the matches, with buttons for the match before and after.
 - Your submissions on a frenzy team page shows 4 submissions and scrolls to the rest. The height follows the first 4 rows, so a row with a wrapped date still fits.
-- The frenzy milestone columns share the height of the shortest group, the group with the fewest milestones. A longer group scrolls inside that height. Each group shows whole on a narrow screen, and when the groups wrap onto two rows.
-- The frenzy milestone and activity cards show each tier's threshold over the points it pays, green once reached, and T4 shows the multiplier beside its points. On your own team page, an activity or milestone that Wise Old Man tracks shows "Wise Old Man" in place of Submit, and the submit panel's search leaves it out. The milestone groups share the section's width, so a card without a category leaves no empty column.
+- The frenzy milestone and activity cards show each tier's threshold over the points it pays, green once reached, and T4 shows the multiplier beside its points. On your own team page, an activity or milestone that Wise Old Man tracks shows "Wise Old Man" in place of Submit, and the submit panel's search leaves it out.
 - The frenzy template editor leaves out of the boss and activity search, and of the skill and clue lists, each name already on the card as an activity or a milestone, so a card cannot name one twice.
 - A frenzy activity or milestone has its own points for each tier, T1 points to T4 points, in place of one Points/tier value. The team page sums the points of each reached tier and shows the total as the max. A template has a Points/EHB field. On a Kill Count or Experience milestone, Calculate fills the four tier points with the hours to reach each threshold times Points/EHB, from the WOM ironman EHB rate of the boss or the highest EHP rate of the skill. A line under the name shows the rate, or says that there is none. Staff can still edit the points.
 - The frenzy team page scores each copy of an item up to its Required count at the item's points, and each next copy up to its Dup required count at half. The card points and the score preview match the API.
 
 ### Fixed
 
+- A direct link to a staff page, or a refresh of it, stays on that page. It went to the staff overview, because the site checked the access before the permissions had loaded.
+- Staff Performance and Staff Involved on the staff All Tickets page leave out the bot, which closes idle tickets.
+- The staff All Tickets page says when the tickets could not be loaded.
 - A link card shows all of its text and its whole scene. The lowest line of text was cut off, and the scene ran past the right edge.
 - A competition over both modes of Tombs of Amascut shows them as one raid, as the other raids do. The expert mode had a wrong metric name.
 - A link to a leaderboard has the title of the leaderboards. It had the title of Home.

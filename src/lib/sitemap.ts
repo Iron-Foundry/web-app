@@ -15,6 +15,7 @@ const STATIC_PATHS = [
   "/staff",
   "/events",
   "/competitions",
+  "/goals",
   "/leaderboards",
   "/resources",
   "/plugins",

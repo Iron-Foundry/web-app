@@ -3,6 +3,18 @@
 @import "../styles/home.css";
 @import "../styles/leaderboards.css";
 @import "../styles/ranking.css";
+@import "../styles/info.css";
+@import "../styles/feedback.css";
+@import "../styles/members.css";
+@import "../styles/area.css";
+@import "../styles/lists.css";
+@import "../styles/staff.css";
+@import "../styles/guides.css";
+@import "../styles/graph.css";
+@import "../styles/competitions.css";
+@import "../styles/goals.css";
+@import "../styles/frenzy.css";
+@import "../styles/frenzy-board.css";
 
 @layer base {
   html {

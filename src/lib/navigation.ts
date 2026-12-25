@@ -15,8 +15,8 @@ export const NAV_SECTIONS = [
     links: [
       { to: "/leaderboards", label: "Leaderboards" },
       { to: "/competitions", label: "Competitions" },
+      { to: "/goals", label: "Clan Goals" },
       { to: "/parties", label: "Parties" },
-      { to: "/calendar", label: "Calendar" },
       { to: "/activities/frenzy", label: "PVM Frenzy" },
       { to: "/activities/tilerace", label: "Tile Race" },
     ],
@@ -69,6 +69,12 @@ export function rowSectionFor(tab: string | null): RowSection | null {
   if (tab === "staff") return STAFF_SECTION;
   if (tab === "members") return MEMBERS_SECTION;
   return NAV_SECTIONS.find((s) => s.tab === tab) ?? null;
+}
+
+/** True for the pages that list their section in a rail at the left from the medium width. */
+export function hasSectionRail(pathname: string): boolean {
+  const tab = getSectionForPath(pathname);
+  return tab === "members" || (tab === "staff" && !pathname.startsWith("/staff-portal/resources"));
 }
 
 export function getSectionForPath(pathname: string): string | null {

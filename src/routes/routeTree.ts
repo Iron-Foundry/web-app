@@ -3,7 +3,6 @@ import { homeRoute } from "./home";
 import { aboutRoute } from "./about";
 import { rulesRoute } from "./rules";
 import { staffRoute } from "./staff";
-import { eventsRoute } from "./events";
 import { authCallbackRoute } from "./auth-callback";
 import { loginRoute } from "./login";
 import { leaderboardsRoute } from "./leaderboards";
@@ -32,6 +31,7 @@ import { frenzyDraftRoute } from "./activities/frenzy.draft";
 import { frenzyBoardRoute } from "./activities/frenzy.board";
 import { frenzyPlayersRoute } from "./activities/frenzy.players";
 import { tileraceRoute } from "./activities/tilerace";
+import { clanGoalsRoute } from "./goals";
 import { goalsRsnRoute } from "./goals.$rsn";
 import { membersSurveysRoute } from "./members/surveys";
 import { membersApplicationsRoute } from "./members/applications";
@@ -91,7 +91,6 @@ export const routeTree = rootRoute.addChildren([
   aboutRoute,
   rulesRoute,
   staffRoute,
-  eventsRoute,
   authCallbackRoute,
   loginRoute,
   leaderboardsTree,
@@ -105,6 +104,7 @@ export const routeTree = rootRoute.addChildren([
   frenzyTeamRoute,
   tileraceRoute,
   feedbackRoute,
+  clanGoalsRoute,
   goalsRsnRoute,
   pluginsTree,
   resourcesTree,
