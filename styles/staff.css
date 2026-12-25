@@ -1,0 +1,102 @@
+/* The staff portal */
+.sf > .ar-head { margin-bottom: 1.25rem; }
+.sf > .ar-head h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.sf > .ar-head .info-lede { margin-top: 0.4rem; font-size: 1.05rem; }
+.sf > .ar-head .fb-figure { width: 6rem; height: 7rem; }
+.sf > .fb-bar { margin: 1.25rem 0; }
+.sf > .mb-facts { margin: 0 0 1.25rem; }
+.sf > .mb-facts dd { font-size: 1.6rem; line-height: 1.1; }
+.sf-stack { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
+.sf-statistics { margin-top: 2.5rem; }
+.sf-statistics > * { min-width: 0; }
+.sf-search { width: 22rem; max-width: 100%; margin-bottom: 1rem; }
+.fb-page.is-always { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.sf-beside { margin-top: 2rem; }
+.sf-page { display: grid; gap: 0.75rem; }
+.sf .fb-page h2 { font-size: 1.75rem; line-height: 1.1; color: var(--foreground); }
+
+/* Bars */
+.sf-bars li > * { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 2.25rem; gap: 0 0.75rem; align-items: center; width: 100%; padding: 0.25rem 0; line-height: 1.35; text-align: left; }
+.sf-bars span { color: var(--foreground); overflow-wrap: anywhere; }
+.sf-bars b { grid-area: 1 / 3; font-weight: 600; text-align: right; color: var(--foreground); }
+.sf-bars i { display: block; height: 0.6rem; }
+.sf-bars li > * > i { grid-area: 1 / 2; background: var(--muted); }
+.sf-bars i > i { background: linear-gradient(to right, #a62c0b, #ec4d0e 45%, #ffb01f); }
+.sf-bars button span { transition: color 0.2s ease; }
+.sf-bars button:hover span, .sf-bars li[data-open] span { color: var(--primary); }
+
+/* The staff table, and the lines of the referrals */
+.sf-table { width: 100%; }
+.sf-table :is(th, td) { padding: 0.3rem 0.75rem 0.3rem 0; }
+.sf-table th { font-size: 0.95rem; font-weight: 400; text-align: left; white-space: nowrap; color: var(--muted-foreground); }
+.sf-table td { border-top: 1px solid var(--border); }
+.sf-table tbody tr { cursor: pointer; transition: background-color 0.2s ease; }
+.sf-table tbody tr:hover { background: color-mix(in srgb, var(--card) 80%, transparent); }
+.sf-refer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 6.5rem; gap: 0 1rem; align-items: baseline; padding: 0.35rem 0; border-top: 1px solid var(--border); font-size: 0.95rem; line-height: 1.45; }
+.sf-refer > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf-refer b { font-weight: 600; color: var(--foreground); }
+.sf-refer.is-head { border-top: 0; color: var(--muted-foreground); }
+.sf-refer > span:nth-child(2), .sf-refer.is-all > span:nth-child(3) { display: none; }
+.sf-referrals { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.sf-referrals input { max-width: 22rem; }
+
+/* One member or one ticket */
+.sf-sheet { display: grid; gap: 1rem; min-width: 0; }
+.sf-sheet h3 { margin-bottom: 0.25rem; font-weight: 600; color: var(--foreground); }
+.sf-who { display: flex; gap: 0.9rem; align-items: center; }
+.sf-who img { width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.sf-who p { line-height: 1.35; }
+.sf-who p:first-child { color: var(--foreground); }
+.sf-details { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.5rem 1.25rem; }
+.sf-details dt { font-size: 0.9rem; line-height: 1.35; color: var(--muted-foreground); }
+.sf-details dd { line-height: 1.35; color: var(--foreground); overflow-wrap: anywhere; }
+.sf-people { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.sf-staff-note { color: #ffd447; }
+.light .sf-staff-note { color: #8a6100; }
+.sf-sheet .text-xs { font-size: 0.95rem; }
+
+/* The found words of a search. The one a step stopped at is the full orange */
+.sf-found mark { padding: 0 0.1em; color: var(--foreground); background: color-mix(in srgb, #ff9a2e 38%, transparent); }
+.sf-found mark[data-at] { color: #160b04; background: #ff9a2e; }
+.sf-steps { position: sticky; top: 0; z-index: 1; display: flex; gap: 0.5rem; align-items: center; padding: 0.35rem 0; background: var(--card); }
+.sf-steps span { margin-right: auto; color: var(--foreground); }
+.sf-steps button { color: var(--primary); }
+.sf-steps button:hover { color: var(--foreground); }
+.sf-steps svg { width: 1.4rem; height: 1.4rem; }
+.sf-talk .text-sm { font-size: 1rem; }
+.sf-talk .px-4 { padding-inline: 0; }
+.sf-talk .border-l-2 { padding-left: 0.9rem; }
+
+/* The filters and the form cards, larger and with no boxes round them */
+.sf-filters { margin-bottom: 1rem; }
+.sf-filters .text-xs { font-size: 0.95rem; }
+.sf-filters input[type="date"] { width: 10.5rem; }
+.sf-filters button { border-radius: 0; background: none; color: var(--muted-foreground); text-transform: capitalize; }
+.sf-filters button.bg-primary { color: var(--foreground); border-bottom: 2px solid var(--primary); }
+.sf-forms [data-slot="card"] { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.sf-forms [data-slot="badge"] { padding: 0; border: 0; background: none; font-size: 0.95rem; font-weight: 400; color: var(--muted-foreground); }
+.sf-forms [data-slot="badge"][data-variant="default"] { color: #6fce7f; }
+.light .sf-forms [data-slot="badge"][data-variant="default"] { color: #1e7a34; }
+.sf-forms :is([data-slot="card-header"], [data-slot="card-content"]) { padding-inline: 0; }
+.sf-forms :is(.text-xs, .text-sm) { font-size: 1rem; }
+.sf-forms h2 { display: none; }
+
+@media (min-width: 48rem) {
+  .sf-refer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 6.5rem; }
+  .sf-refer.is-all { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 6.5rem; }
+  .sf-refer > span:nth-child(2), .sf-refer.is-all > span:nth-child(3) { display: block; }
+}
+@media (min-width: 64rem) {
+  .sf .fb-reader { gap: 1.5rem; }
+  /* The list and the open entry share one height, up to the fold */
+  .sf-reader { grid-template-rows: 100%; height: var(--fold); }
+  .sf-reader > .fb-page { padding: 0; }
+  .sf-reader > .fb-page > .vl-scroll > .vl-box { padding: 1.1rem 1.4rem; }
+  /* The bars set the height of the overview, and the table fills it */
+  .sf-beside { position: relative; align-self: stretch; min-height: 26rem; margin-top: 0; }
+  .sf-beside > .fb-page { position: absolute; inset: 0; padding: 1.1rem 1.4rem; }
+  .sf-beside :is(.sf-referrals, .vl-fill) { flex: 1; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-table tbody tr, .sf-bars button span { transition: none; }
+}

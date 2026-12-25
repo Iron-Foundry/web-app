@@ -20,7 +20,8 @@ export function TicketFilters({
   return (
     <div className="flex flex-wrap gap-2">
       <Input
-        placeholder="Search ticket ID, type or creator..."
+        placeholder="Search ticket ID, type, creator or transcript..."
+        maxLength={100}
         value={search}
         onChange={(e) => onSearch(e.target.value)}
         className="max-w-sm"

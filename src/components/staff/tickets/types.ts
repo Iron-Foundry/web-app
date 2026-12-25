@@ -2,6 +2,7 @@ export interface StaffRef {
   id: number;
   display_name: string;
   avatar_url: string | null;
+  is_bot: boolean;
 }
 
 export interface Creator {
@@ -49,15 +50,6 @@ export interface Transcript {
   entries: TranscriptEntry[];
   staff_note: string | null;
 }
-
-export type SortKey =
-  | "ticket_id"
-  | "ticket_type"
-  | "creator"
-  | "status"
-  | "created_at"
-  | "closed_at";
-export type SortDir = "asc" | "desc";
 
 export interface StaffStat {
   id: number;

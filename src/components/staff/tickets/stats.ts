@@ -17,17 +17,18 @@ function ensure(map: Map<number, Acc>, ref: StaffRef): Acc {
   return acc;
 }
 
+/** The work of each staff member. The bot closes idle tickets, and it is not staff. */
 export function buildStaffStats(tickets: TicketSummary[]): StaffStat[] {
   const map = new Map<number, Acc>();
   for (const t of tickets) {
-    if (t.closed_by) {
+    if (t.closed_by && !t.closed_by.is_bot) {
       const acc = ensure(map, t.closed_by);
       acc.closed += 1;
       const ms = resolutionMs(t);
       if (ms !== null) acc.closeDurations.push(ms);
     }
     for (const s of t.participants) {
-      if (s.id === t.creator.id) continue;
+      if (s.is_bot || s.id === t.creator.id) continue;
       ensure(map, s).participated += 1;
     }
   }
