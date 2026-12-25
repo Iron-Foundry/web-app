@@ -17,8 +17,9 @@ export function StaffGuard({
   children: React.ReactNode;
   redirectTo?: string;
 }) {
-  const { user, loading } = useAuth();
-  const { hasPermission } = usePermissions();
+  const { user, loading: isSigningIn } = useAuth();
+  const { hasPermission, loading: isReadingPermissions } = usePermissions();
+  const loading = isSigningIn || isReadingPermissions;
   const effectiveRoles = useEffectiveRoles(user?.effective_roles ?? []);
   const navigate = useNavigate();
 
