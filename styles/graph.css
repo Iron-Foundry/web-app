@@ -1,0 +1,70 @@
+/* The drawn graphs of competitions and PVM Frenzy. Lava for the first three, cooled rock for the rest. */
+.comp { --g1: #ffc83a; --g2: #ff8a1f; --g3: #e4501c; --g-rock: #86695d; --g-core: #fff3b8; --g-crust: #5e1a08; --g-cell: #2a1a15; }
+.light .comp { --g1: #d98a00; --g2: #cf5200; --g3: #9c2600; --g-rock: #97816f; --g-core: #ffe59a; --g-crust: #f3c9a4; --g-cell: #efe3da; }
+
+.graph { position: relative; width: 100%; }
+.graph svg { display: block; overflow: visible; }
+.graph text { font-size: 0.8rem; fill: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.graph .graph-strong { font-size: 0.9rem; fill: var(--foreground); }
+.graph .graph-value { font-family: var(--font-rs-bold); font-size: 1rem; fill: var(--foreground); }
+.graph-rule { stroke: var(--border); }
+.graph-tick, .graph-lead { stroke: var(--muted-foreground); fill: none; }
+.graph-cursor { stroke: var(--foreground); }
+.graph-line path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.graph-line, .graph-name { transition: opacity 0.2s ease; }
+.graph-line.is-cold, .graph-name.is-cold { opacity: 0.3; }
+.graph-field { cursor: crosshair; touch-action: pan-y; }
+.graph-field:focus-visible { outline: 2px solid var(--ring); }
+
+/* The choice of a graph, over it */
+.once-choices { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-bottom: 1.5rem; font-size: 1.6rem; line-height: 1.1; }
+
+/* A bar for each day */
+.day-rows { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.day-rows th { font-weight: 400; }
+.day-rows thead th { padding-bottom: 0.5rem; color: var(--muted-foreground); }
+.day-rows thead th:first-child { width: 6.75rem; text-align: left; }
+.day-rows thead th:last-child { width: 4rem; text-align: right; }
+.day-rows tbody tr { border-top: 1px solid var(--border); }
+.day-rows tbody th { overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; }
+.day-rows tbody th span { display: inline-block; width: 1.4rem; color: var(--muted-foreground); }
+.day-rows td { height: 4.25rem; padding: 0.4rem 1px 0; vertical-align: bottom; text-align: center; font-size: 0.65rem; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+.day-rows td:last-child { padding: 0; vertical-align: middle; text-align: right; font-size: 0.95rem; color: var(--foreground); }
+.day-rows td:not(:last-child) { position: relative; }
+.day-rows td i { position: absolute; left: 14%; right: 14%; bottom: 0; max-height: calc(100% - 1.6rem); min-height: 2px; background: #a8481f; }
+.day-rows td span { position: absolute; left: 0; right: 0; top: 0.35rem; }
+.day-rows td.is-best { color: var(--foreground); }
+.day-rows td.is-best i { background: var(--g2); }
+
+/* The placements on basalt pillars */
+.day-choices { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
+.stone { transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.2s ease; }
+.stone.is-cold { opacity: 0.45; }
+.graph .stone-place { font-family: var(--font-rs-bold); }
+.graph .stone-name { font-family: var(--font-rs-bold); font-size: 1.05rem; fill: var(--foreground); }
+.graph .stone-small { font-size: 0.6rem; }
+
+/* The members of each team */
+.skylines { display: grid; gap: 2.5rem 3rem; }
+.skyline { min-width: 0; }
+.skyline figcaption { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.35rem; line-height: 1.1; }
+.skyline b { font-weight: 400; min-width: 0; }
+.skyline ol { display: flex; gap: 2px; height: 11rem; margin-top: 1rem; border-bottom: 2px solid var(--g-rock); }
+.skyline li { flex: 1; min-width: 0; }
+.skyline button { display: flex; align-items: flex-end; width: 100%; height: 100%; }
+.skyline i { display: block; width: 100%; min-height: 2px; background: color-mix(in oklab, var(--tone) 55%, var(--g-cell)); clip-path: polygon(0 5px, 22% 0, 78% 0, 100% 5px, 100% 100%, 0 100%); }
+.skyline li.is-shown i { background: var(--tone); }
+.skyline p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: 0.6rem; }
+
+@media (min-width: 48rem) {
+  .day-rows thead th:first-child { width: 12rem; }
+  .day-rows thead th:last-child { width: 8rem; }
+  .day-rows tbody th { font-size: 1.1rem; }
+  .day-rows tbody th span { width: 2.25rem; font-size: 1.35rem; }
+  .day-rows td { font-size: 0.9rem; }
+  .day-rows td:last-child { font-size: 1.35rem; }
+  .skylines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stone, .graph-line, .graph-name { transition: none; }
+}

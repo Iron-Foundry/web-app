@@ -1,0 +1,44 @@
+/* Long lists in their own scroll box. The page sets the height to the fold, and a dialog keeps 60vh */
+.vl-scroll { position: relative; min-width: 0; }
+.vl-box { --up: 0px; --down: 0px; min-width: 0; max-height: var(--fold, 60vh); padding-right: 1rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; mask-image: linear-gradient(to bottom, #000 var(--head), transparent var(--head), #000 calc(var(--head) + var(--up)), #000 calc(100% - var(--down)), transparent); }
+.vl-box[data-above] { --up: 4rem; }
+.vl-box[data-below] { --down: 4rem; }
+.vl-box:not([data-above], [data-below]) { mask-image: none; }
+.vl-head { position: sticky; top: 0; z-index: 1; background: var(--background); }
+.fb-page .vl-head { background: var(--card); }
+.vl-lines { position: relative; }
+.vl-lines > li { position: absolute; inset: 0 0 auto; }
+.vl-hint { position: absolute; left: 50%; display: grid; place-items: center; width: 3rem; height: 2rem; color: var(--primary); cursor: pointer; transform: translateX(-50%); transition: color 0.2s ease; }
+.vl-hint:hover { color: var(--foreground); }
+.vl-hint svg { width: 1.75rem; height: 1.75rem; }
+.vl-hint.is-up { top: var(--head); }
+.vl-hint.is-down { bottom: 0; }
+
+/* One entry on one line: its name, a short fact, and its state at the right. The whole line opens it */
+.vl-line, .vl-heads { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 6.5rem; gap: 0 1rem; align-items: baseline; padding: 0.4rem 0; line-height: 1.35; }
+.vl-line { position: relative; border-top: 1px solid var(--border); }
+.vl-line > :last-child, .vl-heads > :last-child { text-align: right; }
+.vl-heads button { font-size: 0.95rem; text-align: left; color: var(--muted-foreground); cursor: pointer; }
+.vl-heads button:hover, .vl-heads button[aria-pressed="true"] { color: var(--foreground); }
+.vl-lines > li:first-child > .vl-line { border-top-color: transparent; }
+.vl-line > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vl-line > button { font-size: 1.05rem; text-align: left; color: var(--foreground); cursor: pointer; }
+.vl-line > button::after { content: ""; position: absolute; inset: 0; }
+.vl-line > button:hover, .vl-line > button:focus-visible, .vl-line[data-open] > button { color: var(--primary); }
+.vl-line.is-pair { grid-template-columns: minmax(0, 1fr) auto; }
+.vl-line > span { font-size: 0.95rem; }
+.vl-line > span:not(.fb-status) { color: var(--muted-foreground); }
+.vl-line > .ar-state.is-open { color: #6fce7f; }
+.vl-line > :is(.ar-state.is-submitted, .ar-state.is-archived) { color: #7db4ff; }
+.light .vl-line > .ar-state.is-open { color: #1e7a34; }
+.light .vl-line > :is(.ar-state.is-submitted, .ar-state.is-archived) { color: #1f5fb8; }
+.vl-line > .fb-pick { position: relative; z-index: 1; height: 1.6rem; }
+
+@media (min-width: 64rem) {
+  .fb-reader .vl-fill { position: relative; align-self: stretch; }
+  .fb-reader .vl-fill > .vl-scroll { position: absolute; inset: 0; }
+  .fb-reader .vl-fill > .vl-scroll > .vl-box { height: 100%; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-hint { transition: none; }
+}
