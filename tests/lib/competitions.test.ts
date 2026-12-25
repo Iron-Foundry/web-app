@@ -2,21 +2,11 @@ import { describe, expect, test } from "bun:test";
 import {
   fmtCompetitionLabel,
   fmtGained,
-  rankEmoji,
 } from "@/lib/competitions";
 
 describe("fmtCompetitionLabel", () => {
   test("humanises snake_case metrics", () => {
     expect(fmtCompetitionLabel("chambers_of_xeric")).toBe("Chambers Of Xeric");
-  });
-});
-
-describe("rankEmoji", () => {
-  test("medals for top 3, #rank otherwise", () => {
-    expect(rankEmoji(1)).toBe("🥇");
-    expect(rankEmoji(2)).toBe("🥈");
-    expect(rankEmoji(3)).toBe("🥉");
-    expect(rankEmoji(4)).toBe("#4");
   });
 });
 

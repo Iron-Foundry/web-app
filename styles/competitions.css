@@ -1,0 +1,92 @@
+/* The competition page, over the lava and leaderboard styles. PVM Frenzy shares its frame and title. */
+.comp .lava-inner:has(.is-side) { max-width: 86rem; }
+.comp-flow { display: grid; gap: 3rem; }
+.comp-flow > * { min-width: 0; }
+.next-head { display: grid; gap: 1.5rem; }
+.comp-title h1 { margin-top: 0.75rem; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 0.9; overflow-wrap: break-word; text-wrap: balance; }
+.comp-clock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin-top: 1rem; }
+.comp-clock b { font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+.comp-h2 { margin-bottom: 1.25rem; font-size: 2rem; line-height: 1; }
+.comp-metrics { margin-top: 0; }
+.once-foot { padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.comp .arena-shelf .comp-shelf { gap: 2rem 1rem; }
+
+/* The steps of the plugin */
+.comp-steps { padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.comp-steps h2 { margin-bottom: 1rem; font-size: 1.6rem; line-height: 1; }
+.comp-steps ol { display: grid; gap: 1rem 2.5rem; counter-reset: step; color: var(--muted-foreground); }
+.comp-steps li { position: relative; padding-left: 1.75rem; counter-increment: step; }
+.comp-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; font-family: var(--font-rs-bold, inherit); font-size: 1.6rem; line-height: 1; color: #ff9a2e; }
+.comp-steps b { color: var(--foreground); }
+
+/* The podium and the graphs on the left, the standings on the right */
+.once-stage { display: grid; gap: 2.5rem 3.5rem; align-items: start; }
+.once-stage > * { min-width: 0; }
+.once-left { display: grid; gap: 3rem; min-width: 0; }
+.is-once .arena-fight { margin: 0; }
+.rows-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; }
+.rows-head h2 { font-size: 1.6rem; line-height: 1.1; }
+
+/* A row: the name and the gain first, the start and the end smaller under them */
+.places > li { position: relative; display: grid; grid-template: "place who gain" auto "place range range" auto / 2.4rem minmax(0, 1fr) auto; gap: 0.1rem 0.5rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); line-height: 1.35; }
+.places > li:first-child { border-top: 0; }
+.places .place { grid-area: place; align-self: start; padding-top: 0.1rem; color: var(--muted-foreground); }
+.places .who { grid-area: who; display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 1.05rem; }
+.places .gain { grid-area: gain; text-align: right; }
+.places .place, .places b.gain { font-size: 1.25rem; line-height: 1.1; }
+.places .range { grid-area: range; display: flex; gap: 0.4rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+.places .range i { font-style: normal; opacity: 0.7; }
+.places small { grid-column: 2 / -1; font-size: 0.85rem; }
+.places > [data-place="1"] > .place { color: var(--g1); }
+.places > [data-place="2"] > .place { color: var(--g2); }
+.places > [data-place="3"] > .place { color: var(--g3); }
+.places > [data-place="1"] > .who { font-size: 1.35rem; }
+.places > [data-place="1"] > .place, .places > [data-place="1"] > b.gain { font-size: 1.7rem; }
+.places > .is-marked { background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+.places.is-members { grid-column: 2 / -1; margin-top: 0.5rem; }
+.places.is-members > li { padding: 0.35rem 0; }
+
+/* The gap once, on the line between two rows */
+.places.is-between > li { padding: 0.7rem 0 0.8rem; }
+.gap-between { position: absolute; z-index: 1; right: 0; bottom: -0.6rem; display: flex; align-items: center; gap: 0.35rem; height: 1.2rem; padding-left: 0.6rem; font-size: 0.85rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--muted-foreground); background: var(--background); }
+.gap-arrow { display: inline-block; width: 0.62rem; height: 0.5rem; fill: currentColor; }
+.gap-shared { font-size: 1.35rem; font-weight: 700; line-height: 0.6; }
+
+/* The choice of a metric: text for a few, a menu with a dialog for many */
+.metric-art { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; }
+.metric-art img { width: 100%; height: 100%; object-fit: contain; }
+.metric-icon { display: inline-grid; place-items: center; flex: none; width: 25px; height: 25px; }
+.metric-icon img { max-width: 25px; max-height: 25px; image-rendering: pixelated; }
+.metric-icon img[src*="/items/"], .metric-icon img[src*="/168."] { image-rendering: auto; }
+.board-choice.has-icon { display: inline-flex; align-items: center; gap: 0.4rem; }
+.metric-group h3 { font-size: 1.25rem; line-height: 1.2; }
+.metric-group button { display: flex; align-items: center; gap: 0.6rem; min-width: 0; text-align: left; color: var(--muted-foreground); transition: color 0.2s ease; }
+.metric-group button:hover { color: var(--foreground); }
+.metric-group button[aria-pressed="true"] { color: var(--primary); }
+.metric-menu { display: flex; align-items: center; gap: 0.75rem; }
+.metric-menu > button { color: var(--muted-foreground); transition: color 0.2s ease; }
+.metric-menu > button:hover { color: var(--foreground); }
+.metric-menu > .metric-open { display: flex; flex: 1; align-items: center; gap: 0.9rem; min-width: 0; text-align: left; color: var(--foreground); }
+.metric-open .metric-art { width: 4rem; height: 4rem; }
+.metric-open > span:not(.metric-art) { flex: 1; min-width: 0; }
+.metric-open b { display: block; font-size: 1.75rem; line-height: 1.05; }
+.metric-dialog .metric-group ul { display: grid; gap: 0.35rem 1.5rem; margin: 0.6rem 0 0.75rem; }
+.metric-dialog .metric-group button { width: 100%; }
+
+@media (min-width: 30rem) {
+  .metric-dialog .metric-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 48rem) {
+  .comp-steps ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metric-dialog { width: min(58rem, calc(100% - 1.5rem)); }
+  .metric-dialog .metric-group ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .next-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .once-stage { grid-template-columns: 8fr 5fr; }
+  .is-once .arena-fight { height: 36rem; }
+  .metric-menu { width: 26rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metric-group button, .metric-menu > button { transition: none; }
+}

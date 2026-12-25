@@ -98,10 +98,3 @@ export function fmtCompDate(iso: string): string {
     day: "numeric", month: "short", year: "numeric",
   });
 }
-
-export function rankEmoji(rank: number): string {
-  if (rank === 1) return "🥇";
-  if (rank === 2) return "🥈";
-  if (rank === 3) return "🥉";
-  return `#${rank}`;
-}

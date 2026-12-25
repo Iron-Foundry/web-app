@@ -38,13 +38,6 @@ export interface MetricDetail {
   participations: MetricParticipation[];
 }
 
-export interface TeamRow {
-  team_name: string;
-  total_gained: number;
-  rank: number;
-  members: MetricParticipation[];
-}
-
 export type MetricMap = Record<string, string[]>;
 
 export interface CreateCompetitionInput {
