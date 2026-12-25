@@ -3,6 +3,7 @@ import ifElectricBlue from "@/assets/IF_ELECTRIC_BLUE.png";
 import ifBW from "@/assets/LogoTSPSmall-B&W-320x320.png";
 import ifGreen from "@/assets/IF_GREEN.png";
 import ifYellow from "@/assets/IF_YELLOW.png";
+import ifTeal from "@/assets/IF_TEAL.png";
 
 export interface StaffMember {
   name: string;
@@ -31,6 +32,7 @@ export const STAFF: StaffSection[] = [
     members: [
       { name: "aBtw",     position: ["Lead Mentorships & Ranks"], discordId: "238129189234933761" },
       { name: "Ethamiel", position: ["Lead Coordinator", "Lead Events", "Lead Recruiting", "Expert Yapper"], discordId: "1266898806985986108" },
+      { name: "LD Blowie", position: ["Mentorships & Ranks", "Tickets & Support"], discordId: "185151555480190976" },
     ],
   },
   {
@@ -41,13 +43,21 @@ export const STAFF: StaffSection[] = [
       { name: "PvM Items",    position: ["General Moderator"], discordId: "257307256016732161" },
       { name: "Gfe zanothe",  position: ["Mentorships & Ranks"], discordId: "219775913083011072" },
       { name: "Iron Pyke",    position: ["Mentorships & Ranks"], discordId: "1173045051862036520" },
-      { name: "LD Blowie",       position: ["Mentorships & Ranks", "Tickets & Support"], discordId: "185151555480190976" },
       { name: "Major Mahi",   position: ["Tickets & Support"], discordId: "117672374362439684" },
       { name: "Turbobungus",  position: ["Events"], discordId: "526978897586159627" },
       { name: "Ugly Dipshit",  position: ["Recruiting", "Coordinator", "Social Media"], discordId: "126047413113716736" },
       { name: "Ponderrr",  position: ["Recruiting", "Tickets & Support"], discordId: "1221565409359040604" },
       { name: "MadMike887",  position: ["Recruiting"], discordId: "275911716192124929" },
       { name: "Very Niceuuu",  position: ["Lead Community Activities", "Events"], discordId: "294951214314029056" },
+    ],
+  },
+  {
+    title: "Tickets & Support",
+    icon: ifTeal,
+    members: [
+      { name: "SplinterTwin", position: [], discordId: "115918199618404353" },
+      { name: "Akili", position: [], discordId: "153327527547502592" },
+      { name: "Dawnblush", position: [], discordId: "270389443540680705" },
     ],
   },
   {
