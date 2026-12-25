@@ -1,9 +1,7 @@
-import { createRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft } from "lucide-react";
+import { createRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { rootRoute } from "../__root";
-import { Button } from "@/components/ui/button";
-import { PageHead } from "@/components/layout/PageHead";
+import { FrenzyFrame } from "@/components/frenzy/pages/FrenzyFrame";
 import { DraftClockBar } from "@/components/frenzy/draft/DraftClockBar";
 import { DraftPool } from "@/components/frenzy/draft/DraftPool";
 import { DraftSpotlight } from "@/components/frenzy/draft/DraftSpotlight";
@@ -52,34 +50,30 @@ function FrenzyDraftPage(): React.ReactElement {
 
   const mode = view?.mode === "top_picks" ? "Top Picks" : "Full draft";
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6">
-      <Button asChild variant="ghost" size="sm" className="-ml-2">
-        <Link to="/activities/frenzy">
-          <ChevronLeft className="mr-1 h-4 w-4" />
-          PVM Frenzy
-        </Link>
-      </Button>
-      <PageHead title={event?.name ?? "PVM Frenzy"}>
-        <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-          PVM Frenzy draft{view ? ` · ${mode}` : ""}
-          {view?.state === "picking" && <span className="ml-3 font-semibold normal-case text-mk-green">● Live</span>}
-        </p>
-      </PageHead>
-      {isLoading && <p className="text-sm text-muted-foreground">Loading the draft...</p>}
-      {!isLoading && !view && <p className="text-sm text-muted-foreground">This event has no draft.</p>}
-      {view && (
-        <DraftBody
-          view={view}
-          label={pickLabel(view, user?.discord_user_id, isStaff)}
-          yours={isOnTheClock(view, user?.discord_user_id)}
-          fresh={fresh}
-          isStaff={isStaff}
-          viewer={user ? { zone: browserTimeZone(), at: new Date() } : null}
-          busy={pick.isPending}
-          onPick={(signupId) => pick.mutate({ signupId, pick: view.next_pick }, { onError: toastError })}
-        />
-      )}
-    </div>
+    <FrenzyFrame>
+      <div className="fz-plain is-draft">
+        <div className="w-full space-y-6">
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+            PVM Frenzy draft{view ? ` · ${mode}` : ""}
+            {view?.state === "picking" && <span className="ml-3 font-semibold normal-case text-mk-green">● Live</span>}
+          </p>
+          {isLoading && <p className="text-sm text-muted-foreground">Loading the draft...</p>}
+          {event && !isLoading && !view && <p className="text-sm text-muted-foreground">This event has no draft.</p>}
+          {view && (
+            <DraftBody
+              view={view}
+              label={pickLabel(view, user?.discord_user_id, isStaff)}
+              yours={isOnTheClock(view, user?.discord_user_id)}
+              fresh={fresh}
+              isStaff={isStaff}
+              viewer={user ? { zone: browserTimeZone(), at: new Date() } : null}
+              busy={pick.isPending}
+              onPick={(signupId) => pick.mutate({ signupId, pick: view.next_pick }, { onError: toastError })}
+            />
+          )}
+        </div>
+      </div>
+    </FrenzyFrame>
   );
 }
 

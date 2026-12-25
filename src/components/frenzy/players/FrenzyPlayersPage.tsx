@@ -13,8 +13,8 @@ const SORTS: { value: PlayerSort; label: string }[] = [
   { value: "name", label: "Name" },
 ];
 
-/** The players of the running frenzy event as H1 cards, with up to four to compare. */
-export function FrenzyPlayersPage(): React.ReactElement {
+/** The players of the running frenzy event as cards, with up to four to compare. Nothing without an event, which the frame reports. */
+export function FrenzyPlayersPage(): React.ReactElement | null {
   const { data, isLoading, error } = usePlayerCards();
   const views = useMemo(() => (data ? viewsOf(data) : []), [data]);
   const [team, setTeam] = useState("all");
@@ -35,23 +35,13 @@ export function FrenzyPlayersPage(): React.ReactElement {
   };
 
   if (isLoading) return <p className="text-sm text-muted-foreground">Loading players...</p>;
-  if (error instanceof ApiRequestError && error.status === 404) {
-    return <p className="text-sm text-muted-foreground">No active event right now.</p>;
-  }
+  if (error instanceof ApiRequestError && error.status === 404) return null;
   if (error || !data) return <p className="text-sm text-destructive">The players did not load.</p>;
   const teams = [{ value: "all", label: "All" }, ...data.teams.map((t) => ({ value: t.slug, label: t.name }))];
 
   return (
     <>
-      <div className="rounded-xl border bg-card p-6">
-        <div className="space-y-1">
-          <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium">PVM Frenzy</p>
-          <h1 className="font-rs-bold text-4xl text-mark">Players</h1>
-          <p className="text-sm text-muted-foreground">
-            {data.event_name} · {views.length} players · {data.teams.length} teams
-          </p>
-        </div>
-      </div>
+      <p className="text-sm text-muted-foreground">{views.length} players · {data.teams.length} teams</p>
       <CommunityVotes views={views} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <FrenzyFilterLine label="Team" options={teams} value={team} onChange={setTeam} />

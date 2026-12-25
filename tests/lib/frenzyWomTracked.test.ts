@@ -1,5 +1,4 @@
 import { expect, test } from "bun:test";
-import { milestoneColumns } from "@/components/frenzy/FrenzyTeamSections";
 import { isWomTracked, womTrackedNames } from "@/lib/frenzyWomTracked";
 
 const TRACKED = womTrackedNames(["Vorkath", "Calvar'ion", "Callisto", "Artio"], ["Clue Scrolls (Hard)", "Wintertodt"]);
@@ -17,12 +16,4 @@ test.each([
   ["Barbarian Assault", false],
 ])("isWomTracked %s is %s", (name, tracked) => {
   expect(isWomTracked(name, TRACKED)).toBe(tracked);
-});
-
-test.each([
-  [1, ""],
-  [2, "sm:grid-cols-2"],
-  [3, "sm:grid-cols-2 xl:grid-cols-3"],
-])("milestoneColumns for %i groups", (groups, columns) => {
-  expect(milestoneColumns(groups)).toBe(columns);
 });

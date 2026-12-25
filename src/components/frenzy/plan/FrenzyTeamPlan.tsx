@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { entryKey, flagNames, planChoices } from "@/lib/frenzyTeamPlan";
 import type { FrenzyBoard } from "@/types/frenzy";
-import { sectionId } from "../FrenzyTeamRail";
 import { FrenzyPlanImage } from "./FrenzyPlanImage";
 import { FrenzyPriorityTable } from "./FrenzyPriorityTable";
 import { useTeamPlanState } from "./FrenzyTeamPlanContext";
@@ -20,14 +19,14 @@ export function FrenzyTeamPlan({ board }: { board: FrenzyBoard }): React.ReactEl
   const needs = [...state.flags.values()];
 
   return (
-    <section id={sectionId("Plan")} className="scroll-mt-4 space-y-3">
+    <section className="space-y-3">
       <h2 className="font-rs-bold text-2xl text-primary">Plan</h2>
       <div className="grid gap-5 xl:grid-cols-2">
-        <div id={sectionId("Priorities")} className="scroll-mt-4 rounded-xl border bg-card p-5 space-y-3">
+        <div className="rounded-xl border bg-card p-5 space-y-3">
           <h3 className="font-rs-bold text-xl">Priorities</h3>
           <FrenzyPriorityTable eventId={state.eventId} plan={state.plan} choices={choices} />
         </div>
-        <div id={sectionId("Needs")} className="scroll-mt-4 rounded-xl border bg-card p-5 space-y-3">
+        <div className="rounded-xl border bg-card p-5 space-y-3">
           <h3 className="font-rs-bold text-xl">Needs</h3>
           {needs.length === 0 ? (
             <p className="text-sm text-muted-foreground">No member needs a source yet.</p>

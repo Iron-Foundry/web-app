@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FrenzyCardImage } from "../FrenzySourceCard";
+import { FrenzyCardImage } from "../FrenzyCardImage";
 import { CardImagePicker } from "./CardImagePicker";
 import { CardNameField } from "./CardNameField";
 import { FrenzyItemRow } from "./FrenzyItemRow";

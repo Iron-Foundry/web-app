@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { AttachmentUploader } from "@/components/feedback/AttachmentUploader";
-import type { FeedbackAttachment } from "@/components/feedback/FeedbackCard";
+import type { FeedbackAttachment } from "@/components/feedback/feedbackTypes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

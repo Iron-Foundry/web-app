@@ -7,7 +7,7 @@ const LABELS: [keyof Stats, string][] = [
   ["manual_accepted", "Manual Submissions Accepted"],
 ];
 
-/** The event's submission counts, a strip at the foot of the standings card. */
+/** The event's submission counts, in a strip. */
 export function FrenzySubmissionStats({ stats }: { stats: Stats }): React.ReactElement {
   return (
     <div className="border-t px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-3">

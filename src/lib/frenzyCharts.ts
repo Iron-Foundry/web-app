@@ -1,4 +1,4 @@
-import type { FrenzyEventHistoryTeam, FrenzyHistoryPoint } from "@/types/frenzy";
+import type { FrenzyHistoryPoint } from "@/types/frenzy";
 import type { FrenzySubmissionType } from "@/types/frenzySubmission";
 
 export type TimeRange = "all" | "30d" | "7d" | "24h";
@@ -17,30 +17,6 @@ export function rangeCutoff(range: TimeRange, now: Date = new Date()): string | 
   if (range === "24h") cutoff.setHours(cutoff.getHours() - 24);
   else cutoff.setDate(cutoff.getDate() - (range === "7d" ? 7 : 30));
   return cutoff.toISOString();
-}
-
-export function filterByTimeRange(
-  teams: FrenzyEventHistoryTeam[],
-  range: TimeRange,
-  now: Date = new Date(),
-): FrenzyEventHistoryTeam[] {
-  const iso = rangeCutoff(range, now);
-  if (!iso) return teams;
-  return teams.map((t) => ({ ...t, series: t.series.filter((p) => p.timestamp >= iso) }));
-}
-
-export function buildDailyData(teams: FrenzyEventHistoryTeam[]): Record<string, string | number>[] {
-  const day = (ts: string): string => new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  const dates = Array.from(new Set(teams.flatMap((t) => t.series.map((p) => day(p.timestamp)))));
-  return dates.map((date) => {
-    const row: Record<string, string | number> = { date };
-    for (const team of teams) {
-      const points = team.series.filter((p) => day(p.timestamp) === date);
-      const gained = points.reduce((acc, p, i, arr) => acc + (p.total_points - (i === 0 ? 0 : (arr[i - 1]?.total_points ?? 0))), 0);
-      row[team.name] = Math.floor(gained);
-    }
-    return row;
-  });
 }
 
 function withDeltas(raw: FrenzyHistoryPoint[]): (FrenzyHistoryPoint & { delta: number })[] {
@@ -82,11 +58,6 @@ export function playerPointRows(series: FrenzyHistoryPoint[]): PlayerPointRows {
   });
   const players = Object.keys(totals).sort((a, b) => (totals[b] ?? 0) - (totals[a] ?? 0));
   return { players, rows };
-}
-
-/** A distinct colour for the player at `index`, spread round the hue wheel by the golden angle. */
-export function playerColor(index: number): string {
-  return `hsl(${Math.round((index * 137.5) % 360)},65%,58%)`;
 }
 
 /** Each player's summed gains over the submissions of `type`, for all players or one. */
