@@ -40,11 +40,9 @@ describe("buildCsp", () => {
     expect(csp).toContain("style-src 'self' 'unsafe-inline'");
   });
 
-  test("permits the three iframe embed origins", () => {
+  test("permits the two iframe embed origins", () => {
     const csp = buildCsp("https://api.ironfoundry.cc", NONCE);
-    expect(csp).toContain(
-      "frame-src https://www.youtube-nocookie.com https://teamup.com https://osrsclans.cc",
-    );
+    expect(csp).toContain("frame-src https://www.youtube-nocookie.com https://osrsclans.cc;");
   });
 
   test("allows the OSRSClans models and their embedded images", () => {
