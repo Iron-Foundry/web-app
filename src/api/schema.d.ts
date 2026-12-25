@@ -520,6 +520,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clan/goals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clan Goals
+         * @description Return all linked accounts by name, each with its goals of all years. Public.
+         *
+         *     An account without goals has an empty list. The numbers that Wise Old Man
+         *     tracks come from the newest snapshot, and a past year keeps its last numbers.
+         */
+        get: operations["clan_goals_clan_goals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clan/leaderboards": {
         parameters: {
             query?: never;
@@ -4661,6 +4684,8 @@ export interface paths {
         /**
          * Staff Tickets
          * @description Return tickets visible to the caller based on their rank.
+         *
+         *     `search` matches the ticket number, type, creator and transcript text.
          */
         get: operations["staff_tickets_staff_tickets_get"];
         put?: never;
@@ -6001,6 +6026,13 @@ export interface components {
              */
             type: "channel_toc";
         };
+        /** ClanGoalsPage */
+        ClanGoalsPage: {
+            /** Players */
+            players: components["schemas"]["PlayerGoals"][];
+            /** Total */
+            total: number;
+        };
         /**
          * ClanStatsOut
          * @description What the clan listened to over a window, and how it splits by source.
@@ -6747,12 +6779,37 @@ export interface components {
              */
             team_size: number;
         };
+        /**
+         * GoalOut
+         * @description One goal as the public lists show it.
+         */
+        GoalOut: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "osrs" | "clan" | "custom";
+            /** Checked */
+            checked?: boolean | null;
+            /** Current */
+            current: number;
+            /** Id */
+            id: string;
+            /** Target */
+            target: number;
+            /** Title */
+            title: string;
+            /** Type */
+            type?: ("progress" | "checkbox") | null;
+            /** Unit */
+            unit: string;
+            /** Year */
+            year: number;
+        };
         /** GoalsSaveRequest */
         GoalsSaveRequest: {
             /** Goals */
-            goals: {
-                [key: string]: unknown;
-            }[];
+            goals: components["schemas"]["StoredGoal"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -7536,6 +7593,19 @@ export interface components {
              */
             price: number | null;
         };
+        /** PlayerGoals */
+        PlayerGoals: {
+            /** Clan Rank */
+            clan_rank: string | null;
+            /** Discord Rank */
+            discord_rank: string | null;
+            /** Goals */
+            goals: components["schemas"]["GoalOut"][];
+            /** Rsn */
+            rsn: string;
+            /** Updated At */
+            updated_at: string | null;
+        };
         /** PlayerProfileSchema */
         PlayerProfileSchema: {
             /** Accounts */
@@ -8060,6 +8130,8 @@ export interface components {
              */
             type: "snakes_ladders";
         };
+        /** @enum {string} */
+        SnapshotKind: "skill_xp" | "boss_kc" | "activity";
         /**
          * SourceFlagOut
          * @description A member's flag on a source they need items from.
@@ -8155,6 +8227,36 @@ export interface components {
             ehp: number;
             /** Points */
             points: number;
+        };
+        /**
+         * StoredGoal
+         * @description One goal as the member saves it, with the WOM metric that moves it.
+         */
+        StoredGoal: {
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "osrs" | "clan" | "custom";
+            /** Checked */
+            checked?: boolean | null;
+            /** Current */
+            current: number;
+            /** Id */
+            id: string;
+            /** Target */
+            target: number;
+            /** Title */
+            title: string;
+            /** Type */
+            type?: ("progress" | "checkbox") | null;
+            /** Unit */
+            unit: string;
+            /** Wmmetric */
+            wmMetric?: string | null;
+            wmMetricType?: components["schemas"]["SnapshotKind"] | null;
+            /** Year */
+            year: number;
         };
         /**
          * SubCandidate
@@ -10070,6 +10172,38 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clan_goals_clan_goals_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanGoalsPage"];
                 };
             };
             /** @description Validation Error */
@@ -19560,6 +19694,7 @@ export interface operations {
                 limit?: number;
                 skip?: number;
                 status?: ("open" | "closed") | null;
+                search?: string | null;
             };
             header?: never;
             path?: never;

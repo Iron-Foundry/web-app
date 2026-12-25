@@ -1,51 +1,61 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Target } from "lucide-react";
-import { rootRoute } from "./__root";
+import type { GoalList } from "@/api/goals";
 import { membersApi } from "@/api/members";
+import { YearSlider } from "@/components/goals/GoalControls";
+import { yearSearch } from "@/components/goals/goalLists";
+import { GoalLines } from "@/components/goals/GoalLines";
+import { GoalsPage, GoalsTitle, shownYear, useClanGoals } from "@/components/goals/GoalsPage";
+import { PlayerFigure, Tally } from "@/components/goals/PlayerReader";
+import { AreaNote } from "@/components/members/AreaHead";
 import { queryKeys } from "@/lib/queryKeys";
-import { GoalRow } from "@/components/profile/GoalRow";
-import { PageHead } from "@/components/layout/PageHead";
-import type { Goal } from "@/types/goals";
+import { rootRoute } from "./__root";
 
 export const goalsRsnRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/goals/$token",
-  component: GoalsPage,
+  validateSearch: yearSearch,
+  component: PlayerGoalsPage,
 });
 
-const noop = (): void => {};
+/** A share token. A name is at most 12 characters, so it never has this shape. */
+const SHARE_TOKEN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-function GoalsPage(): React.JSX.Element {
-  const { token } = goalsRsnRoute.useParams();
-  const year = new Date().getFullYear();
-  const { data, isLoading, isError } = useQuery({
+/** The goals of one player, by their name or by the token of a shared link. */
+function usePlayerGoals(token: string): { list: GoalList | undefined; isLoading: boolean } {
+  const isShared = SHARE_TOKEN.test(token);
+  const { lists, hasFailed } = useClanGoals();
+  const { data: shared, isLoading } = useQuery({
     queryKey: queryKeys.members.goalsByToken(token),
     queryFn: () => membersApi.getGoalsByToken(token),
+    enabled: isShared,
     staleTime: 1000 * 60 * 5,
     retry: false,
   });
+  const name = (isShared ? shared?.rsn : token)?.toLowerCase();
+  const listed = lists?.find(({ rsn }) => rsn.toLowerCase() === name);
+  const list = listed ?? (shared && { ...shared, clan_rank: null, discord_rank: null });
+  return { list, isLoading: isLoading || (!lists && !hasFailed) };
+}
 
-  const goals = (data?.goals ?? []).filter((g: Goal) => g.year === year);
-
+function PlayerGoalsPage(): React.ReactElement {
+  const { token } = goalsRsnRoute.useParams();
+  const { year: asked } = goalsRsnRoute.useSearch();
+  const navigate = useNavigate();
+  const { lists } = useClanGoals();
+  const { list, isLoading } = usePlayerGoals(token);
+  const { year, years } = shownYear(asked, lists ?? (list ? [list] : []));
+  const own = list && { ...list, goals: list.goals.filter((goal) => goal.year === year) };
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8 py-6">
-      <p className="rounded-lg border border-mk-yellow/35 bg-mk-yellow/10 px-4 py-2.5 text-sm">
-        Work in progress - goal tracking is still being developed.
-      </p>
-      <PageHead title={data?.rsn ?? "Goals"}>
-        <p className="flex items-center gap-1.5 text-muted-foreground"><Target className="h-4 w-4 text-primary" />{year} Goals</p>
-      </PageHead>
-      {isLoading && <p className="text-sm text-muted-foreground">Loading...</p>}
-      {isError && <p className="text-sm text-muted-foreground">Goals not found.</p>}
-      {!isLoading && !isError && goals.length === 0 && (
-        <p className="text-sm italic text-muted-foreground">No goals shared for {year}.</p>
+    <GoalsPage>
+      <p className="ar-back"><Link to="/goals" search={{ year }}>Clan Goals</Link></p>
+      {isLoading || !own ? <AreaNote>{isLoading ? "Loading..." : "Goals not found."}</AreaNote> : (
+        <>
+          <header className="cg-player is-page"><div><GoalsTitle>{own.rsn}</GoalsTitle><p className="mb-role">{year} Goals {own.goals.length > 0 && <Tally list={own} />}</p></div><PlayerFigure list={own} /></header>
+          <div className="cg-controls"><YearSlider years={years} year={year} onYear={(next) => void navigate({ to: "/goals/$token", params: { token }, search: { year: next }, replace: true })} /></div>
+          {own.goals.length ? <GoalLines goals={own.goals} /> : <AreaNote>No goals for {year}.</AreaNote>}
+        </>
       )}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        {goals.map((goal: Goal) => (
-          <GoalRow key={goal.id} goal={goal} readonly onEdit={noop} onDelete={noop} onProgressUpdate={noop} onToggleCheck={noop} />
-        ))}
-      </div>
-    </div>
+    </GoalsPage>
   );
 }

@@ -15,6 +15,7 @@ export function applySnapshot(goals: Goal[], snapshot: SnapshotMetrics): Goal[] 
       : g.wmMetricType === "boss_kc"
         ? snapshot.bosses[g.wmMetric]
         : snapshot.activities[g.wmMetric];
-    return raw != null ? { ...g, current: Math.round(raw) } : g;
+    /* WOM answers -1 for an unranked metric. */
+    return raw != null ? { ...g, current: Math.max(0, Math.round(raw)) } : g;
   });
 }
