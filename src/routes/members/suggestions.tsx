@@ -1,7 +1,7 @@
 import { createRoute } from "@tanstack/react-router";
 import { membersLayoutRoute } from "./_layout";
 import { registerPage } from "@/lib/permissions";
-import { MemberFeedbackList } from "@/components/feedback/MemberFeedbackList";
+import { Posts } from "@/components/members/Posts";
 
 registerPage({
   id: "members.suggestions",
@@ -12,5 +12,5 @@ registerPage({
 export const membersSuggestionsRoute = createRoute({
   getParentRoute: () => membersLayoutRoute,
   path: "/suggestions",
-  component: () => <MemberFeedbackList type="suggestion" />,
+  component: () => <Posts key="suggestion" type="suggestion" />,
 });

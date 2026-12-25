@@ -1,4 +1,4 @@
-import type { FeedbackItem } from "@/components/feedback/FeedbackCard";
+import type { FeedbackItem } from "@/components/feedback/feedbackTypes";
 import type { FeedbackType } from "@/lib/feedbackDraft";
 
 export const ARCHIVED_STATUSES: Record<FeedbackType, Set<string>> = {

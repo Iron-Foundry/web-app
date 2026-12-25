@@ -4,7 +4,7 @@ import { X, ImagePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { API_URL, getAuthHeaders } from "@/context/AuthContext";
 import { assetThumbnailUrl } from "@/lib/assetUrl";
-import type { FeedbackAttachment } from "./FeedbackCard";
+import type { FeedbackAttachment } from "./feedbackTypes";
 
 interface AttachmentUploaderProps {
   attachments: FeedbackAttachment[];

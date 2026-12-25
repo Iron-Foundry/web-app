@@ -4,7 +4,7 @@ import { useActiveTileraceEvent } from "@/hooks/useTilerace";
 import { useActiveEvent } from "@/hooks/useFrenzy";
 import type { TileRacePublicEvent } from "@/types/tilerace";
 import type { FrenzyActiveEvent } from "@/types/frenzy";
-import { timeLeft } from "@/components/members/DashboardCompetitions";
+import { timeLeft } from "@/lib/timeLeft";
 
 type Phase = "signups" | "running";
 

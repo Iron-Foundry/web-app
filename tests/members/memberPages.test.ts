@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { dashboardFacts, profileFacts } from "@/components/members/memberFacts";
 import { answerText, missingRequired, submitErrorText, type Field } from "@/components/members/surveys/surveyTypes";
-import { timeLeft } from "@/components/members/DashboardCompetitions";
-import { templateAction } from "@/components/members/surveys/TemplateList";
+import { memberFigures, memberStage } from "@/components/members/memberStage";
+import { templateGroup } from "@/components/members/surveys/Templates";
 import { rowSectionFor } from "@/lib/navigation";
-import { countdownText } from "@/components/competitions/CompetitionHeader";
+import { countdownText, timeLeft } from "@/lib/timeLeft";
 import type { MeStats } from "@/types/members";
 
 const stats = { collection_log_slots: 0, collection_log_slots_max: 0, total_loot_value: 0, rank_tier: null } as unknown as MeStats;
@@ -57,11 +57,27 @@ test.each([
 });
 
 test.each([
-  [{ is_open: true, user_submitted: true }, "View submission"],
-  [{ is_open: true, user_submitted: false }, "Fill out"],
-  [{ is_open: false, user_submitted: false }, "View"],
-] as const)("templateAction(%p)", (entry, action) => {
-  expect(templateAction(entry)).toBe(action);
+  [{ is_open: true, user_submitted: true }, "submitted"],
+  [{ is_open: false, user_submitted: true }, "submitted"],
+  [{ is_open: true, user_submitted: false }, "open"],
+  [{ is_open: false, user_submitted: false }, "closed"],
+] as const)("templateGroup(%p)", (entry, group) => {
+  expect(templateGroup(entry)).toBe(group);
+});
+
+describe("memberStage", () => {
+  const gear = { sapphire: "sapphire.glb", ruby: "ruby.glb", onyx: "onyx.glb" };
+  const account = (rsn: string, is_primary = false) => ({ rsn, rank: "Rank 5", is_primary, points: null, boss_points: null, skill_points: null });
+  test("puts the main account in front", () => {
+    const plan = memberStage(memberFigures([account("main", true), account("alt")], "ruby", "Onyx"), gear);
+    expect([plan?.lead.url, plan?.others.map(({ url }) => url)]).toEqual(["onyx.glb", ["ruby.glb"]]);
+  });
+  test("shows at most three accounts", () => {
+    expect(memberStage(memberFigures(["a", "b", "c", "d"].map((rsn) => account(rsn)), null, null), gear)?.others).toHaveLength(2);
+  });
+  test("is empty without gear models", () => {
+    expect(memberStage([], {})).toBeNull();
+  });
 });
 
 test.each([

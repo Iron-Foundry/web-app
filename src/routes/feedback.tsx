@@ -1,17 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
 import { createRoute } from "@tanstack/react-router";
+import { Head } from "@/components/feedback/BoardHead";
+import { ReaderBoard } from "@/components/feedback/ReaderBoard";
+import { useBoard } from "@/components/feedback/useBoard";
+import { LavaPage } from "@/components/lava/LavaPage";
 import { rootRoute } from "./__root";
-import { API_URL, getAuthHeaders, useAuth } from "@/context/AuthContext";
-import { PageHead } from "@/components/layout/PageHead";
-import { UnderlineTabs } from "@/components/layout/UnderlineTabs";
-import { FeedbackCard, type FeedbackItem } from "@/components/feedback/FeedbackCard";
-import { FeedbackArchiveSection } from "@/components/feedback/FeedbackArchiveSection";
-import { SubmitFeedbackDialog } from "@/components/feedback/SubmitFeedbackDialog";
-import { EditFeedbackDialog } from "@/components/feedback/EditFeedbackDialog";
-import { ARCHIVED_STATUSES, sortActive } from "@/lib/feedbackBoard";
-import type { FeedbackType } from "@/lib/feedbackDraft";
-import { usePermissions } from "@/context/PermissionsContext";
-import { useEffectiveRoles } from "@/context/ViewAsContext";
 
 export const feedbackRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -19,131 +11,7 @@ export const feedbackRoute = createRoute({
   component: FeedbackBoardPage,
 });
 
-function FeedbackBoardPage() {
-  const { user } = useAuth();
-  const { hasPermission } = usePermissions();
-  const effectiveRoles = useEffectiveRoles(user?.effective_roles ?? []);
-  const canPin = hasPermission("staff.feedback", "edit", effectiveRoles);
-
-  const [tab, setTab] = useState<FeedbackType>("suggestion");
-  const [items, setItems] = useState<FeedbackItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [editing, setEditing] = useState<FeedbackItem | null>(null);
-
-  useEffect(() => {
-    setLoading(true);
-    const headers = user ? getAuthHeaders() : {};
-    fetch(`${API_URL}/feedback?type=${tab}`, { headers })
-      .then((r) => (r.ok ? (r.json() as Promise<FeedbackItem[]>) : Promise.reject()))
-      .then(setItems)
-      .catch(() => setItems([]))
-      .finally(() => setLoading(false));
-  }, [tab, user]);
-
-  function handleSubmitted(item: FeedbackItem) {
-    if (item.type === tab) {
-      setItems((prev) => [item, ...prev]);
-    }
-  }
-
-  function handleSaved(updated: FeedbackItem) {
-    setItems((prev) => prev.map((i) => (i.id === updated.id ? updated : i)));
-  }
-
-  function openEdit(id: number) {
-    setEditing(items.find((i) => i.id === id) ?? null);
-  }
-
-  function handleStatusChange(id: number, status: string) {
-    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, status } : i)));
-  }
-
-  async function handleHeart(id: number) {
-    if (!user) return;
-    const res = await fetch(`${API_URL}/feedback/${id}/react`, {
-      method: "POST",
-      headers: getAuthHeaders(),
-    });
-    if (res.ok) {
-      const data = await res.json() as { hearted: boolean; heart_count: number };
-      setItems((prev) =>
-        prev.map((i) =>
-          i.id === id ? { ...i, is_hearted: data.hearted, heart_count: data.heart_count } : i,
-        ),
-      );
-    }
-  }
-
-  const archived = ARCHIVED_STATUSES[tab];
-  const activeItems = useMemo(
-    () => sortActive(items.filter((i) => !archived.has(i.status))),
-    [items, archived],
-  );
-  const archivedItems = useMemo(
-    () => items.filter((i) => archived.has(i.status)),
-    [items, archived],
-  );
-
-  return (
-    <div className="mx-auto max-w-7xl w-full space-y-6 py-6">
-      <PageHead title="Feedback Board" lede={`Community suggestions and bug reports.${user ? "" : " Log in to submit or react."}`} />
-
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <UnderlineTabs
-          label="Feedback type"
-          tabs={[{ value: "suggestion", label: "Suggestions" }, { value: "bug", label: "Bug Reports" }]}
-          value={tab}
-          onChange={setTab}
-        />
-
-        <div className="flex items-center gap-2 pb-2">
-          {user && (
-            <SubmitFeedbackDialog type={tab} onSubmitted={handleSubmitted} />
-          )}
-          {!loading && (
-            <FeedbackArchiveSection
-              items={archivedItems}
-              label="Resolved"
-              onHeart={handleHeart}
-              onStatusChange={handleStatusChange}
-              canHeart={!!user}
-              canReply={!!user}
-              canPin={canPin}
-              canEditStatus={canPin}
-            />
-          )}
-        </div>
-      </div>
-
-      {loading && <p className="text-sm text-muted-foreground">Loading...</p>}
-
-      {!loading && activeItems.length === 0 && (
-        <p className="text-sm text-muted-foreground">
-          No {tab === "suggestion" ? "suggestions" : "bug reports"} yet.
-        </p>
-      )}
-
-      {!loading && activeItems.length > 0 && (
-        <div className="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-          {activeItems.map((item) => (
-            <FeedbackCard
-              key={item.id}
-              item={item}
-              onHeart={handleHeart}
-              onStatusChange={handleStatusChange}
-              onEdit={openEdit}
-              canHeart={!!user}
-              canReply={!!user}
-              canPin={canPin}
-              canEditStatus={canPin}
-            />
-          ))}
-        </div>
-      )}
-
-      {editing && (
-        <EditFeedbackDialog item={editing} onSaved={handleSaved} onClose={() => setEditing(null)} />
-      )}
-    </div>
-  );
+function FeedbackBoardPage(): React.ReactElement {
+  const board = useBoard();
+  return <LavaPage name="feedback"><ReaderBoard board={board} head={<Head board={board} />} /></LavaPage>;
 }

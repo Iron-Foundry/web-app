@@ -1,7 +1,7 @@
 import { createRoute } from "@tanstack/react-router";
 import { membersLayoutRoute } from "./_layout";
 import { registerPage } from "@/lib/permissions";
-import { TemplateList } from "@/components/members/surveys/TemplateList";
+import { Templates } from "@/components/members/surveys/Templates";
 
 registerPage({
   id: "members.surveys",
@@ -12,5 +12,5 @@ registerPage({
 export const membersSurveysRoute = createRoute({
   getParentRoute: () => membersLayoutRoute,
   path: "/surveys",
-  component: () => <TemplateList category="survey" />,
+  component: () => <Templates category="survey" />,
 });

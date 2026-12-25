@@ -1,0 +1,67 @@
+/* Tickets, Surveys, Applications, Suggestions, Bug Reports and Settings */
+.is-members .fb { max-width: none; margin: 0; padding: 0; }
+.ar { min-width: 0; }
+.ar button:not(:disabled) { cursor: pointer; }
+.ar-head { margin-bottom: 2.5rem; }
+.ar-head > div:first-child { min-width: 0; }
+.ar-head h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1; overflow-wrap: anywhere; }
+.ar-head h1 .lava-hot { display: inline-block; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.ar-back { margin-bottom: 0.75rem; }
+.ar-back a { color: var(--muted-foreground); transition: color 0.2s ease; }
+.ar-back a:hover { color: var(--primary); }
+.ar-mark { margin-right: 0.6rem; color: #ff9a2e; }
+.light .ar-mark { color: #b34700; }
+.ar-label { font-weight: 600; color: var(--foreground); }
+.ar-state { color: var(--muted-foreground); }
+.ar-state.is-open { color: #6fce7f; }
+.ar-state.is-submitted, .ar-state.is-archived { color: #7db4ff; }
+.light .ar-state.is-open { color: #1e7a34; }
+.light .ar-state.is-submitted, .light .ar-state.is-archived { color: #1f5fb8; }
+.ar .fb-meta > span:not(.ar-state) { color: var(--muted-foreground); }
+
+/* List and reader */
+.ar-lines { min-width: 0; }
+.ar-lines > li:first-child { border-top: 0; }
+
+/* The messages of a ticket */
+.ar-talk > li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.9rem; padding: 1rem 0; border-top: 1px solid var(--border); }
+.ar-talk > li[data-bot] { opacity: 0.7; }
+.ar-talk > li > img { width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.ar-talk p { line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ar-talk .fb-meta b { font-weight: 600; font-size: 1.05rem; color: var(--foreground); }
+.ar-talk a { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.5rem; color: var(--primary); }
+.ar-talk a img { max-width: 100%; max-height: 12rem; }
+.ar-talk a svg { width: 1rem; height: 1rem; }
+
+/* The form, with larger text and no round boxes */
+.ar-form { display: grid; gap: 1.75rem; }
+.ar-form .font-semibold { font-size: 1.1rem; color: var(--foreground); }
+.ar-form .text-sm { font-size: 1rem; }
+.ar-form p.rounded-lg { padding: 0; border: 0; background: none; font-size: 1.05rem; }
+.ar-form .rounded-xl { padding: 0; border: 0; background: none; }
+.ar-alone { display: grid; gap: 1.5rem; max-width: 44rem; }
+
+/* Settings */
+.ar-settings section { padding: 0; border: 0; border-radius: 0; background: none; }
+.ar-settings section > :first-child h2 { font-size: 1.85rem; line-height: 1.1; }
+.ar-settings .text-sm { font-size: 1rem; }
+.ar-settings .text-xs { font-size: 0.95rem; }
+.ar-settings .h-14.w-14.bg-muted { display: none; }
+.ar-settings > .ar-lines { display: none; }
+.ar-settings > div > div + div { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 63.99rem) {
+  .ar .fb-reader[data-detail] > .ar-lines { display: none; }
+  .ar .fb-reader[data-detail] > .fb-page { display: grid; gap: 1rem; }
+}
+@media (min-width: 64rem) {
+  .is-members .fb-reader { gap: 2.5rem; }
+  .ar-settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: 3rem; align-items: start; }
+  .ar-settings > .ar-lines { display: block; }
+  .ar-settings > div { padding: 2rem; border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 88%, transparent); }
+  .ar-settings > div > div, .ar-settings > div > div + div { margin: 0; padding: 0; border: 0; }
+  .ar-settings > div > div:not([data-open]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-back a { transition: none; }
+}

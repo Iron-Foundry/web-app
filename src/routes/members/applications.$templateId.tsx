@@ -1,14 +1,14 @@
 import { createRoute } from "@tanstack/react-router";
+import { Templates } from "@/components/members/surveys/Templates";
 import { membersLayoutRoute } from "./_layout";
-import { SurveyDetailPage } from "./survey-detail";
 
 export const applicationDetailRoute = createRoute({
   getParentRoute: () => membersLayoutRoute,
   path: "/applications/$templateId",
-  component: ApplicationDetailRouteComponent,
+  component: ApplicationDetailPage,
 });
 
-function ApplicationDetailRouteComponent() {
+function ApplicationDetailPage(): React.ReactElement {
   const { templateId } = applicationDetailRoute.useParams();
-  return <SurveyDetailPage category="application" templateId={templateId} />;
+  return <Templates category="application" templateId={templateId} />;
 }

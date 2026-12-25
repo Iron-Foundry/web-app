@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { API_URL, getAuthHeaders } from "@/context/AuthContext";
 import { draftBody, draftError, draftFromItem, type FeedbackType } from "@/lib/feedbackDraft";
-import type { FeedbackItem } from "./FeedbackCard";
+import type { FeedbackItem } from "./feedbackTypes";
 import { FeedbackFields } from "./FeedbackFields";
 
 interface Props {

@@ -1,4 +1,4 @@
-import type { FeedbackAttachment, FeedbackItem } from "@/components/feedback/FeedbackCard";
+import type { FeedbackAttachment, FeedbackItem } from "@/components/feedback/feedbackTypes";
 
 export type FeedbackType = "suggestion" | "bug";
 

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, ExternalLink, Trophy, X } from "lucide-react";
-import { timeLeft } from "@/components/members/DashboardCompetitions";
+import { timeLeft } from "@/lib/timeLeft";
 import type { Competition } from "@/types/competitions";
 
 function fmtMetric(m: string): string {

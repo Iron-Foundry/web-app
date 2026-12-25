@@ -1,0 +1,73 @@
+/* The Feedback Board, and the parts all list and reader pages share */
+.fb { padding-top: 2.5rem; }
+.fb button:not(:disabled) { cursor: pointer; }
+.fb-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: end; }
+.is-feedback .fb-head .home-title { font-size: clamp(3.25rem, 9vw, 6.5rem); }
+.is-feedback .fb-head .home-title i { animation: none; }
+.fb-head .info-lede { margin-top: 1rem; }
+.fb-figure { width: 7rem; height: 9rem; }
+.fb-figure canvas, .fb-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fb-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; margin: 2rem 0; border-bottom: 1px solid var(--border); }
+.fb-bar > [role="tablist"] { border-bottom: 0; }
+.fb-bar [role="tab"] { font-size: 1.15rem; }
+.fb-bar > button { margin-bottom: 0.6rem; }
+.fb-note { padding: 1rem 0; }
+
+/* The parts of a post */
+.fb-open { text-align: left; color: var(--foreground); transition: color 0.2s ease; }
+.fb-open:hover, .fb-open:focus-visible { color: var(--primary); }
+.fb-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center; font-size: 0.95rem; }
+.fb-by { color: var(--muted-foreground); }
+.fb-heart svg { width: 1.05rem; height: 1.05rem; }
+.fb-status { color: #ff9a2e; }
+.fb-status.is-needs-triage { color: #ffd447; }
+.fb-status.is-reviewing { color: #ff7d5c; }
+.fb-status.is-planned { color: #7db4ff; }
+.fb-status.is-implemented, .fb-status.is-patched { color: #6fce7f; }
+.fb-status.is-wont-add, .fb-status.is-wont-fix { color: var(--muted-foreground); }
+.light .fb-status { color: #b34700; }
+.light .fb-status.is-needs-triage { color: #8a6100; }
+.light .fb-status.is-reviewing { color: #b3341a; }
+.light .fb-status.is-planned { color: #1f5fb8; }
+.light .fb-status.is-implemented, .light .fb-status.is-patched { color: #1e7a34; }
+.light .fb-status.is-wont-add, .light .fb-status.is-wont-fix { color: var(--muted-foreground); }
+.fb-pick { width: auto; height: 2rem; padding: 0 0.6rem; font-size: 0.95rem; }
+.fb-heart { position: relative; z-index: 1; display: inline-flex; gap: 0.4rem; align-items: center; color: var(--muted-foreground); }
+.fb-heart b { font-weight: 600; }
+.fb-heart:not(:disabled):hover { color: #ff6d1a; }
+.fb-heart[aria-pressed="true"] { color: #ff5a3c; }
+.fb-heart[aria-pressed="true"] svg { fill: currentColor; }
+.fb-text { display: grid; gap: 1rem; font-size: 1.05rem; line-height: 1.65; }
+.fb-text p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb-text > div > b { display: block; margin-bottom: 0.25rem; font-weight: 600; color: var(--foreground); }
+.fb-whole { display: grid; gap: 1.25rem; min-width: 0; }
+.fb-dialog { max-height: 85vh; overflow-y: auto; }
+
+/* Resolved, and the lines of a short list */
+.fb-line { position: relative; display: grid; gap: 0.35rem; padding: 0.95rem 0; border-top: 1px solid var(--border); }
+.fb-line > .fb-open { font-size: 1.2rem; line-height: 1.25; }
+.fb-line > .fb-open::after { content: ""; position: absolute; inset: 0; }
+.fb-line[data-open] > .fb-open { color: var(--primary); }
+.fb-resolved { margin-top: 3.5rem; }
+.fb-resolved > header { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-bottom: 1rem; }
+.fb-resolved h2 { margin-right: auto; font-size: 1.75rem; color: var(--foreground); }
+.fb-resolved h2 span { color: var(--muted-foreground); }
+.fb-resolved input { width: 16rem; max-width: 100%; }
+.fb-resolved [role="tablist"] { gap: 1.25rem; border-bottom: 0; }
+.fb-resolved [role="tab"] { padding-bottom: 0.25rem; }
+
+/* List and reader */
+.fb-reader > div { min-width: 0; }
+.fb-page { display: none; }
+.fb-page > h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; color: var(--foreground); }
+
+@media (min-width: 40rem) {
+  .fb-figure { width: 11rem; height: 13rem; }
+}
+@media (min-width: 64rem) {
+  .fb-reader { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; align-items: start; }
+  .fb-page { display: grid; gap: 1rem; min-width: 0; padding: 2rem; background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--border); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-open { transition: none; }
+}

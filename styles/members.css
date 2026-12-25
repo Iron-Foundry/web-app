@@ -1,0 +1,93 @@
+/* The members area: its rail, Dashboard and Profile */
+.lava-inner.mb-shell { max-width: 92rem; padding-top: 2rem; }
+.mb-rail { display: none; }
+.mb { display: grid; gap: 3.5rem; min-width: 0; }
+.mb > *, .mb-pair > *, .mb-three > * { min-width: 0; }
+
+/* Head */
+.mb h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1; color: var(--foreground); overflow-wrap: anywhere; }
+.mb h1 .lava-hot { display: inline-block; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.mb-role { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.9rem; font-size: 1.15rem; }
+.mb-notice { max-width: 40rem; margin-top: 1rem; color: #ffd447; }
+.light .mb-notice { color: #8a6100; }
+.mb-facts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-top: 2rem; }
+.mb-facts dt, .mb-small dt { font-size: 0.95rem; color: var(--muted-foreground); }
+.mb-facts dd { font-size: 1.9rem; line-height: 1.1; color: var(--foreground); }
+.mb-facts small { margin-left: 0.5rem; font-family: var(--font-sans, sans-serif); font-size: 0.95rem; color: var(--muted-foreground); }
+
+/* Sections */
+.mb-section > header { display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; margin-bottom: 0.75rem; }
+.mb-section h2, .mb-goals [data-slot="card-title"] { font-size: 1.85rem; line-height: 1.1; color: var(--foreground); }
+.mb-section h3 { margin: 1.25rem 0 0.25rem; font-size: 0.95rem; color: var(--muted-foreground); }
+.mb-note { color: var(--muted-foreground); }
+.mb-more { width: 100%; padding: 0.9rem 0; border-top: 1px solid var(--border); text-align: left; color: var(--muted-foreground); cursor: pointer; transition: color 0.2s ease; }
+.mb-more:hover, .mb-link:hover, .mb-what a:hover { color: var(--primary); }
+.mb-link { color: var(--muted-foreground); }
+.mb-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.mb-feed > li, .mb-lines > li { display: flex; gap: 1rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--border); }
+.mb-lines > li { padding: 0.6rem 0; }
+.mb-feed > li:first-child, .mb-lines > li:first-child { border-top: 0; }
+.mb-feed > li > img, .mb-lines img, .mb-skills img { flex: none; width: 1.6rem; height: 1.6rem; object-fit: contain; }
+.mb-icon { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; }
+.mb-icon img { width: 2rem; height: 2rem; }
+.mb-what { flex: 1; min-width: 0; }
+.mb-what b { display: block; font-size: 1.1rem; font-weight: 600; line-height: 1.3; color: var(--foreground); overflow-wrap: anywhere; }
+.mb-what a:hover b { color: var(--primary); }
+.mb-what > span { display: flex; flex-wrap: wrap; gap: 0 0.9rem; font-size: 0.95rem; color: var(--muted-foreground); }
+.mb-what em { font-style: normal; }
+.mb-worth { flex: none; display: grid; justify-items: end; font-size: 0.95rem; color: var(--muted-foreground); }
+.mb-worth b { font-size: 1.2rem; font-weight: 400; }
+.mb-comp.is-ongoing { color: #6fce7f; }
+.mb-comp.is-upcoming { color: #7db4ff; }
+.light .mb-comp.is-ongoing { color: #1e7a34; }
+.light .mb-comp.is-upcoming { color: #1f5fb8; }
+.mb-lines > li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--foreground); }
+.mb-lines small { font-size: 0.95rem; color: var(--muted-foreground); }
+.mb-lines b { font-size: 1.2rem; font-weight: 400; color: var(--foreground); }
+.mb-small { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+.mb-small dd { font-size: 1.5rem; line-height: 1.15; color: var(--foreground); }
+.mb-total b { margin-left: 0.35rem; font-size: 1.5rem; font-weight: 400; color: #ff9a2e; }
+.light .mb-total b { color: #b34700; }
+.mb-skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0.75rem; }
+.mb-skills li { display: flex; gap: 0.7rem; align-items: center; padding: 0.55rem 0.25rem; border-top: 1px solid var(--border); }
+.mb-skills li:nth-child(-n+3) { border-top: 0; }
+.mb-skills b { font-size: 1.4rem; font-weight: 400; line-height: 1; color: var(--foreground); }
+.mb-skills [data-max] b { color: #ffb52e; }
+.light .mb-skills [data-max] b { color: #a65a00; }
+
+/* The goals card, with its boxes taken off */
+.mb-goals [data-slot="card"] { gap: 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.mb-goals :is([data-slot="card-header"], [data-slot="card-content"]) { padding-inline: 0; }
+.mb-goals [data-slot="card-content"] > .rounded-xl { padding: 1rem 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+.mb-goals [data-slot="card-content"] > .rounded-xl .text-sm { font-size: 1.1rem; }
+.mb-goals [data-slot="card-content"] > .rounded-xl .text-xs { font-size: 0.95rem; }
+.mb-goals [data-slot="badge"] { padding: 0; border: 0; background: none; font-size: 0.95rem; font-weight: 400; }
+.mb-goals .h-2.w-full { height: 0.65rem; border-radius: 0; }
+.mb-goals .h-2.w-full > .bg-primary { border-radius: 0; background: linear-gradient(to right, #a62c0b, #ec4d0e 45%, #ffb01f); }
+
+/* The lava pool, and the rows of sections */
+.is-pool > header { display: grid; gap: 1.5rem; align-items: center; }
+.mb-pool { position: relative; height: 17rem; }
+.mb-pool[hidden] { display: none; }
+.mb-pair, .mb-three { display: grid; gap: 3rem 4rem; }
+
+@media (min-width: 48rem) {
+  .mb-shell { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .mb-rail { position: sticky; top: 1.5rem; display: grid; }
+  .mb-rail p { margin-bottom: 0.75rem; font-size: 1.5rem; line-height: 1.1; color: var(--foreground); overflow-wrap: anywhere; }
+  .mb-rail a { padding: 0.5rem 0 0.5rem 1rem; border-left: 1px solid var(--border); font-size: 1.05rem; transition: color 0.2s ease; }
+  .mb-rail a:hover { color: var(--foreground); }
+  .mb-rail a.active { border-left: 3px solid #ff7a1c; padding-left: calc(1rem - 2px); color: var(--foreground); }
+  .mb-skills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mb-skills li:nth-child(4) { border-top: 0; }
+  .mb-pool { height: 21rem; }
+}
+@media (min-width: 72rem) {
+  .is-pool > header { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .mb-pool { height: 24rem; }
+  .mb-pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .mb-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mb-more, .mb-rail a { transition: none; }
+}
