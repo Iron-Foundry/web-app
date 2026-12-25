@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { Outlet, useParams } from "@tanstack/react-router";
+import { Outlet } from "@tanstack/react-router";
 import { useLayout } from "@/context/LayoutContext";
 import { ChevronLeft, Menu, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ContentSidebar, type ContentSidebarProps } from "./ContentSidebar";
 import { ContentSearchDialog } from "./ContentSearchDialog";
-import { findCategoryIdForSlug, type CategoryTree } from "@/lib/contentTree";
+import type { CategoryTree } from "@/lib/contentTree";
 import { cn } from "@/lib/utils";
 
 export type { CategoryTree, ContentEntry } from "@/lib/contentTree";
@@ -53,7 +53,7 @@ export function ContentLayout({ pageType, pageName, pageId, routeBase }: Content
   const { user } = useAuth();
   const { hasPermission } = usePermissions();
   const effectiveRoles = user?.effective_roles ?? [];
-  const { setHasSidebar, setHasNestedLayout } = useLayout();
+  const { setHasSidebar } = useLayout();
 
   const canCreate = hasPermission(pageId, "create", effectiveRoles);
   const canEdit = hasPermission(pageId, "edit", effectiveRoles);
@@ -67,18 +67,11 @@ export function ContentLayout({ pageType, pageName, pageId, routeBase }: Content
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(
     () => localStorage.getItem(SIDEBAR_STORAGE_KEY) !== "closed",
   );
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
-
-  const { slug } = useParams({ strict: false }) as { slug?: string };
 
   useEffect(() => {
     setHasSidebar(true);
-    setHasNestedLayout(true);
-    return () => {
-      setHasSidebar(false);
-      setHasNestedLayout(false);
-    };
-  }, [setHasSidebar, setHasNestedLayout]);
+    return () => setHasSidebar(false);
+  }, [setHasSidebar]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -87,12 +80,6 @@ export function ContentLayout({ pageType, pageName, pageId, routeBase }: Content
       .catch(() => {})
       .finally(() => setIsLoading(false));
   }, [pageType, refreshKey]);
-
-  useEffect(() => {
-    if (!slug) return;
-    const owner = findCategoryIdForSlug(categories, slug);
-    if (owner) setSelectedCategoryId(owner);
-  }, [slug, categories]);
 
   useEffect(() => {
     localStorage.setItem(SIDEBAR_STORAGE_KEY, sidebarOpen ? "open" : "closed");
@@ -123,8 +110,6 @@ export function ContentLayout({ pageType, pageName, pageId, routeBase }: Content
     canCreate,
     canEdit,
     canDelete,
-    selectedCategoryId,
-    onSelectCategory: setSelectedCategoryId,
     onOpenSearch: openSearch,
     onRefresh: refreshTree,
   };
@@ -140,8 +125,8 @@ export function ContentLayout({ pageType, pageName, pageId, routeBase }: Content
         <div className="relative hidden shrink-0 md:block">
           <aside
             className={cn(
-              "flex h-full flex-col overflow-hidden border-border bg-card transition-[width] duration-300 ease-in-out motion-reduce:transition-none",
-              sidebarOpen ? "w-80 border-r" : "w-0 border-r-0",
+              "flex h-full flex-col overflow-hidden transition-[width] duration-300 ease-in-out motion-reduce:transition-none",
+              sidebarOpen ? "w-80" : "w-0",
             )}
           >
             <div className="flex w-80 min-h-0 flex-1 flex-col">

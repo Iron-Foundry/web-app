@@ -58,8 +58,10 @@ export function flattenEntries(cats: CategoryTree[], trail: string[] = []): Flat
   return result;
 }
 
-export function findCategoryIdForSlug(cats: CategoryTree[], slug: string): string | null {
-  return flattenEntries(cats).find((f) => f.entry.slug === slug)?.categoryId ?? null;
+/** The folder at the top of the tree that holds the folder the caller looks for, at any depth. */
+export function topFolderOf(cats: CategoryTree[], holds: (cat: CategoryTree) => boolean): CategoryTree | undefined {
+  const reaches = (cat: CategoryTree): boolean => holds(cat) || cat.children.some(reaches);
+  return cats.find(reaches);
 }
 
 export function countEntries(cats: CategoryTree[]): number {

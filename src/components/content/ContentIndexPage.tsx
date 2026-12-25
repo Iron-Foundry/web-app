@@ -1,75 +1,45 @@
-import { Link } from "@tanstack/react-router";
-import { BookOpen, Search } from "lucide-react";
-import { useContentContext } from "./ContentLayout";
-import { ContentCategoryCard } from "./ContentCategoryCard";
+import { Search } from "lucide-react";
+import { Air } from "@/components/lava/Air";
 import { ContentTableSkeleton } from "@/components/skeletons/ContentTableSkeleton";
-import { PageHead } from "@/components/layout/PageHead";
-import { countEntries, recentlyUpdated, shortAge } from "@/lib/contentTree";
+import { countEntries, recentlyUpdated } from "@/lib/contentTree";
+import { useContentContext } from "./ContentLayout";
+import { Flow } from "./flow/Flow";
+import { drawPage } from "./flow/pageFlow";
+import { Guide, plural } from "./GuideParts";
+import { Navbox } from "./Navbox";
 
-interface ContentIndexPageProps {
-  description: string;
+function WikiHead({ description }: { description: string }): React.ReactElement {
+  const { categories, openSearch, pageName } = useContentContext();
+  const total = countEntries(categories);
+  return (
+    <header className="wiki-head">
+      <div>
+        <h1 className="font-rs-bold"><span className="lava-hot">{pageName}</span></h1>
+        <p>{description} {plural(total, "entry", "entries")} across {plural(categories.length, "category", "categories")}.</p>
+      </div>
+      {total > 0 && (
+        <button type="button" onClick={openSearch}>
+          <Search aria-hidden="true" />Search {plural(total, "guide", "guides")}...<kbd>Ctrl K</kbd>
+        </button>
+      )}
+    </header>
+  );
 }
 
-export function ContentIndexPage({ description }: ContentIndexPageProps) {
-  const { categories, isLoading, pageName, routeBase, openSearch } = useContentContext();
-
+/** The front page of a content section: the title, the latest changes and the navbox with all guides. */
+export function ContentIndexPage({ description }: { description: string }): React.ReactElement {
+  const { categories, isLoading } = useContentContext();
   if (isLoading) return <ContentTableSkeleton />;
-
-  const totalEntries = countEntries(categories);
   const recent = recentlyUpdated(categories, 4);
-
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-10">
-      <PageHead title={pageName} lede={description}>
-        {totalEntries > 0 && (
-          <div className="space-y-3 pt-2">
-            <button
-              type="button"
-              onClick={openSearch}
-              className="flex w-full max-w-md items-center gap-2.5 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Search className="h-4 w-4 shrink-0" />
-              Search {totalEntries} {totalEntries === 1 ? "guide" : "guides"}...
-              <kbd className="ml-auto rounded border border-border px-1.5 py-0.5 font-mono text-xs">Ctrl K</kbd>
-            </button>
-            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-              <BookOpen className="h-4 w-4 shrink-0" />
-              {totalEntries} {totalEntries === 1 ? "entry" : "entries"} across {categories.length} {categories.length === 1 ? "category" : "categories"}
-            </p>
-          </div>
-        )}
-      </PageHead>
-
-      {recent.length > 0 && (
-        <section className="space-y-4">
-          <h2 className="font-rs-bold text-3xl text-foreground">Recently updated</h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {recent.map(({ entry, trail }) => (
-              <Link
-                key={entry.id}
-                // @ts-expect-error -- routeBase is dynamic, TanStack Router cannot validate statically
-                to={`${routeBase}/$slug`}
-                params={{ slug: entry.slug }}
-                className="rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted"
-              >
-                <p className="truncate font-semibold leading-snug">{entry.title}</p>
-                <p className="mt-1 truncate text-sm text-muted-foreground">{trail.join(" / ")} - {shortAge(entry.updated_at)} ago</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {categories.length === 0 ? (
-        <p className="text-sm italic text-muted-foreground">No content yet.</p>
-      ) : (
-        <section className="space-y-4">
-          <h2 className="font-rs-bold text-3xl text-foreground">Browse by category</h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((cat) => <ContentCategoryCard key={cat.id} cat={cat} routeBase={routeBase} />)}
-          </div>
-        </section>
-      )}
+    <div className="wiki-page">
+      <Air />
+      <div className="wiki">
+        <Flow draw={drawPage} />
+        <WikiHead description={description} />
+        {recent.length > 0 && <p className="wiki-latest"><b>Recently updated</b>{recent.map(({ entry }) => <Guide key={entry.id} entry={entry} />)}</p>}
+        {categories.length ? <Navbox folders={categories} /> : <p className="wiki-none">No content yet.</p>}
+      </div>
     </div>
   );
 }

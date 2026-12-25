@@ -1,106 +1,80 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { History, Pencil, Trash2 } from "lucide-react";
-import { usePermissions } from "@/context/PermissionsContext";
 import { useAuth } from "@/context/AuthContext";
-import { Button } from "@/components/ui/button";
-import { MarkdownRenderer } from "./MarkdownRenderer";
+import { usePermissions } from "@/context/PermissionsContext";
+import { useContentEntry } from "@/hooks/useContentEntry";
+import { flattenEntries, topFolderOf } from "@/lib/contentTree";
+import { useContentContext } from "./ContentLayout";
 import { EntryEditPanel } from "./EntryEditPanel";
 import { EntryFooter } from "./EntryFooter";
-import { useContentContext } from "./ContentLayout";
+import { Flow } from "./flow/Flow";
+import { drawPage } from "./flow/pageFlow";
+import { MarkdownRenderer } from "./MarkdownRenderer";
+import { Navbox } from "./Navbox";
+import { extractHeadings, MobileToc, TableOfContents } from "./TableOfContents";
 import { VersionHistoryDialog } from "./VersionHistoryDialog";
-import { useContentEntry } from "@/hooks/useContentEntry";
-import { TableOfContents, MobileToc, extractHeadings } from "./TableOfContents";
 
 interface ContentEntryPageProps {
   slug: string;
   routeBase: string;
 }
 
-export function ContentEntryPage({ slug, routeBase }: ContentEntryPageProps) {
-  const { pageType, pageId, refreshTree } = useContentContext();
+/** One guide with its path, its contents, its editor and foot, and the navbox of the folder that holds it. */
+export function ContentEntryPage({ slug, routeBase }: ContentEntryPageProps): React.ReactElement {
+  const { categories, pageType, pageId, pageName, refreshTree } = useContentContext();
   const { user } = useAuth();
   const { hasPermission } = usePermissions();
-
-  const effectiveRoles = user?.effective_roles ?? [];
-  const canEdit = hasPermission(pageId, "edit", effectiveRoles);
-  const canDelete = hasPermission(pageId, "delete", effectiveRoles);
-
+  const roles = user?.effective_roles ?? [];
+  const canEdit = hasPermission(pageId, "edit", roles);
+  const canDelete = hasPermission(pageId, "delete", roles);
   const e = useContentEntry(slug, pageType, canEdit, routeBase, refreshTree);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const { entry, editMode, loading } = e;
+  const headings = useMemo(() => (entry?.body ? extractHeadings(entry.body) : []), [entry?.body]);
 
-  if (e.loading) return <p className="text-muted-foreground text-sm">Loading...</p>;
-  if (e.error || !e.entry) return <p className="text-destructive text-sm">{e.error ?? "Entry not found."}</p>;
+  if (loading) return <p className="text-sm text-muted-foreground">Loading...</p>;
+  if (e.error || !entry) return <p className="text-sm text-destructive">{e.error ?? "Entry not found."}</p>;
 
-  const entry = e.entry;
-  const headings = entry.body ? extractHeadings(entry.body) : [];
+  const hasToc = headings.length >= 2;
+  const trail = flattenEntries(categories).find((one) => one.entry.slug === slug)?.trail ?? [];
+  const top = topFolderOf(categories, (folder) => folder.entries.some((one) => one.slug === slug));
+
+  function startEdit(): void {
+    e.setEditTitle(entry!.title);
+    e.setEditSlug(entry!.slug);
+    e.setSlugEdited(false);
+    e.latestBodyRef.current = entry!.body;
+    e.setEditMode(true);
+  }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4 pb-4 border-b border-border">
-        <h1 className="font-rs-bold text-4xl leading-tight text-mark">{entry.title}</h1>
-        <div className="flex items-center gap-2 shrink-0">
-          {canEdit && !e.editMode && (
-            <>
-              <Button size="sm" variant="outline" onClick={() => setHistoryOpen(true)}>
-                <History className="h-3.5 w-3.5 mr-1.5" />
-                History
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => {
-                e.setEditTitle(entry.title);
-                e.setEditSlug(entry.slug);
-                e.setSlugEdited(false);
-                e.latestBodyRef.current = entry.body;
-                e.setEditMode(true);
-              }}>
-                <Pencil className="h-3.5 w-3.5 mr-1.5" />
-                Edit
-              </Button>
-            </>
-          )}
-          {canDelete && !e.editMode && (
-            <Button size="sm" variant="outline" onClick={e.handleDelete} className="text-destructive hover:text-destructive">
-              <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-              Delete
-            </Button>
-          )}
-        </div>
-      </div>
-
-      {e.saveError && <p className="text-xs text-destructive">{e.saveError}</p>}
-
-      {e.editMode ? (
-        <EntryEditPanel e={e} body={entry.body} />
-      ) : (
-        <div className="flex gap-8 items-start min-h-25">
-          <div className="flex-1 min-w-0 markdown-body">
-            {headings.length >= 2 && (
-              <div className="lg:hidden mb-5">
-                <MobileToc headings={headings} />
-              </div>
-            )}
-            {entry.body
-              ? <MarkdownRenderer body={entry.body} />
-              : <p className="text-muted-foreground text-sm italic">No content yet.</p>}
+    <article className="wiki wiki-article">
+      <Flow draw={drawPage} />
+      <nav aria-label="Breadcrumb" className="wiki-crumbs"><Link to={routeBase} className="wiki-link">{pageName}</Link>{trail.map((label) => <span key={label}>{label}</span>)}</nav>
+      <header className="wiki-head">
+        <h1 className="font-rs-bold"><span className="lava-hot">{entry.title}</span></h1>
+        {!editMode && (canEdit || canDelete) && (
+          <div className="wiki-actions">
+            {canEdit && <button type="button" onClick={() => setHistoryOpen(true)}><History aria-hidden="true" />History</button>}
+            {canEdit && <button type="button" onClick={startEdit}><Pencil aria-hidden="true" />Edit</button>}
+            {canDelete && <button type="button" onClick={e.handleDelete} className="is-delete"><Trash2 aria-hidden="true" />Delete</button>}
           </div>
-          {headings.length >= 2 && (
-            <aside className="hidden lg:block w-48 shrink-0 sticky top-20">
-              <TableOfContents headings={headings} />
-            </aside>
-          )}
+        )}
+      </header>
+      {e.saveError && <p className="text-xs text-destructive">{e.saveError}</p>}
+      {editMode ? <EntryEditPanel e={e} body={entry.body} /> : (
+        <div className={hasToc ? "wiki-read has-toc" : "wiki-read"}>
+          <div className="markdown-body">
+            {hasToc && <div className="wiki-phone-toc"><MobileToc headings={headings} /></div>}
+            {entry.body ? <MarkdownRenderer body={entry.body} /> : <p className="wiki-none">No content yet.</p>}
+          </div>
+          {hasToc && <aside className="wiki-toc"><TableOfContents headings={headings} /></aside>}
         </div>
       )}
-
-      {!e.editMode && <EntryFooter entry={entry} e={e} signedIn={!!user} />}
-
-      {e.entryId && (
-        <VersionHistoryDialog
-          open={historyOpen}
-          onOpenChange={setHistoryOpen}
-          pageType={pageType}
-          entryId={e.entryId}
-          onRestored={e.onRestored}
-        />
-      )}
-    </div>
+      {!editMode && <EntryFooter entry={entry} e={e} signedIn={!!user} />}
+      {!editMode && top && <Navbox folders={[top]} />}
+      {e.entryId && <VersionHistoryDialog open={historyOpen} onOpenChange={setHistoryOpen} pageType={pageType} entryId={e.entryId} onRestored={e.onRestored} />}
+    </article>
   );
 }
