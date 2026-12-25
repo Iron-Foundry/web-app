@@ -1,0 +1,117 @@
+/* The ground all lava pages share, then About, Rules, Staff and Login. Endless motion moves transform and opacity */
+.info { color: var(--mk-body); }
+.info .home-title { font-size: clamp(4.5rem, 12vw, 9rem); }
+/* The heat paints only inside the box of a letter, and the low line height ends that box over the tail of a g. */
+.info .home-title i { padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.is-rules .home-title i, .is-about .home-title i { animation: none; }
+
+/* The air: slow embers and a glow */
+.air { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.air-window { position: sticky; top: 0; height: 100vh; max-height: 100%; }
+.embers { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.embers i { position: absolute; bottom: -1rem; width: var(--size); height: var(--size); background: #ffa62e; opacity: 0; animation: ember-rise var(--long) linear var(--late) infinite; }
+.embers i:nth-child(3n) { background: #ff6d1a; }
+@keyframes ember-rise {
+  0% { opacity: 0; transform: none; }
+  12% { opacity: 0.9; }
+  60% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(var(--sway), -34rem); }
+}
+.photo-glow { position: absolute; inset: 45% 0 0; background: radial-gradient(60% 100% at 50% 100%, rgb(255 106 20 / 0.42), transparent); animation: glow-swell 9s ease-in-out infinite alternate; }
+@keyframes glow-swell { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* About */
+.info { --photo: clamp(20rem, 40vw, 46rem); }
+.photo { position: absolute; inset: 0 0 auto; height: var(--photo); overflow: clip; }
+.photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 46% 40%; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--background), color-mix(in srgb, var(--background) 60%, transparent) 14%, transparent 36%); }
+.photo-head { padding-top: calc(var(--photo) - 5.5rem); }
+.photo-head p { max-width: 58rem; margin-top: 1.5rem; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.65; color: var(--foreground); }
+.photo-texts { display: grid; gap: 3.5rem 4.5rem; margin-top: 4.5rem; font-size: 1.05rem; line-height: 1.7; }
+.photo-texts h2 { margin-bottom: 0.6rem; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.05; color: var(--foreground); }
+.photo-texts p + p { margin-top: 0.75rem; }
+.photo-texts b { font-weight: 600; color: var(--foreground); }
+.photo-texts section { display: grid; gap: 1.25rem 1.75rem; align-items: start; }
+.has-figures { --row: 10rem; }
+.models { display: flex; align-items: flex-end; gap: 1.25rem; min-width: 0; height: var(--row); }
+.models canvas { display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; height: 100%; }
+.models img { display: block; flex: none; width: auto; height: 42%; margin-bottom: calc(var(--row) * 0.07); object-fit: contain; }
+
+/* Rules */
+.rules { display: grid; gap: 2.5rem; padding-top: 3.5rem; }
+.rules header p { max-width: 26rem; margin-top: 1.5rem; font-size: 1.15rem; line-height: 1.7; }
+.rules li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1.5rem 0; }
+.rules li > b { position: relative; justify-self: end; font-size: 3.25rem; font-weight: 400; line-height: 0.8; }
+.rules li > p { position: relative; font-size: clamp(1.15rem, 1.75vw, 1.45rem); line-height: 1.5; color: var(--foreground); }
+.rules.is-beside li + li { border-top: 1px solid var(--border); }
+
+/* Staff */
+.info-head { position: relative; display: grid; gap: 1.25rem; padding: 3.5rem 0 3rem; }
+.info-lede { max-width: 42rem; font-size: 1.15rem; line-height: 1.7; }
+.staff-teams { display: grid; gap: 3.5rem; }
+.staff-wall { position: relative; display: grid; grid-template-columns: repeat(var(--row-phone), minmax(0, 1fr)); }
+.staff-open { grid-row: 1; grid-column: 1 / span var(--open-phone); position: relative; display: grid; align-content: center; justify-items: center; gap: 0.75rem; min-width: 0; min-height: 9rem; padding: 0.5rem; text-align: center; }
+.staff-wall.is-right .staff-open { grid-column: span var(--open-phone) / -1; }
+.staff-emblem { position: relative; display: block; width: 4rem; height: 4rem; }
+.staff-emblem img { width: 100%; height: 100%; object-fit: contain; }
+.staff-open h2 { position: relative; padding: 0.15rem 0.6rem; border-radius: 0.75rem; font-size: clamp(1rem, 2.4vw, 1.9rem); line-height: 1.05; color: var(--foreground); background: var(--background); }
+.staff-tile { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; background: #1d1311; }
+.staff-tile > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--glide); }
+.staff-letter { display: grid; place-items: center; height: 100%; padding-bottom: 2rem; font-size: 5rem; line-height: 1; }
+.staff-letter i { font-style: normal; }
+.staff-tile > div { position: absolute; inset: auto 0 0; padding: 3rem 0.6rem 0.5rem; background: linear-gradient(transparent, rgb(12 7 5 / 0.72) 45%, rgb(12 7 5 / 0.94)); }
+.staff-tile b { display: block; overflow-wrap: anywhere; font-size: 1.05rem; font-weight: 400; line-height: 1.1; color: #fff; transition: color 0.2s ease; }
+.staff-tile div span { display: block; font-size: 0.75rem; line-height: 1.35; color: #e6d3c6; }
+.staff-tile:hover > img { transform: scale(1.06); }
+.staff-tile:hover b { color: #ffb52e; }
+
+/* Login */
+.is-login .home-title { font-size: clamp(4.25rem, 9vw, 7rem); }
+.login-stage { display: grid; gap: 2rem; padding-top: 2.5rem; }
+.login-column { display: grid; gap: 2.25rem; align-content: center; min-width: 0; }
+.login-way { display: grid; gap: 0.75rem; justify-items: start; min-width: 0; }
+.login-way h2 { font-size: 1.75rem; line-height: 1.05; color: var(--foreground); }
+.login-way > p { max-width: 30rem; line-height: 1.6; }
+.login-discord { width: 100%; max-width: 30rem; height: 3.25rem; margin-top: 0.35rem; font-size: 1.1rem; }
+.login-way form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; align-items: end; width: 100%; max-width: 30rem; }
+.login-way label { display: grid; gap: 0.4rem; min-width: 0; }
+.login-way form > p { grid-column: 1 / -1; }
+.login-forge { position: relative; min-width: 0; height: 18rem; }
+.login-forge > img { display: block; height: 100%; margin-inline: auto; object-fit: contain; }
+/* The roots of the rock end at 10% of the frame. They fade out above that, so the scene has no edge on the glow of the page. */
+.is-close .login-forge > div { -webkit-mask-image: linear-gradient(to top, transparent 10%, #000 25%); mask-image: linear-gradient(to top, transparent 10%, #000 25%); }
+
+@media (min-width: 48rem) {
+  .info .home-title span { display: inline-block; margin-right: 0.25em; }
+  .info .home-title span:last-child { margin-right: 0; }
+  .photo-texts.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-texts.is-two .is-last { grid-column: 1 / -1; max-width: 58rem; }
+  .staff-wall { grid-template-columns: repeat(var(--row), minmax(0, 1fr)); }
+  .staff-open { grid-column: 1 / span var(--open); min-height: 0; }
+  .staff-wall.is-right .staff-open { grid-column: span var(--open) / -1; }
+  .staff-emblem { width: 6rem; height: 6rem; }
+  .staff-teams > section:nth-child(-n+2) b { font-size: 2rem; }
+  .staff-teams > section:nth-child(-n+2) .staff-tile div { padding: 4rem 1rem 0.9rem; }
+  .staff-teams > section:nth-child(-n+2) .staff-tile div span { font-size: 1rem; }
+  .staff-teams > section:nth-child(-n+2) .staff-emblem { width: 9rem; height: 9rem; }
+  .login-stage { min-height: 78vh; padding-top: 3rem; }
+  .has-forge { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2.5rem; align-items: center; }
+  .has-forge .login-forge { height: min(42rem, 74vh); }
+  .has-forge.is-close { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .is-close .login-forge { order: 1; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .has-forge.is-close .login-forge { height: 29rem; }
+  .has-forge .login-way form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 64rem) {
+  .has-figures { --row: 13rem; }
+  .rules.is-beside { grid-template-columns: 2fr 3fr; gap: 5rem; align-items: center; }
+  .rules.is-beside .home-title { font-size: clamp(4.5rem, 11vw, 8.5rem); }
+  .rules.is-beside .home-title span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-tile > img { transition: none; }
+  .photo-glow { animation: none; }
+  .embers { display: none; }
+}

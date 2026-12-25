@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { createRoute, useNavigate } from "@tanstack/react-router";
+import { LoginPage } from "@/components/login/LoginPage";
 import { rootRoute } from "./__root";
 
 export const authCallbackRoute = createRoute({
@@ -23,9 +24,5 @@ function AuthCallbackPage() {
     }
   }, []);
 
-  return (
-    <div className="flex min-h-[60vh] items-center justify-center">
-      <p className="text-muted-foreground">Logging in…</p>
-    </div>
-  );
+  return <LoginPage isReturning />;
 }

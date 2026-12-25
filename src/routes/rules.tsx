@@ -1,7 +1,8 @@
 import { createRoute } from "@tanstack/react-router";
-import { rootRoute } from "./__root";
-import { PageHead } from "@/components/layout/PageHead";
+import { HotTitle } from "@/components/lava/HotTitle";
+import { LavaPage } from "@/components/lava/LavaPage";
 import { CLAN_RULES } from "@/lib/clanRules";
+import { rootRoute } from "./__root";
 
 export const rulesRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -9,18 +10,14 @@ export const rulesRoute = createRoute({
   component: RulesPage,
 });
 
-function RulesPage() {
+/** The title beside the plain list, with slow embers in the dark behind them. */
+function RulesPage(): React.ReactElement {
   return (
-    <div className="mx-auto max-w-3xl space-y-8 py-6">
-      <PageHead title="Clan Rules" lede="By joining Iron Foundry you agree to abide by the following rules." />
-      <ol className="space-y-3">
-        {CLAN_RULES.map((rule, i) => (
-          <li key={rule} className="flex gap-5 rounded-xl border border-border bg-card px-5 py-4">
-            <span className="w-8 shrink-0 font-rs-bold text-3xl leading-none text-mark">{i + 1}</span>
-            <p className="leading-relaxed text-mk-body">{rule}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <LavaPage name="rules">
+      <div className="lava-inner rules is-beside">
+        <header><HotTitle words={["Clan", "Rules"]} /><p>By joining Iron Foundry you agree to abide by the following rules.</p></header>
+        <ol>{CLAN_RULES.map((rule, i) => <li key={rule}><b className="font-rs-bold lava-hot">{i + 1}</b><p>{rule}</p></li>)}</ol>
+      </div>
+    </LavaPage>
   );
 }
