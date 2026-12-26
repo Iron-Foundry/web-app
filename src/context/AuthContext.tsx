@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { AuthUser } from "@/types/auth";
 import { useViewAs } from "@/context/ViewAsContext";
+import { readStored, removeStored, writeStored } from "@/lib/browserStorage";
 
 export type { AuthUser } from "@/types/auth";
 
@@ -37,7 +38,7 @@ const AuthContext = createContext<AuthContextValue>({
 const TOKEN_KEY = "auth_token";
 
 export function getAuthToken(): string | null {
-  return localStorage.getItem(TOKEN_KEY);
+  return readStored(TOKEN_KEY);
 }
 
 export function getAuthHeaders(): Record<string, string> {
@@ -73,7 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const params = new URLSearchParams(window.location.search);
     const urlToken = params.get("token");
     if (urlToken) {
-      localStorage.setItem(TOKEN_KEY, urlToken);
+      writeStored(TOKEN_KEY, urlToken);
       params.delete("token");
       const newSearch = params.toString();
       const newUrl =
@@ -81,7 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       window.history.replaceState({}, "", newUrl);
     }
 
-    const stored = localStorage.getItem(TOKEN_KEY);
+    const stored = readStored(TOKEN_KEY);
     if (!stored) {
       setLoading(false);
       return;
@@ -92,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (data) {
           setRealUser(data);
         } else {
-          localStorage.removeItem(TOKEN_KEY);
+          removeStored(TOKEN_KEY);
         }
       })
       .catch(() => {
@@ -105,19 +106,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
+    removeStored(TOKEN_KEY);
     setRealUser(null);
   }, []);
 
   const refresh = useCallback(async () => {
-    const token = localStorage.getItem(TOKEN_KEY);
+    const token = readStored(TOKEN_KEY);
     if (!token) return;
     try {
       const data = await fetchMe(token);
       if (data) {
         setRealUser(data);
       } else {
-        localStorage.removeItem(TOKEN_KEY);
+        removeStored(TOKEN_KEY);
         setRealUser(null);
       }
     } catch {

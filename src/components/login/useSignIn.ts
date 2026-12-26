@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { API_URL, useAuth } from "@/context/AuthContext";
+import { writeStored } from "@/lib/browserStorage";
 
 export interface SignIn {
   apiKey: string;
@@ -27,7 +28,8 @@ export function useSignIn(): SignIn {
       const answer = await fetch(`${API_URL}/auth/token`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ api_key: apiKey }) });
       if (answer.status === 401) return setError("Invalid key");
       if (!answer.ok) return setError("Something went wrong - please try again.");
-      localStorage.setItem("auth_token", ((await answer.json()) as { token: string }).token);
+      const { token } = (await answer.json()) as { token: string };
+      if (!writeStored("auth_token", token)) return setError("Your browser could not save the sign-in. Restart it and try again.");
       await refresh();
       void navigate({ to: "/members" });
     } catch {

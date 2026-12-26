@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ContentSidebar, type ContentSidebarProps } from "./ContentSidebar";
 import { ContentSearchDialog } from "./ContentSearchDialog";
+import { readStored, writeStored } from "@/lib/browserStorage";
 import type { CategoryTree } from "@/lib/contentTree";
 import { cn } from "@/lib/utils";
 
@@ -65,7 +66,7 @@ export function ContentLayout({ pageType, pageName, pageId, routeBase }: Content
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(
-    () => localStorage.getItem(SIDEBAR_STORAGE_KEY) !== "closed",
+    () => readStored(SIDEBAR_STORAGE_KEY) !== "closed",
   );
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function ContentLayout({ pageType, pageName, pageId, routeBase }: Content
   }, [pageType, refreshKey]);
 
   useEffect(() => {
-    localStorage.setItem(SIDEBAR_STORAGE_KEY, sidebarOpen ? "open" : "closed");
+    writeStored(SIDEBAR_STORAGE_KEY, sidebarOpen ? "open" : "closed");
   }, [sidebarOpen]);
 
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { readStored, writeStored } from "@/lib/browserStorage";
 
 type Theme = "dark" | "light";
 
@@ -16,7 +17,7 @@ const STORAGE_KEY = "theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = readStored(STORAGE_KEY);
     return stored === "light" ? "light" : "dark";
   });
 
@@ -27,7 +28,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else {
       root.classList.remove("light");
     }
-    localStorage.setItem(STORAGE_KEY, theme);
+    writeStored(STORAGE_KEY, theme);
   }, [theme]);
 
   const toggleTheme = useCallback(

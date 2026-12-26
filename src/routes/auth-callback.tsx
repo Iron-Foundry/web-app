@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createRoute, useNavigate } from "@tanstack/react-router";
 import { LoginPage } from "@/components/login/LoginPage";
+import { writeStored } from "@/lib/browserStorage";
 import { rootRoute } from "./__root";
 
 export const authCallbackRoute = createRoute({
@@ -16,7 +17,7 @@ function AuthCallbackPage() {
     const params = new URLSearchParams(window.location.search);
     const token = params.get("token");
     if (token) {
-      localStorage.setItem("auth_token", token);
+      writeStored("auth_token", token);
       window.history.replaceState({}, "", window.location.pathname);
       navigate({ to: "/members" });
     } else {
