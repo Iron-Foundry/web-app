@@ -14,13 +14,14 @@ component. Entries land under Unreleased until then.
 
 ### Removed
 
-- The Calendar page, its menu link and its link card. The page framed a Teamup calendar with no events.
+- The Teamup calendar on the Calendar page.
 - The Trackscape option of the source filter on the staff frenzy Submissions table.
 - The WebSocket view of the staff Services page, with its connected clients, active guilds and dispatched messages. The plugin sockets it counted are gone. The `clansocket` module of api-backend shows the clan chat lines by kind, as a stacked chart and a totals table.
 - The Comp Schedule and Ballot Tokens control panel pages and the ballot token card on the profile page. Another project now owns these systems.
 
 ### Added
 
+- The Calendar page shows competitions, PVM Frenzy, Tile Race and the scheduled events of the Discord server together. The timeline holds thirteen weeks, with a boss and the first places on each event. The list shows the events by day beside a reader. An event opens with its text, its facts, its standings and the interested members. Staff with the edit permission of the `calendar` page can upload a banner to an event and remove it. Staff create, edit and cancel Discord events there, in a form that shows the finished event beside its fields.
 - The Suggestions and Bug Reports pages of the members area have a submit button. It opens the form of the Feedback Board, and the new post shows at the top of the list.
 - A link to the site shows a moving card in the lava look. Home shows a player of each clan gem on the shore of the lake, with the members, the loot value and the total EHB. Each leaderboard has its own card, and Ranking and Collection Logs show the top 3. A competition shows its boss behind the podium, its dates and its top 3. A guide, a plugin and a member have their own text, Clan Rules shows all six rules, and the other pages show their title. An app that plays no moving images shows the first frame. The Export Top 5 image has the same look.
 - Home and the leaderboards have the lava look. On Home, one stream of metal runs down the page past the raids, the clan's numbers, the achievements and the ranks, and cools behind the reader. Under reduced motion the stream stands still.
@@ -59,6 +60,17 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The site opens when the browser's storage fails. It stopped with an error before it showed a page. It uses the dark theme, shows the visitor as signed out, and the API key sign-in says that the browser could not save it.
+- Discord Config shows the name of the channel of a role panel and of the party panel. It showed the channel's id.
+- Discord Config shows no editor when one of its settings could not load. It showed the setting as empty, and a save replaced the stored value.
+- Ticket Config keeps an unsaved text unsaved when you upload or remove an image of the same ticket type. The page then showed the text as stored.
+- The staff Ranking page shows the PvM and skill shares, the rank bar and the count of each rank filter. The shares and the bar were missing and all counts were 0, because the page read them from a route that does not send them.
+- The staff Ranking page shows all ranks that hold a player, in its bar, its filters and the preview. It left out Rank 7 to Rank 10.
+- Run Now on the staff Ranking page says when the run did not start.
+- A service on the staff Services page opens on a module it has. discord-utils and discord-event opened on "No data", because the page asked them for the `endpoints` module of api-backend.
+- Page Permissions and Rank Mappings say when they could not load, and show no editor then. They opened an empty editor, and a save of it replaced all stored values.
+- Ranking, Badges, RuneLite Configs and Deprecated Content say when their list could not load. They showed an empty list.
+- A member stays on a badge's list when the removal of the badge fails, and the dialog shows the error.
 - A direct link to a staff page, or a refresh of it, stays on that page. It went to the staff overview, because the site checked the access before the permissions had loaded.
 - Staff Performance and Staff Involved on the staff All Tickets page leave out the bot, which closes idle tickets.
 - The staff All Tickets page says when the tickets could not be loaded.

@@ -41,7 +41,7 @@ const withSharedPlaces = (rows: Standing[]): Standing[] => rows.map((row) => ({ 
 
 const rangeOfAll = (members: Standing[]): [number, number] => members.reduce<[number, number]>(([start, end], { range }) => [start + (range?.[0] ?? 0), end + (range?.[1] ?? 0)], [0, 0]);
 
-export function useStandings(comp: Competition, tab: TabDescriptor): Standings {
+export function useStandings(comp: Pick<Competition, "id" | "metric" | "type">, tab: TabDescriptor): Standings {
   const metrics = metricsOf(tab);
   const details = useQueries({ queries: metrics.map((metric) => ({ queryKey: queryKeys.competitions.metricDetail(comp.id, metric), queryFn: () => competitionsApi.getMetricDetail(comp.id, metric), staleTime: STALE, retry: false })) });
   const { data: ranking } = useRankingResults(0, ALL_PLAYERS);

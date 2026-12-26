@@ -35,6 +35,10 @@ export const queryKeys = {
     apiKey: () => ["members", "api-key"] as const,
     snapshot: (rsn: string) => ["members", "snapshot", rsn] as const,
   },
+  calendar: {
+    events: () => ["calendar", "events"] as const,
+    voiceChannels: () => ["calendar", "voice-channels"] as const,
+  },
   goals: {
     clan: () => ["goals", "clan"] as const,
   },

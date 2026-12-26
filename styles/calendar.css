@@ -1,0 +1,197 @@
+/* The calendar, over the lava styles */
+.cal { --competition: #a84400; --frenzy: #8f1d14; --tilerace: #5b3aa8; --discord: #2b4f9e; padding-top: 2.5rem; }
+.cal.is-wide { max-width: 86rem; }
+.cal button { cursor: pointer; }
+.cal-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; }
+.is-calendar .cal-head .home-title { font-size: clamp(3.25rem, 9vw, 6.5rem); }
+.is-calendar .home-title i { animation: none; }
+.cal-steps { display: flex; gap: 0.75rem; align-items: center; color: var(--muted-foreground); }
+.cal-steps button { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; }
+.cal-steps button:hover { color: var(--foreground); }
+.cal-steps svg { width: 2rem; height: 2rem; }
+.cal-steps .cal-today { font-size: 1.15rem; color: var(--foreground); }
+.cal-tools { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: baseline; justify-content: space-between; margin: 1.75rem 0 1.25rem; }
+.cal-kinds { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 1.05rem; }
+.cal-zone { font-size: 0.95rem; color: var(--muted-foreground); }
+.cal-none { padding: 3rem 0; font-size: 1.15rem; color: var(--muted-foreground); }
+
+/* The words and the small images of the timeline, the list and the event */
+.cal-kind { font-size: 0.95rem; color: var(--mk-orange); }
+.cal-kind.is-frenzy { color: var(--mk-red); }
+.cal-kind.is-tilerace { color: var(--mk-purple); }
+.cal-kind.is-discord { color: var(--mk-blue); }
+.cal-name { font-size: clamp(1.9rem, 3vw, 2.75rem); line-height: 1.05; color: var(--foreground); overflow-wrap: break-word; }
+.cal-state { margin-top: 0.4rem; font-size: 1.5rem; line-height: 1.1; }
+.cal-facts { display: grid; gap: 0.5rem; }
+.cal-facts > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; }
+.cal-facts dt { color: var(--muted-foreground); }
+.cal-facts dd { color: var(--foreground); }
+.cal-facts small { display: block; font-size: 0.85rem; color: var(--muted-foreground); }
+.cal-thumb { display: block; flex: none; width: 3.75rem; height: 3.75rem; }
+.cal-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.cal-thumb img.is-banner { object-fit: cover; }
+.cal-row .cal-thumb { width: 5.5rem; }
+
+/* List and reader */
+.cal-agenda { margin-top: 1rem; }
+.cal-agenda > div { min-width: 0; }
+.cal-date { display: grid; gap: 0.5rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--border); }
+.cal-date:first-child { border-top: 0; }
+.cal-date h2 { display: flex; gap: 0.6rem; align-items: center; font-size: 1.35rem; line-height: 1; color: var(--foreground); }
+.cal-date h2 b { min-width: 3.25rem; font-size: 3.25rem; line-height: 0.85; }
+.cal-date h2 small { display: block; margin-top: 0.2rem; font-size: 1rem; color: var(--muted-foreground); }
+.cal-date[data-today] h2 { color: var(--primary); }
+.cal-row { position: relative; display: flex; gap: 1rem; align-items: center; padding: 0.4rem 0; color: var(--muted-foreground); }
+.cal-row .fb-open { font-size: 1.3rem; line-height: 1.2; }
+.cal-row .fb-open::after { content: ""; position: absolute; inset: 0; }
+.cal-row p { font-size: 0.95rem; }
+.cal-row p > span { margin-right: 0.6rem; }
+.cal-reader { display: none; }
+
+/* Timeline. One day is --day wide, and one lane is --lane-tall high */
+.cal-looks { display: flex; gap: 1.5rem; font-size: 1.35rem; }
+.cal-viewbar { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: center; justify-content: space-between; min-height: 2.75rem; margin-bottom: 1rem; }
+.cal-viewbar [role="tab"] { font-size: 1.15rem; }
+.cal-line { --day: 2.5rem; --lane-tall: 10.25rem; --scale: 4.5rem; position: relative; left: 50%; width: 100cqw; margin-left: -50cqw; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.lava-page.is-calendar { container-type: inline-size; }
+.cal-track { position: relative; width: calc(var(--days) * var(--day)); }
+.cal-scale { display: flex; height: var(--scale); }
+.cal-scale li { position: relative; flex: none; display: grid; align-content: end; justify-items: start; width: var(--day); padding: 0 0 0.5rem 0.4rem; font-size: 0.95rem; line-height: 1.2; color: var(--muted-foreground); }
+.cal-scale li span { font-size: 0.8rem; }
+.cal-scale li > b { position: absolute; left: 0.4rem; top: 0; font-size: 1.6rem; line-height: 1; color: var(--foreground); }
+.cal-scale li[data-week] { color: var(--foreground); }
+.cal-scale li[data-today] { color: var(--primary); }
+.cal-lanes { position: relative; isolation: isolate; height: calc(var(--lanes) * var(--lane-tall) + 1rem); border-top: 1px solid var(--border); background: repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px calc(var(--day) * 7)); }
+.cal-now { position: absolute; top: 0; bottom: 0; left: calc(var(--now) * var(--day)); width: 3px; background: var(--lava-heat); pointer-events: none; }
+/* A ledge. A long event fills its days in its own colour. A short one is a card, and only the bar on it has its true length */
+.ledge { --tone: var(--competition); container-type: inline-size; position: absolute; left: calc(var(--from) * var(--day)); top: calc(var(--lane) * var(--lane-tall) + 1rem); width: calc(var(--room) * var(--day)); height: calc(var(--lane-tall) - 1rem); text-align: left; color: #fff; background: var(--tone); }
+.ledge.is-frenzy { --tone: var(--frenzy); }
+.ledge.is-tilerace { --tone: var(--tilerace); }
+.ledge.is-discord { --tone: var(--discord); }
+.ledge[data-short] { color: var(--foreground); background: var(--card); outline: 1px solid var(--border); outline-offset: -1px; }
+.ledge[data-over] { opacity: 0.65; }
+.ledge:hover { opacity: 1; }
+.ledge-bar { display: none; }
+.ledge[data-short] .ledge-bar { position: absolute; left: 0; top: 0; display: block; width: max(0.6rem, calc(var(--long) * var(--day))); height: 0.4rem; background: var(--tone); }
+.ledge-in, .ledge-art, .ledge-boss { display: block; }
+.ledge-in { position: relative; height: 100%; }
+.ledge-art { position: relative; overflow: clip; background: radial-gradient(70% 90% at 50% 100%, rgb(255 106 20 / 0.4), rgb(20 10 6 / 0.55)); }
+.ledge-banner { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ledge-boss { height: 100%; padding-top: 0.6rem; }
+.ledge-boss img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: transform 0.25s var(--glide); }
+.ledge-boss img.is-mark { padding-bottom: 0.6rem; }
+.ledge:hover .ledge-boss img { transform: scale(1.05); transform-origin: bottom; }
+.ledge-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem 1.5rem; align-content: center; min-width: 0; padding: 0.5rem 0.75rem; }
+.ledge-title { grid-column: 1 / -1; overflow: hidden; font-size: 1.3rem; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.ledge-facts, .ledge-facts > span, .ledge-top > span { display: block; min-width: 0; }
+.ledge-facts { font-size: 0.9rem; line-height: 1.35; }
+.ledge-facts > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ledge[data-short] .ledge-facts > span { color: var(--muted-foreground); }
+.ledge[data-short] .ledge-facts > .ledge-state { color: var(--primary); }
+.ledge .ledge-facts > .ledge-who { display: flex; gap: 0.35rem; align-items: center; }
+.ledge-who svg { flex: none; width: 1rem; height: 1rem; }
+.ledge-who svg:not(:first-child) { margin-left: 0.6rem; }
+/* A narrow ledge shows the first place in the line of the players, and a wide one shows the top three */
+.ledge-top { display: block; min-width: 0; font-size: 0.9rem; line-height: 1.35; }
+.ledge-top > span { display: grid; grid-template-columns: 0.9rem minmax(0, 1fr) auto; gap: 0.4rem; align-items: baseline; }
+.ledge-top > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ledge-top > span:not(:first-child) { display: none; }
+.ledge .ledge-info:has(.ledge-top) .ledge-facts > .ledge-who { display: none; }
+.ledge-top em { font-style: normal; font-variant-numeric: tabular-nums; }
+
+/* Stage: the banner lies under the whole ledge, and the boss stands at its end, taller than the ledge */
+.cal-line .ledge { top: calc(var(--lane) * var(--lane-tall) + 2.5rem); height: calc(var(--lane-tall) - 2.75rem); }
+.cal-line .ledge-art { position: absolute; inset: 0; overflow: visible; background: radial-gradient(9rem 100% at calc(100% - 5rem) 100%, rgb(255 106 20 / 0.45), transparent); }
+.cal-line .ledge-banner { position: absolute; inset: 0; }
+.cal-line .ledge[data-banner] { color: #fff; }
+.cal-line .ledge[data-banner] .ledge-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(10 6 4 / 0.94) 40%, rgb(10 6 4 / 0.2)); }
+.cal-line .ledge-boss { position: absolute; z-index: 1; right: 0.5rem; bottom: 0; width: 7.5rem; height: calc(100% + 2rem); padding: 0; filter: drop-shadow(0 0 0.4rem rgb(0 0 0 / 0.7)); }
+.cal-line .ledge-boss img.is-mark { height: 100%; padding: 2.5rem 1rem 1rem; }
+.cal-line .ledge-info { position: relative; height: 100%; margin-right: 8rem; }
+.cal-line .ledge[data-banner] .ledge-facts > span { color: #e6d3c6; }
+.cal-line .ledge[data-banner] .ledge-facts > .ledge-state { color: #ffb52e; }
+@container (min-width: 25rem) {
+  .cal-line .ledge-top > span:not(:first-child) { display: grid; }
+  .cal-line .ledge .ledge-info:has(.ledge-top) .ledge-facts > .ledge-who { display: flex; }
+  .cal-line .ledge-info:has(.ledge-top) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); max-width: 26rem; }
+}
+
+/* All details of one event: its cover, then its facts beside its text */
+.sheet { container-type: inline-size; }
+.sheet > header { position: relative; }
+.sheet-cover { display: flex; align-items: flex-end; justify-content: center; gap: 1rem; height: 15rem; padding-top: 1rem; background: radial-gradient(60% 60% at 50% 100%, rgb(255 106 20 / 0.32), transparent); }
+.sheet-cover img { flex: 0 1 16rem; min-width: 0; height: 100%; object-fit: contain; object-position: bottom; }
+.sheet-cover img.is-mark { padding: 1.5rem; }
+.sheet .sheet-cover.is-banner { height: auto; padding: 0; aspect-ratio: 5 / 2; background: var(--muted); }
+.sheet-cover.is-banner img { flex: 1; object-fit: cover; object-position: center; }
+.banner-tools { position: absolute; z-index: 1; left: 0.75rem; top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sheet-head { padding: 1.25rem 1.25rem 0; }
+.sheet-main { display: grid; gap: 1.75rem; padding: 1.25rem; }
+.sheet-main > * { min-width: 0; }
+.sheet-main > aside { display: grid; gap: 1.25rem; align-content: start; }
+.sheet-body { display: grid; gap: 1.75rem; align-content: start; }
+.sheet h3 { margin-bottom: 0.5rem; font-size: 1.35rem; line-height: 1.1; color: var(--foreground); }
+.sheet-text { font-size: 1.05rem; line-height: 1.6; color: var(--mk-body); overflow-wrap: anywhere; }
+.sheet-text > * + * { margin-top: 0.75rem; }
+.sheet-text > h3 { margin: 1.25rem 0 0.4rem; }
+.sheet-text ul { padding-left: 1.25rem; list-style: disc; }
+.sheet-text ol { padding-left: 1.4rem; list-style: decimal; }
+.sheet-text strong { font-weight: 600; color: var(--foreground); }
+.sheet-text a { color: var(--primary); text-decoration: underline; }
+.sheet-text blockquote { padding: 0.75rem 1rem; background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+.sheet-text table { width: 100%; border-collapse: collapse; }
+.sheet-text th, .sheet-text td { padding: 0.35rem 1rem 0.35rem 0; text-align: left; border-bottom: 1px solid var(--border); }
+.sheet-text th { font-weight: 400; color: var(--muted-foreground); }
+.sheet-places li { display: flex; gap: 0.75rem; align-items: center; padding: 0.4rem 0; border-top: 1px solid var(--border); color: var(--foreground); }
+.sheet-places li:first-child { border-top: 0; }
+.sheet-places b { width: 1.25rem; font-size: 1.35rem; line-height: 1; color: var(--muted-foreground); }
+.sheet-places li:first-child b { color: var(--primary); }
+.sheet-places span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sheet-places em { font-style: normal; font-variant-numeric: tabular-nums; }
+.sheet-people { line-height: 1.6; color: var(--foreground); }
+.sheet-people span { color: var(--muted-foreground); }
+@container (min-width: 44rem) {
+  .is-spread .sheet-cover { height: 18rem; }
+  .is-spread .sheet-head { padding: 1.75rem 2rem 0; }
+  .is-spread .sheet-main { grid-template-columns: 19rem minmax(0, 1fr); gap: 3rem; padding: 1.5rem 2rem 2rem; }
+}
+.cal-window { gap: 0; width: calc(100% - 2rem); max-width: 60rem; max-height: 90vh; padding: 0; overflow-y: auto; }
+
+/* The form of a Discord event. The window grows for the preview beside the fields */
+.cal-window:has(.ef-form) { max-width: 84rem; }
+.ef-form { container: event-form / inline-size; }
+.ef-switch, .ef-place > [role="group"] { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.ef-switch { padding: 1rem 3.5rem 1rem 1.25rem; font-size: 1.1rem; }
+.ef-panes > * { min-width: 0; }
+.ef-form:not(.shows-preview) .ef-preview, .ef-form.shows-preview .ef-edit { display: none; }
+.sheet .ef-name { height: auto; margin-top: 0.25rem; padding: 0.25rem 0.75rem; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; }
+.ef-facts > div { grid-template-columns: 4rem minmax(0, 1fr); align-items: start; }
+.ef-facts dt { padding-top: 0.45rem; }
+.ef-place { display: grid; gap: 0.5rem; }
+.ef-count { margin-top: 0.25rem; font-size: 0.85rem; text-align: right; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.ef-save { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 1rem 1.25rem; background: var(--card); border-top: 1px solid var(--border); }
+.ef-save p { color: var(--muted-foreground); }
+.ef-ask { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ef-ask p { width: 100%; color: var(--foreground); }
+@container event-form (min-width: 60rem) {
+  .ef-switch { display: none; }
+  .ef-panes { display: grid; grid-template-columns: minmax(0, 1fr) 28rem; }
+  .ef-form .ef-panes > .ef-edit, .ef-form .ef-panes > .ef-preview { display: block; }
+  .ef-preview { border-left: 1px solid var(--border); }
+}
+
+@media (min-width: 40rem) {
+  .cal-date { grid-template-columns: 11rem minmax(0, 1fr); align-items: start; }
+  .cal-row .cal-thumb { width: 9.375rem; }
+}
+@media (min-width: 48rem) {
+  .cal-line { --day: 3rem; }
+}
+@media (min-width: 64rem) {
+  .cal-agenda { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: start; }
+  .cal-reader { position: sticky; top: 1.5rem; display: grid; gap: 1.25rem; min-width: 0; max-height: calc(100vh - 10rem); overflow-y: auto; scrollbar-width: thin; background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--border); }
+  .cal-row[data-open] .fb-open { color: var(--primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledge-boss img { transition: none; }
+}

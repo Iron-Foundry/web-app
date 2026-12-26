@@ -42,6 +42,10 @@ const PAGE_META: Record<string, PageMeta> = {
     title: "Clan Goals | Iron Foundry OSRS Clan",
     description: "The yearly goals of the members of Iron Foundry, an OSRS Ironman clan.",
   },
+  "/calendar": {
+    title: "Calendar | Iron Foundry OSRS Clan",
+    description: "The dates of all clan events of Iron Foundry, an OSRS Ironman clan.",
+  },
   "/leaderboards": {
     title: "Leaderboards | Iron Foundry OSRS Clan",
     description: "Iron Foundry OSRS clan leaderboards - boss kills, collection log, and more.",

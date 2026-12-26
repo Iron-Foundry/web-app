@@ -31,6 +31,7 @@ import { frenzyDraftRoute } from "./activities/frenzy.draft";
 import { frenzyBoardRoute } from "./activities/frenzy.board";
 import { frenzyPlayersRoute } from "./activities/frenzy.players";
 import { tileraceRoute } from "./activities/tilerace";
+import { calendarRoute } from "./calendar";
 import { clanGoalsRoute } from "./goals";
 import { goalsRsnRoute } from "./goals.$rsn";
 import { membersSurveysRoute } from "./members/surveys";
@@ -104,6 +105,7 @@ export const routeTree = rootRoute.addChildren([
   frenzyTeamRoute,
   tileraceRoute,
   feedbackRoute,
+  calendarRoute,
   clanGoalsRoute,
   goalsRsnRoute,
   pluginsTree,

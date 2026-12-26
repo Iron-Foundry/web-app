@@ -304,6 +304,177 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/calendar/banners/{kind}/{event_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload Banner
+         * @description Set the banner. For a Discord event it becomes the cover image in Discord.
+         */
+        put: operations["upload_banner_calendar_banners__kind___event_id__put"];
+        post?: never;
+        /**
+         * Remove Banner
+         * @description Remove the banner. A Discord event loses its cover image in Discord.
+         */
+        delete: operations["remove_banner_calendar_banners__kind___event_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendar/discord-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Discord Event
+         * @description Create the event in Discord and return its id.
+         */
+        post: operations["create_discord_event_calendar_discord_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendar/discord-events/{event_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit Discord Event
+         * @description Replace the name, text, times and place of the event in Discord.
+         */
+        put: operations["edit_discord_event_calendar_discord_events__event_id__put"];
+        post?: never;
+        /**
+         * Cancel Discord Event
+         * @description Cancel an event that has not started, or end one that runs.
+         */
+        delete: operations["cancel_discord_event_calendar_discord_events__event_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendar/discord/covers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record Cover
+         * @description Remember the cover Discord made of a banner, so the bot sets it once.
+         */
+        post: operations["record_cover_calendar_discord_covers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendar/discord/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record Discord Events
+         * @description Store the full list of the server's scheduled events.
+         */
+        post: operations["record_discord_events_calendar_discord_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendar/discord/site-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Site Events
+         * @description The running and planned site events, each as its Discord event must look.
+         *
+         *     The bot deletes its own events that are not in this list. A list without the
+         *     competitions answers 503, so a cold cache deletes nothing.
+         */
+        get: operations["list_site_events_calendar_discord_site_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendar/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Events
+         * @description All events that started in the past year and all planned ones, by start.
+         */
+        get: operations["list_events_calendar_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendar/voice-channels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Voice Channels
+         * @description Return the voice and stage channels of the Discord server.
+         */
+        get: operations["list_voice_channels_calendar_voice_channels_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clan/bulk-gains/batches": {
         parameters: {
             query?: never;
@@ -5934,6 +6105,11 @@ export interface components {
             /** File */
             file: string;
         };
+        /** Body_upload_banner_calendar_banners__kind___event_id__put */
+        Body_upload_banner_calendar_banners__kind___event_id__put: {
+            /** File */
+            file: string;
+        };
         /** Body_upload_ticket_image_tickets_config__type_id__images_post */
         Body_upload_ticket_image_tickets_config__type_id__images_post: {
             /** File */
@@ -5977,6 +6153,90 @@ export interface components {
         BroadcastOut: {
             /** Delivered */
             delivered: number;
+        };
+        /**
+         * CalendarEvent
+         * @description One event. A site event and its Discord event are one entry of the site's kind.
+         */
+        CalendarEvent: {
+            /**
+             * Banner Url
+             * @description A path of this API, or the full address of a Discord cover.
+             */
+            banner_url?: string | null;
+            board?: components["schemas"]["TileRaceBoard"] | null;
+            /**
+             * Channel Id
+             * @description The voice channel of a Discord event.
+             */
+            channel_id?: string | null;
+            /** Discord Url */
+            discord_url?: string | null;
+            /** Ends At */
+            ends_at: string | null;
+            /** Host */
+            host?: string | null;
+            /** Id */
+            id: string;
+            /** Interested */
+            interested?: number | null;
+            /**
+             * Interested Names
+             * @default []
+             */
+            interested_names: string[];
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "competition" | "frenzy" | "tilerace" | "discord";
+            /**
+             * Metrics
+             * @default []
+             */
+            metrics: string[];
+            /**
+             * Path
+             * @description The path of its site page.
+             */
+            path?: string | null;
+            /** Players */
+            players?: number | null;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Teams
+             * @default []
+             */
+            teams: components["schemas"]["CalendarTeam"][];
+            /** Text */
+            text?: string | null;
+            /** Title */
+            title: string;
+            /** Where */
+            where?: string | null;
+        };
+        /** CalendarEvents */
+        CalendarEvents: {
+            /** Events */
+            events: components["schemas"]["CalendarEvent"][];
+            /**
+             * Has Competitions
+             * @description False while the competitions load from Wise Old Man.
+             */
+            has_competitions: boolean;
+        };
+        /** CalendarTeam */
+        CalendarTeam: {
+            /** Icon Url */
+            icon_url: string | null;
+            /** Name */
+            name: string;
+            /** Points */
+            points: number;
         };
         /** CardKcOut */
         CardKcOut: {
@@ -6221,6 +6481,23 @@ export interface components {
             /** Completed */
             completed: boolean;
         };
+        /**
+         * CoverReport
+         * @description The cover image Discord made of a banner.
+         */
+        CoverReport: {
+            /** Banner Path */
+            banner_path: string;
+            /** Event Id */
+            event_id: number;
+            /** Image Url */
+            image_url: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "competition" | "frenzy" | "tilerace";
+        };
         /** CreateCategoryBody */
         CreateCategoryBody: {
             /** Label */
@@ -6344,6 +6621,76 @@ export interface components {
              * @default 0
              */
             tracks_played: number;
+        };
+        /**
+         * DiscordEventBody
+         * @description A Discord event as staff write it, in a voice channel or at a location.
+         */
+        DiscordEventBody: {
+            /** Channel Id */
+            channel_id?: string | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /** Location */
+            location?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+        };
+        /**
+         * DiscordEventReport
+         * @description One scheduled event as the bot reads it from Discord.
+         */
+        DiscordEventReport: {
+            /** Channel Id */
+            channel_id: string | null;
+            /** Channel Name */
+            channel_name: string | null;
+            /** Description */
+            description: string;
+            /** Ends At */
+            ends_at: string | null;
+            /** Host Name */
+            host_name: string | null;
+            /** Id */
+            id: string;
+            /** Image Url */
+            image_url: string | null;
+            /** Interested */
+            interested: number;
+            /** Interested Names */
+            interested_names: string[];
+            /** Location */
+            location: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /** Url */
+            url: string;
+        };
+        /**
+         * DiscordEventsReport
+         * @description All scheduled events of the server. An event not listed is over or cancelled.
+         */
+        DiscordEventsReport: {
+            /** Events */
+            events: components["schemas"]["DiscordEventReport"][];
         };
         /**
          * DiscordPermissionsPatch
@@ -8120,6 +8467,46 @@ export interface components {
             /** Wants Captain */
             wants_captain?: boolean | null;
         };
+        /**
+         * SiteEventForDiscord
+         * @description A site event as its Discord event must look. `location` is its page and its key.
+         */
+        SiteEventForDiscord: {
+            /** Banner Path */
+            banner_path: string | null;
+            /** Cover Url */
+            cover_url: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /** Event Id */
+            event_id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "competition" | "frenzy" | "tilerace";
+            /** Location */
+            location: string;
+            /** Name */
+            name: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+        };
+        /** SiteEventsForDiscord */
+        SiteEventsForDiscord: {
+            /** Events */
+            events: components["schemas"]["SiteEventForDiscord"][];
+            /** Site Url */
+            site_url: string;
+        };
         /** SnakesLaddersModifier */
         SnakesLaddersModifier: {
             /** Target Position */
@@ -8515,6 +8902,19 @@ export interface components {
             /** Title */
             title?: string | null;
         };
+        /** TileRaceBoard */
+        TileRaceBoard: {
+            /** Dice Count */
+            dice_count: number;
+            /** Dice Sides */
+            dice_sides: number;
+            /** Grid Cols */
+            grid_cols: number;
+            /** Grid Rows */
+            grid_rows: number;
+            /** Team Size */
+            team_size: number;
+        };
         /**
          * TopTrackOut
          * @description One recording and how often it has been played.
@@ -8711,6 +9111,13 @@ export interface components {
         VisibilityUpdate: {
             /** Visibility */
             visibility: string[] | null;
+        };
+        /** VoiceChannel */
+        VoiceChannel: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** VoteBody */
         VoteBody: {
@@ -9748,6 +10155,388 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_banner_calendar_banners__kind___event_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "competition" | "frenzy" | "tilerace" | "discord";
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_banner_calendar_banners__kind___event_id__put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credentials are missing, malformed, expired, or have been revoked. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description No record matches the identifier in the path. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_banner_calendar_banners__kind___event_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "competition" | "frenzy" | "tilerace" | "discord";
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credentials are missing, malformed, expired, or have been revoked. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description No record matches the identifier in the path. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_discord_event_calendar_discord_events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiscordEventBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Credentials are missing, malformed, expired, or have been revoked. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description No record matches the identifier in the path. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_discord_event_calendar_discord_events__event_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiscordEventBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credentials are missing, malformed, expired, or have been revoked. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description No record matches the identifier in the path. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_discord_event_calendar_discord_events__event_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Credentials are missing, malformed, expired, or have been revoked. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description No record matches the identifier in the path. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_cover_calendar_discord_covers_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CoverReport"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_discord_events_calendar_discord_events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiscordEventsReport"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_site_events_calendar_discord_site_events_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteEventsForDiscord"];
+                };
+            };
+        };
+    };
+    list_events_calendar_events_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarEvents"];
+                };
+            };
+        };
+    };
+    list_voice_channels_calendar_voice_channels_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceChannel"][];
+                };
+            };
+            /** @description Credentials are missing, malformed, expired, or have been revoked. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
         };
