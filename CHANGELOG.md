@@ -60,6 +60,7 @@ component. Entries land under Unreleased until then.
 
 ### Fixed
 
+- The Calendar page stays open in Chrome when you leave the timeline. It showed "Something went wrong" on a change to the list or to another page.
 - The site opens when the browser's storage fails. It stopped with an error before it showed a page. It uses the dark theme, shows the visitor as signed out, and the API key sign-in says that the browser could not save it.
 - Discord Config shows the name of the channel of a role panel and of the party panel. It showed the channel's id.
 - Discord Config shows no editor when one of its settings could not load. It showed the setting as empty, and a save replaced the stored value.

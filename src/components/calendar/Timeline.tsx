@@ -22,9 +22,10 @@ export function Timeline({ events, now, openEvent }: TimelineProps): React.React
   const places = placesOf(events, { first, count: COUNT, room: ROOM, now });
   const today = daysIn(first, now);
   const dayWidth = (): number => (box.current ? box.current.scrollWidth / COUNT : 0);
-  const toToday = (behavior: ScrollBehavior): void => box.current?.scrollTo({ left: (today - LEAD) * dayWidth(), behavior });
+  const toToday = (behavior: ScrollBehavior): void => void box.current?.scrollTo({ left: (today - LEAD) * dayWidth(), behavior });
+  // Chrome returns a promise from `scrollTo`, and React would call it as the cleanup.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useLayoutEffect(() => toToday("instant"), [first]);
+  useLayoutEffect(() => { toToday("instant"); }, [first]);
   return (
     <section aria-label="Timeline">
       <div className="cal-viewbar"><StepButtons unit="week" step={(by) => box.current?.scrollBy({ left: by * 7 * dayWidth(), behavior: "smooth" })} toToday={() => toToday("smooth")} /><ZoneLine /></div>
