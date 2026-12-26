@@ -40,14 +40,15 @@ export const membersApi = {
   getMySnapshot: (rsn: string) => apiFetch<PlayerSnapshot>(`/members/me/snapshot?rsn=${encodeURIComponent(rsn)}`),
 
   getMyGoals: (rsn: string) =>
-    apiFetch<{ rsn: string; goals: Goal[]; share_token: string | null; updated_at: string | null }>(`/members/me/goals/${encodeURIComponent(rsn)}`),
+    apiFetch<{ rsn: string; goals: Goal[]; share_token: string | null; carried_year: number | null; updated_at: string | null }>(`/members/me/goals/${encodeURIComponent(rsn)}`),
 
   getGoalsByToken: (token: string) =>
     apiFetch<{ rsn: string; goals: Goal[]; updated_at: string | null }>(`/members/goals/${encodeURIComponent(token)}`),
 
-  saveMyGoals: (rsn: string, goals: Goal[]) =>
+  /** `carriedYear` is the value the goals were read with, so a list from before New Year gets its unfinished goals again. */
+  saveMyGoals: (rsn: string, goals: Goal[], carriedYear: number | null) =>
     apiFetch<{ rsn: string; share_token: string; updated_at: string }>(`/members/me/goals/${encodeURIComponent(rsn)}`, {
       method: "PUT",
-      body: JSON.stringify({ goals }),
+      body: JSON.stringify({ goals, carried_year: carriedYear }),
     }),
 };

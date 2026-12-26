@@ -47,13 +47,26 @@
 .cg-player h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; color: var(--foreground); }
 .cg-player .fb-figure { flex: none; }
 
+/* The member's own goals and their controls */
+.cg-tools { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding-bottom: 0.9rem; font-size: 0.95rem; color: var(--muted-foreground); }
+.cg-tools button { color: var(--primary); text-underline-offset: 4px; }
+.cg-tools button:hover { text-decoration: underline; }
+.cg-tools .is-remove { color: var(--destructive); }
+.cg-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem 0; border-top: 1px solid var(--border); }
+.cg-fields label { display: grid; gap: 0.3rem; font-size: 0.95rem; color: var(--muted-foreground); }
+.cg-fields .is-name, .cg-fields p { grid-column: 1 / -1; }
+.cg-fields p { display: flex; gap: 0.5rem; }
+.cg-own { margin-top: 2.5rem; }
+.cg-own header { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; margin-bottom: 1rem; }
+.cg-own h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
+
 /* The editor of the profile page, with no box in the box */
 .cg-editor [data-slot="card"] { padding: 0; border: 0; background: none; box-shadow: none; }
 .cg-editor :is([data-slot="card-header"], [data-slot="card-content"]) { padding-inline: 0; }
 
 @media (min-width: 48rem) {
   .cg-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 3rem; align-items: center; }
-  .cg > .cg-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .cg > .cg-lines, .cg-own > :is(.cg-own-lines, .cg-lines) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
 }
 @media (min-width: 64rem) {
   /* The open player sets the height of the row, and the list fills it */

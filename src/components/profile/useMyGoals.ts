@@ -30,7 +30,7 @@ export function useMyGoals(rsn: string, year: number): MyGoals {
   });
   const saving = useMutation({
     scope: { id: "my-goals" },
-    mutationFn: (saved: { rsn: string; goals: Goal[] }) => membersApi.saveMyGoals(saved.rsn, saved.goals),
+    mutationFn: (saved: { rsn: string; goals: Goal[]; carriedYear: number | null }) => membersApi.saveMyGoals(saved.rsn, saved.goals, saved.carriedYear),
     onSuccess: ({ share_token }, saved) => {
       queries.setQueryData<SavedGoals>(queryKeys.members.myGoals(saved.rsn), (old) => old && { ...old, share_token });
       void queries.invalidateQueries({ queryKey: queryKeys.goals.clan() });
@@ -45,7 +45,7 @@ export function useMyGoals(rsn: string, year: number): MyGoals {
     if (!data) return;
     const goals = [...data.goals.filter((goal) => goal.year !== year), ...own];
     queries.setQueryData<SavedGoals>(key, { ...data, goals });
-    saving.mutate({ rsn, goals });
+    saving.mutate({ rsn, goals, carriedYear: data.carried_year });
   }
 
   return {

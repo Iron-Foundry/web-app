@@ -6,6 +6,7 @@ import { PlayerSearch, YearSlider } from "@/components/goals/GoalControls";
 import { doneIn, latestPlayers, listsOf, yearSearch } from "@/components/goals/goalLists";
 import { GoalsPage, GoalsTitle, shownYear, useClanGoals } from "@/components/goals/GoalsPage";
 import { PlayerReader } from "@/components/goals/PlayerReader";
+import { YourGoals } from "@/components/goals/YourGoals";
 import { AreaNote } from "@/components/members/AreaHead";
 import { Pool } from "@/components/members/PoolFrame";
 import { resolveFilterRank } from "@/lib/leaderboardRanks";
@@ -59,6 +60,7 @@ function ClanGoals(): React.ReactElement {
           <LatestPlayers lists={lists} />
         </header>
       </div>
+      <YourGoals lists={lists} year={year} />
       <div className="cg-controls">
         <YearSlider years={years} year={year} onYear={(next) => void navigate({ to: "/goals", search: { year: next }, replace: true })} />
         <PlayerSearch lists={lists} year={year} onPick={open} />
