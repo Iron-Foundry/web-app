@@ -45,7 +45,7 @@ component. Entries land under Unreleased until then.
 
 - A Group button on a frenzy KC milestone adds up to two more bosses whose kills count towards the same tiers. The milestone is named for its bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. No boss of a group shows in another row's search.
 
-- A Clan Goals page at `/goals`, in the Community menu. It shows the goals of all members by year, with a player search and the open player beside the list. A member sees their own goals in a part over the list, and edits, removes or marks them as complete there. Unfinished goals move on to the next year with their progress.
+- A Clan Goals page at `/goals`, in the Community menu. It shows the goals of all members by year, with a player search and the open player beside the list. A member sees their own goals in a part over the list, and edits, removes or marks them as complete there. Unfinished goals move on to the next year with their progress, and show the month they started under their name.
 
 ### Changed
 

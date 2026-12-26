@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { GoalList, PublicGoal } from "@/api/goals";
-import { foundPlayers, latestPlayers, listsOf, shareOf, yearSearch, yearsOf } from "@/components/goals/goalLists";
+import { carriedStart, foundPlayers, latestPlayers, listsOf, shareOf, yearSearch, yearsOf } from "@/components/goals/goalLists";
 import { shownYear } from "@/components/goals/GoalsPage";
 import { applySnapshot } from "@/components/profile/goalSnapshot";
 
@@ -15,6 +15,14 @@ test.each([
   [{ type: "checkbox", checked: false, current: 1, target: 1 }, 0],
 ] as [Partial<PublicGoal>, number][])("shareOf(%p) is %p", (changes, share) => {
   expect(shareOf(goal(changes))).toBe(share);
+});
+
+test.each([
+  [{ carried_from: 2025, started_on: "2025-03-01" }, "March 2025"],
+  [{ carried_from: 2025 }, "2025"],
+  [{ started_on: "2026-03-01" }, null],
+] as [Partial<PublicGoal>, string | null][])("carriedStart(%p) is %p", (changes, start) => {
+  expect(carriedStart(goal(changes))).toBe(start);
 });
 
 test("listsOf keeps players with goals that year", () => {

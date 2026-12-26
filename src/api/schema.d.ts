@@ -3168,6 +3168,7 @@ export interface paths {
          *
          *     `carried_year` is the value the list was read with. A list read before New Year
          *     and saved after it then gets its unfinished goals again on the next hourly run.
+         *     The server sets `started_on` and `carried_from`, and ignores the sent values.
          */
         put: operations["save_my_goals_members_me_goals__rsn__put"];
         post?: never;
@@ -6896,6 +6897,11 @@ export interface components {
          */
         GoalOut: {
             /**
+             * Carried From
+             * @description The first year of a goal carried over from an earlier year.
+             */
+            carried_from?: number | null;
+            /**
              * Category
              * @enum {string}
              */
@@ -6906,6 +6912,11 @@ export interface components {
             current: number;
             /** Id */
             id: string;
+            /**
+             * Started On
+             * @description The day the member added the goal. Null when it is not known.
+             */
+            started_on?: string | null;
             /** Target */
             target: number;
             /** Title */
@@ -8365,6 +8376,11 @@ export interface components {
          */
         StoredGoal: {
             /**
+             * Carried From
+             * @description The first year of a goal carried over from an earlier year.
+             */
+            carried_from?: number | null;
+            /**
              * Category
              * @enum {string}
              */
@@ -8375,6 +8391,11 @@ export interface components {
             current: number;
             /** Id */
             id: string;
+            /**
+             * Started On
+             * @description The day the member added the goal. Null when it is not known.
+             */
+            started_on?: string | null;
             /** Target */
             target: number;
             /** Title */

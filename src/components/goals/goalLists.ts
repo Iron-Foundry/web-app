@@ -11,7 +11,14 @@ export function shareOf(goal: PublicGoal): number {
   return goal.target > 0 ? Math.min(1, goal.current / goal.target) : 0;
 }
 
-export const doneIn = (goals: PublicGoal[]): number => goals.filter((goal) => shareOf(goal) === 1).length;
+/** When a goal carried over from an earlier year started, as "March 2025". Only the year where the day is not known, and null for a goal of its own year. */
+export function carriedStart({ carried_from, started_on }: Pick<PublicGoal, "carried_from" | "started_on">): string | null {
+  if (!carried_from) return null;
+  if (!started_on) return String(carried_from);
+  return new Date(started_on).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+export const doneIn =(goals: PublicGoal[]): number => goals.filter((goal) => shareOf(goal) === 1).length;
 
 /** The players with goals in a year, each with only those goals. */
 export function listsOf(lists: GoalList[], year: number): GoalList[] {

@@ -10,6 +10,9 @@ export interface Goal {
   year: number;
   wmMetricType?: "skill_xp" | "boss_kc" | "activity";
   wmMetric?: string;
+  /** The server sets both, and ignores what a save sends. */
+  started_on?: string | null;
+  carried_from?: number | null;
 }
 
 export interface GoalFormData {

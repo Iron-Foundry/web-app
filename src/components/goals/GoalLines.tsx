@@ -1,6 +1,6 @@
 import type { PublicGoal } from "@/api/goals";
 import { CATEGORY_STYLES } from "@/types/goals";
-import { shareOf } from "./goalLists";
+import { carriedStart, shareOf } from "./goalLists";
 
 /** How far a goal is: a bar with its numbers, or only its state for a goal without a count. */
 function Progress({ goal }: { goal: PublicGoal }): React.ReactElement {
@@ -16,13 +16,18 @@ function Progress({ goal }: { goal: PublicGoal }): React.ReactElement {
   );
 }
 
+function Name({ goal }: { goal: PublicGoal }): React.ReactElement {
+  const start = carriedStart(goal);
+  return <b>{goal.title}{start && <span className="cg-start">Started {start}</span>}</b>;
+}
+
 /** The goals of a player, each with its progress under it. */
 export function GoalLines({ goals }: { goals: PublicGoal[] }): React.ReactElement {
   return (
     <ul className="cg-lines">
       {goals.map((goal) => (
         <li key={goal.id}>
-          <div className="cg-line"><p><b>{goal.title}</b><span className={`cg-kind is-${goal.category}`}>{CATEGORY_STYLES[goal.category].label}</span></p><Progress goal={goal} /></div>
+          <div className="cg-line"><p><Name goal={goal} /><span className={`cg-kind is-${goal.category}`}>{CATEGORY_STYLES[goal.category].label}</span></p><Progress goal={goal} /></div>
         </li>
       ))}
     </ul>
