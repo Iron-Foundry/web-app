@@ -7,6 +7,7 @@ export const NAV_SECTIONS = [
       { to: "/about", label: "About" },
       { to: "/rules", label: "Rules" },
       { to: "/staff", label: "Our Team" },
+      { to: "/calendar", label: "Calendar" },
     ],
   },
   {
@@ -16,8 +17,6 @@ export const NAV_SECTIONS = [
       { to: "/leaderboards", label: "Leaderboards" },
       { to: "/competitions", label: "Competitions" },
       { to: "/goals", label: "Clan Goals" },
-      { to: "/calendar", label: "Calendar" },
-      { to: "/parties", label: "Parties" },
       { to: "/activities/frenzy", label: "PVM Frenzy" },
       { to: "/activities/tilerace", label: "Tile Race" },
     ],

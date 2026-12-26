@@ -17,12 +17,6 @@ export const queryKeys = {
     metricMap: () => ["competitions", "metric-map"] as const,
     overtime: (id: number, metric: string, limit?: number) => ["competitions", id, "overtime", metric, limit] as const,
   },
-  parties: {
-    list: () => ["parties"] as const,
-    chat: (id: string) => ["parties", id, "chat"] as const,
-    notificationCategories: () => ["parties", "notification-categories"] as const,
-    notificationPreferences: () => ["parties", "notification-preferences"] as const,
-  },
   members: {
     accounts: () => ["members", "accounts"] as const,
     myGoals: (rsn: string) => ["members", "my-goals", rsn] as const,

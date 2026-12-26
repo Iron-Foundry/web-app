@@ -11,7 +11,6 @@ import { leaderboardsKcRoute } from "./leaderboards/kc";
 import { leaderboardsClogRoute } from "./leaderboards/clog";
 import { leaderboardsCluescrollsRoute } from "./leaderboards/cluescrolls";
 import { leaderboardsRankingRoute } from "./leaderboards/ranking";
-import { partiesRoute } from "./parties";
 import { competitionsRoute } from "./competitions";
 import { competitionDetailRoute } from "./competitions.$compId";
 import { pluginsLayoutRoute } from "./plugins/_layout";
@@ -95,7 +94,6 @@ export const routeTree = rootRoute.addChildren([
   authCallbackRoute,
   loginRoute,
   leaderboardsTree,
-  partiesRoute,
   competitionsRoute,
   competitionDetailRoute,
   frenzyRoute,

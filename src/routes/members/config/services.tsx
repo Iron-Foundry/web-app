@@ -1033,7 +1033,6 @@ const SERVICE_LABELS: Record<string, string> = {
   competition_snapshot: "Competition Snapshots",
   metric_compaction: "Metric Compaction",
   discord_chat: "Discord Chat Relay",
-  party_expiry: "Party Expiry",
 };
 
 function ServiceSwitch({

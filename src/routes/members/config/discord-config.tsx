@@ -26,7 +26,6 @@ import type {
   ActionLogFeatureConfig,
   BroadcastFeatureConfig,
   JoinRolesFeatureConfig,
-  PartyPanelFeatureConfig,
 } from "@/api/config";
 
 registerPage({
@@ -52,7 +51,6 @@ interface PageData {
   actionLog: ActionLogFeatureConfig;
   broadcast: BroadcastFeatureConfig;
   joinRoles: JoinRolesFeatureConfig;
-  partyPanel: PartyPanelFeatureConfig;
   rolePanels: RolePanel[];
 }
 
@@ -399,24 +397,6 @@ function JoinRolesSection({
   );
 }
 
-function PartyPanelSection({ data, channels }: { data: PartyPanelFeatureConfig; channels: DiscordChannelsResponse }) {
-  return (
-    <div className="space-y-3">
-      <h3 className="text-sm font-semibold">Party Panel</h3>
-      <p className="text-sm text-muted-foreground">
-        Party panel channel and message IDs are managed by the bot. Configure the panel channel via
-        Discord slash commands.
-      </p>
-      <div className="grid grid-cols-[12rem_1fr] gap-x-4 gap-y-2 max-w-lg">
-        <span className="text-sm text-muted-foreground">Channel</span>
-        <span className="text-sm">{data.channel_id ? channelLabel(data.channel_id, channels) : "-"}</span>
-        <span className="text-sm text-muted-foreground">Message ID</span>
-        <span className="text-sm font-mono">{data.message_id || "-"}</span>
-      </div>
-    </div>
-  );
-}
-
 function FeatureChannelsTab({ data, roles, channels }: { data: PageData; roles: DiscordRole[]; channels: DiscordChannelsResponse }) {
   return (
     <div className="space-y-6">
@@ -425,8 +405,6 @@ function FeatureChannelsTab({ data, roles, channels }: { data: PageData; roles: 
       <BroadcastSection data={data.broadcast} roles={roles} channels={channels} />
       <Separator />
       <JoinRolesSection data={data.joinRoles} roles={roles} />
-      <Separator />
-      <PartyPanelSection data={data.partyPanel} channels={channels} />
     </div>
   );
 }
@@ -788,7 +766,6 @@ const EMPTY_DISCORD_ROLES: DiscordRolesConfig = { staff_role_id: "", senior_staf
 const EMPTY_ACTION_LOG: ActionLogFeatureConfig = { forum_channel_id: "", enabled: true };
 const EMPTY_BROADCAST: BroadcastFeatureConfig = { role_id: "" };
 const EMPTY_JOIN_ROLES: JoinRolesFeatureConfig = { role_ids: [] };
-const EMPTY_PARTY_PANEL: PartyPanelFeatureConfig = { channel_id: "", message_id: "" };
 
 function unwrap<T>(result: PromiseSettledResult<T>, fallback: T): T {
   return result.status === "fulfilled" ? result.value : fallback;
@@ -808,11 +785,10 @@ export function DiscordConfigPage() {
       configApi.getActionLogConfig(),
       configApi.getBroadcastConfig(),
       configApi.getJoinRolesConfig(),
-      configApi.getPartyPanelConfig(),
       discordApi.listRolePanels(),
-    ]).then(([rolesRes, channelsRes, emojisRes, discordRoles, actionLog, broadcast, joinRoles, partyPanel, rolePanelsRes]) => {
+    ]).then(([rolesRes, channelsRes, emojisRes, discordRoles, actionLog, broadcast, joinRoles, rolePanelsRes]) => {
       // A save replaces the stored value, so an editor over a value that did not load can erase it.
-      if ([discordRoles, actionLog, broadcast, joinRoles, partyPanel, rolePanelsRes].some((one) => one.status === "rejected")) {
+      if ([discordRoles, actionLog, broadcast, joinRoles, rolePanelsRes].some((one) => one.status === "rejected")) {
         setError("Failed to load config. Check that the API is running and you have permission.");
         return;
       }
@@ -827,7 +803,6 @@ export function DiscordConfigPage() {
         actionLog: unwrap(actionLog, EMPTY_ACTION_LOG),
         broadcast: unwrap(broadcast, EMPTY_BROADCAST),
         joinRoles: unwrap(joinRoles, EMPTY_JOIN_ROLES),
-        partyPanel: unwrap(partyPanel, EMPTY_PARTY_PANEL),
         rolePanels: rolePanelsRes.status === "fulfilled" ? rolePanelsRes.value.panels : [],
       });
     });

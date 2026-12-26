@@ -19,13 +19,13 @@ describe("apiFetch", () => {
         headers: { "Content-Type": "application/json" },
       }),
     );
-    const body = await apiFetch<{ id: string }>("/parties/abc");
+    const body = await apiFetch<{ id: string }>("/music/playlists/abc");
     expect(body).toEqual({ id: "abc" });
   });
 
   test("returns undefined for 204 No Content", async () => {
     stubFetch(new Response(null, { status: 204 }));
-    const body = await apiFetch<void>("/parties/abc", { method: "DELETE" });
+    const body = await apiFetch<void>("/music/playlists/abc", { method: "DELETE" });
     expect(body).toBeUndefined();
   });
 
@@ -56,7 +56,7 @@ describe("apiFetch", () => {
       ),
     );
     try {
-      await apiFetch("/parties/", { method: "POST" });
+      await apiFetch("/music/playlists", { method: "POST" });
       throw new Error("expected apiFetch to throw");
     } catch (err) {
       expect((err as ApiRequestError).message).toBe("field required");

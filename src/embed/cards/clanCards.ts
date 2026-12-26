@@ -19,7 +19,6 @@ const PAGES: Record<string, { title: string; loop: string }> = {
   staff: { title: "Our Team", loop: "home" },
   members: { title: "Members Area", loop: "home" },
   calendar: { title: "Clan Calendar", loop: "home" },
-  parties: { title: "Active Parties", loop: "home" },
   feedback: { title: "Feedback Board", loop: "lake" },
   resources: { title: "Guides", loop: "guide" },
   plugins: { title: "Plugins", loop: "guide" },

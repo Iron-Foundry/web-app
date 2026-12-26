@@ -1,5 +1,4 @@
 import { apiFetch } from "./client";
-import type { NotificationCategory } from "@/types/parties";
 
 interface RankMapping {
   discord_role_id: string;
@@ -41,11 +40,6 @@ export interface BroadcastFeatureConfig {
 
 export interface JoinRolesFeatureConfig {
   role_ids: string[];
-}
-
-export interface PartyPanelFeatureConfig {
-  channel_id: string;
-  message_id: string;
 }
 
 export interface TicketFeaturesConfig {
@@ -114,20 +108,6 @@ export const configApi = {
       body: JSON.stringify(data),
     }),
 
-  getNotificationCategories: () =>
-    apiFetch<{ categories: NotificationCategory[] }>(
-      "/config/party-notification-categories"
-    ).then((d) => d.categories),
-
-  updateNotificationCategories: (data: NotificationCategory[]) =>
-    apiFetch<{ categories: NotificationCategory[] }>(
-      "/config/party-notification-categories",
-      {
-        method: "PUT",
-        body: JSON.stringify({ categories: data }),
-      }
-    ),
-
   getRankingConfig: () => apiFetch<RankingConfig>("/config/ranking"),
 
   updateRankingConfig: (data: RankingConfig) =>
@@ -180,8 +160,6 @@ export const configApi = {
       method: "PUT",
       body: JSON.stringify(data),
     }),
-
-  getPartyPanelConfig: () => apiFetch<PartyPanelFeatureConfig>("/config/discord-feature/party-panel"),
 
   getTicketFeatures: () => apiFetch<TicketFeaturesConfig>("/config/ticket-features"),
 

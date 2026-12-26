@@ -14,6 +14,7 @@ component. Entries land under Unreleased until then.
 
 ### Removed
 
+- Parties: the `/parties` page with its menu link and link card, the Notification Categories tab of Rank Mappings, and the Party Panel section of Discord Config.
 - The Teamup calendar on the Calendar page.
 - The Trackscape option of the source filter on the staff frenzy Submissions table.
 - The WebSocket view of the staff Services page, with its connected clients, active guilds and dispatched messages. The plugin sockets it counted are gone. The `clansocket` module of api-backend shows the clan chat lines by kind, as a stacked chart and a totals table.
@@ -21,7 +22,7 @@ component. Entries land under Unreleased until then.
 
 ### Added
 
-- The Calendar page shows competitions, PVM Frenzy, Tile Race and the scheduled events of the Discord server together. The timeline holds thirteen weeks, with a boss and the first places on each event. The list shows the events by day beside a reader. An event opens with its text, its facts, its standings and the interested members. Staff with the edit permission of the `calendar` page can upload a banner to an event and remove it. Staff create, edit and cancel Discord events there, in a form that shows the finished event beside its fields.
+- The Calendar page, in the Foundry menu, shows competitions, PVM Frenzy, Tile Race and the scheduled events of the Discord server together. The timeline holds thirteen weeks, with a boss and the first places on each event. The list shows the events by day beside a reader. An event opens with its text, its facts, its standings and the interested members. Staff with the edit permission of the `calendar` page can upload a banner to an event and remove it. Staff create, edit and cancel Discord events there, in a form that shows the finished event beside its fields.
 - The Suggestions and Bug Reports pages of the members area have a submit button. It opens the form of the Feedback Board, and the new post shows at the top of the list.
 - A link to the site shows a moving card in the lava look. Home shows a player of each clan gem on the shore of the lake, with the members, the loot value and the total EHB. Each leaderboard has its own card, and Ranking and Collection Logs show the top 3. A competition shows its boss behind the podium, its dates and its top 3. A guide, a plugin and a member have their own text, Clan Rules shows all six rules, and the other pages show their title. An app that plays no moving images shows the first frame. The Export Top 5 image has the same look.
 - Home and the leaderboards have the lava look. On Home, one stream of metal runs down the page past the raids, the clan's numbers, the achievements and the ranks, and cools behind the reader. Under reduced motion the stream stands still.
@@ -44,7 +45,7 @@ component. Entries land under Unreleased until then.
 
 - A Group button on a frenzy KC milestone adds up to two more bosses whose kills count towards the same tiers. The milestone is named for its bosses, such as `Callisto / Artio`. Calculate uses the average of their EHB rates, and the rate line names each boss's rate. No boss of a group shows in another row's search.
 
-- A Clan Goals page at `/goals`, in the Community menu. It shows the goals of all members by year, with a player search and the open player beside the list. A member adds and edits their own goals there.
+- A Clan Goals page at `/goals`, in the Community menu. It shows the goals of all members by year, with a player search and the open player beside the list. A member sees their own goals in a part over the list, and edits, removes or marks them as complete there. Unfinished goals move on to the next year with their progress.
 
 ### Changed
 

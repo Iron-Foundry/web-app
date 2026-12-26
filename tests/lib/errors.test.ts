@@ -4,8 +4,8 @@ import { getErrorMessage } from "@/lib/errors";
 
 describe("getErrorMessage", () => {
   test("uses ApiRequestError message", () => {
-    const err = new ApiRequestError(404, "NOT_FOUND", "Party not found");
-    expect(getErrorMessage(err)).toBe("Party not found");
+    const err = new ApiRequestError(404, "NOT_FOUND", "Playlist not found");
+    expect(getErrorMessage(err)).toBe("Playlist not found");
   });
 
   test("uses a plain Error message", () => {
