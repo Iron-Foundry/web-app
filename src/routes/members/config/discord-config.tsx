@@ -16,6 +16,7 @@ import {
 import { useRef } from "react";
 import { Plus, Trash2, ChevronDown, ChevronRight, SmilePlus } from "lucide-react";
 import { registerPage } from "@/lib/permissions";
+import { channelLabel } from "@/lib/discordChannels";
 import { cn } from "@/lib/utils";
 import { discordApi } from "@/api/discord";
 import { configApi } from "@/api/config";
@@ -398,7 +399,7 @@ function JoinRolesSection({
   );
 }
 
-function PartyPanelSection({ data }: { data: PartyPanelFeatureConfig }) {
+function PartyPanelSection({ data, channels }: { data: PartyPanelFeatureConfig; channels: DiscordChannelsResponse }) {
   return (
     <div className="space-y-3">
       <h3 className="text-sm font-semibold">Party Panel</h3>
@@ -407,8 +408,8 @@ function PartyPanelSection({ data }: { data: PartyPanelFeatureConfig }) {
         Discord slash commands.
       </p>
       <div className="grid grid-cols-[12rem_1fr] gap-x-4 gap-y-2 max-w-lg">
-        <span className="text-sm text-muted-foreground">Channel ID</span>
-        <span className="text-sm font-mono">{data.channel_id || "-"}</span>
+        <span className="text-sm text-muted-foreground">Channel</span>
+        <span className="text-sm">{data.channel_id ? channelLabel(data.channel_id, channels) : "-"}</span>
         <span className="text-sm text-muted-foreground">Message ID</span>
         <span className="text-sm font-mono">{data.message_id || "-"}</span>
       </div>
@@ -425,7 +426,7 @@ function FeatureChannelsTab({ data, roles, channels }: { data: PageData; roles: 
       <Separator />
       <JoinRolesSection data={data.joinRoles} roles={roles} />
       <Separator />
-      <PartyPanelSection data={data.partyPanel} />
+      <PartyPanelSection data={data.partyPanel} channels={channels} />
     </div>
   );
 }
@@ -579,12 +580,14 @@ function EmojiPicker({
 function RolePanelEditor({
   panel,
   roles,
+  channels,
   guildEmojis,
   onSaved,
   onDeleted,
 }: {
   panel: RolePanel;
   roles: DiscordRole[];
+  channels: DiscordChannelsResponse;
   guildEmojis: GuildEmoji[];
   onSaved: (updated: RolePanel) => void;
   onDeleted: (panelId: string) => void;
@@ -660,7 +663,7 @@ function RolePanelEditor({
         <div className="flex items-center gap-2">
           {expanded ? <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" /> : <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />}
           <span className="text-sm font-medium">{title || "(untitled)"}</span>
-          <span className="text-xs text-muted-foreground font-mono">{panel.channel_id}</span>
+          <span className="text-xs text-muted-foreground">{channelLabel(panel.channel_id, channels)}</span>
         </div>
         <span className="text-xs text-muted-foreground">{panelRoles.length} role{panelRoles.length !== 1 ? "s" : ""}</span>
       </button>
@@ -742,7 +745,7 @@ function RolePanelEditor({
   );
 }
 
-function RolePanelsTab({ initialPanels, roles, guildEmojis }: { initialPanels: RolePanel[]; roles: DiscordRole[]; guildEmojis: GuildEmoji[] }) {
+function RolePanelsTab({ initialPanels, roles, channels, guildEmojis }: { initialPanels: RolePanel[]; roles: DiscordRole[]; channels: DiscordChannelsResponse; guildEmojis: GuildEmoji[] }) {
   const [panels, setPanels] = useState<RolePanel[]>(initialPanels);
 
   function handleSaved(updated: RolePanel) {
@@ -767,6 +770,7 @@ function RolePanelsTab({ initialPanels, roles, guildEmojis }: { initialPanels: R
             key={panel.panel_id}
             panel={panel}
             roles={roles}
+            channels={channels}
             guildEmojis={guildEmojis}
             onSaved={handleSaved}
             onDeleted={handleDeleted}
@@ -807,8 +811,8 @@ export function DiscordConfigPage() {
       configApi.getPartyPanelConfig(),
       discordApi.listRolePanels(),
     ]).then(([rolesRes, channelsRes, emojisRes, discordRoles, actionLog, broadcast, joinRoles, partyPanel, rolePanelsRes]) => {
-      // Config endpoints are required - fail hard if they reject
-      if (discordRoles.status === "rejected" || actionLog.status === "rejected") {
+      // A save replaces the stored value, so an editor over a value that did not load can erase it.
+      if ([discordRoles, actionLog, broadcast, joinRoles, partyPanel, rolePanelsRes].some((one) => one.status === "rejected")) {
         setError("Failed to load config. Check that the API is running and you have permission.");
         return;
       }
@@ -856,7 +860,7 @@ export function DiscordConfigPage() {
           <FeatureChannelsTab data={pageData} roles={pageData.roles} channels={pageData.channels} />
         </Tabs.Content>
         <Tabs.Content value="role-panels">
-          <RolePanelsTab initialPanels={pageData.rolePanels} roles={pageData.roles} guildEmojis={pageData.guildEmojis} />
+          <RolePanelsTab initialPanels={pageData.rolePanels} roles={pageData.roles} channels={pageData.channels} guildEmojis={pageData.guildEmojis} />
         </Tabs.Content>
       </Tabs.Root>
     </div>

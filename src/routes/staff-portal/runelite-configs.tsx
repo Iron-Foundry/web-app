@@ -62,6 +62,7 @@ export function RuneliteConfigsPage() {
 
   const [configs, setConfigs] = useState<RuneLiteConfig[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [newType, setNewType] = useState(RUNELITE_OBJECT_TYPES[0]?.value ?? "");
   const [editorType, setEditorType] = useState<string | null>(null);
   const [editTarget, setEditTarget] = useState<RuneLiteConfig | null>(null);
@@ -70,7 +71,7 @@ export function RuneliteConfigsPage() {
     runeliteConfigsApi
       .list()
       .then((all) => setConfigs(all.filter(isShownConfig)))
-      .catch(() => {})
+      .catch(() => setHasLoadFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -138,6 +139,8 @@ export function RuneliteConfigsPage() {
 
       {loading ? (
         <p className="text-sm text-muted-foreground">Loading...</p>
+      ) : hasLoadFailed ? (
+        <p className="text-sm text-destructive">Failed to load the config objects.</p>
       ) : configs.length === 0 ? (
         <p className="text-sm text-muted-foreground">No config objects yet.</p>
       ) : (

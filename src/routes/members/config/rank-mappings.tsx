@@ -33,6 +33,7 @@ interface RankMapping {
 function RankMappingsTab() {
   const [mappings, setMappings] = useState<RankMapping[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +50,7 @@ function RankMappingsTab() {
           order: m.order ?? 0,
         }))
       ))
-      .catch(() => setError("Failed to load rank mappings."))
+      .catch(() => setHasLoadFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -103,6 +104,8 @@ function RankMappingsTab() {
   }, {});
 
   if (loading) return <p className="text-sm text-muted-foreground">Loading...</p>;
+  // A save replaces all stored mappings, so a list that did not load gets no editor.
+  if (hasLoadFailed) return <p className="text-sm text-destructive">Failed to load rank mappings.</p>;
 
   return (
     <div className="space-y-4">
@@ -172,6 +175,7 @@ interface NotificationCategory {
 function NotificationCategoriesTab() {
   const [categories, setCategories] = useState<NotificationCategory[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -186,7 +190,7 @@ function NotificationCategoriesTab() {
           label: c.label ?? "",
         }))
       ))
-      .catch(() => setError("Failed to load notification categories."))
+      .catch(() => setHasLoadFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -234,6 +238,8 @@ function NotificationCategoriesTab() {
   }
 
   if (loading) return <p className="text-sm text-muted-foreground">Loading...</p>;
+  // A save replaces all stored categories, so a list that did not load gets no editor.
+  if (hasLoadFailed) return <p className="text-sm text-destructive">Failed to load notification categories.</p>;
 
   return (
     <div className="space-y-4">

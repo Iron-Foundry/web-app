@@ -43,6 +43,7 @@ export function StaffContentPage() {
 
   const [entries, setEntries] = useState<DeprecatedEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
   function load() {
@@ -50,9 +51,9 @@ export function StaffContentPage() {
     fetch(`${API_URL}/content/deprecated-entries`, {
       headers: getAuthHeaders(),
     })
-      .then((r) => r.json() as Promise<DeprecatedEntry[]>)
-      .then(setEntries)
-      .catch(() => {})
+      .then((r) => (r.ok ? (r.json() as Promise<DeprecatedEntry[]>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((all) => { setEntries(all); setHasLoadFailed(false); })
+      .catch(() => setHasLoadFailed(true))
       .finally(() => setLoading(false));
   }
 
@@ -94,7 +95,9 @@ export function StaffContentPage() {
 
       {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
 
-      {!loading && entries.length === 0 && (
+      {!loading && hasLoadFailed && <p className="text-sm text-destructive">Failed to load the deprecated entries.</p>}
+
+      {!loading && !hasLoadFailed && entries.length === 0 && (
         <p className="text-sm text-muted-foreground">No deprecated entries.</p>
       )}
 

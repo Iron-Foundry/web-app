@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ComposedChart,
@@ -950,6 +950,8 @@ function ServiceDetailPanel({ svc }: { svc: ServiceStatus }) {
 
   const modules = data?.modules ?? [];
   const activeModule = modules.includes(selectedModule) ? selectedModule : (modules[0] ?? selectedModule);
+  // The first answer names the modules of the service. Without the default one, the panel loads the first of them.
+  useEffect(() => setSelectedModule(activeModule), [activeModule]);
 
   return (
     <Card className="mt-2">
@@ -1330,7 +1332,7 @@ export function ServicesPage() {
                   Close
                 </Button>
               </div>
-              <ServiceDetailPanel svc={selectedService} />
+              <ServiceDetailPanel key={selectedService.service_name} svc={selectedService} />
             </div>
           )}
         </>

@@ -195,13 +195,13 @@ function TicketTypeCard({ config, onSaved, showRankImages }: CardProps) {
       ...prev,
       images: [...prev.images.filter((i) => i.name !== img.name), img],
     }));
-    onSaved({ ...local, images: [...local.images.filter((i) => i.name !== img.name), img] });
+    onSaved({ ...config, images: [...config.images.filter((i) => i.name !== img.name), img] });
   }
 
   function onImageDeleted(name: string) {
-    const next = local.images.filter((i) => i.name !== name);
+    const next = config.images.filter((i) => i.name !== name);
     setLocal((prev) => ({ ...prev, images: next }));
-    onSaved({ ...local, images: next });
+    onSaved({ ...config, images: next });
   }
 
   const row = "grid grid-cols-[9rem_1fr] items-center gap-x-4 gap-y-3";

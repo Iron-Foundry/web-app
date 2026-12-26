@@ -3,7 +3,9 @@ import { Tabs } from "radix-ui";
 import { API_URL, getAuthHeaders } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useRankingStats } from "@/hooks/useLeaderboards";
 import { registerPage } from "@/lib/permissions";
+import { ranksInUse } from "@/lib/rankingRanks";
 import { cn } from "@/lib/utils";
 import { BarChart2, RefreshCw, TrendingUp, TrendingDown, Minus, X } from "lucide-react";
 
@@ -127,6 +129,7 @@ interface StatusInfo {
 
 function StatusCard() {
   const [status, setStatus] = useState<StatusInfo | null>(null);
+  const [runError, setRunError] = useState<string | null>(null);
 
   function fetchStatus() {
     return fetch(`${API_URL}/ranking/status`, { headers: getAuthHeaders() })
@@ -160,7 +163,13 @@ function StatusCard() {
   }, [status?.is_running]);
 
   async function triggerRun() {
-    await fetch(`${API_URL}/ranking/run`, { method: "POST", headers: getAuthHeaders() });
+    setRunError(null);
+    try {
+      const r = await fetch(`${API_URL}/ranking/run`, { method: "POST", headers: getAuthHeaders() });
+      if (!r.ok) setRunError(`The run did not start (${r.status}).`);
+    } catch {
+      setRunError("Network error.");
+    }
     await fetchStatus();
   }
 
@@ -183,6 +192,7 @@ function StatusCard() {
         {running && (
           <span className="text-xs text-muted-foreground animate-pulse">Ranking in progress…</span>
         )}
+        {runError && <span className="text-destructive text-xs">{runError}</span>}
         {!running && status?.last_error && (
           <span className="text-destructive text-xs break-all">Error: {status.last_error}</span>
         )}
@@ -211,18 +221,19 @@ interface PlayerResult {
 interface ResultsData {
   players: PlayerResult[];
   total: number;
-  breakdown: {
-    avg_boss_pct: number;
-    avg_skill_pct: number;
-    rank_distribution: Record<string, number>;
-  };
 }
 
-const ALL_RANKS = ["Rank 6", "Rank 5", "Rank 4", "Rank 3", "Rank 2", "Rank 1", "No Rank"];
+const RANK_FILLS: Record<string, string> = {
+  "Rank 10": "bg-red-500", "Rank 9": "bg-pink-500", "Rank 8": "bg-purple-500", "Rank 7": "bg-indigo-500",
+  "Rank 6": "bg-yellow-500", "Rank 5": "bg-amber-500", "Rank 4": "bg-orange-500",
+  "Rank 3": "bg-blue-500", "Rank 2": "bg-green-500", "Rank 1": "bg-muted-foreground",
+  "No Rank": "bg-muted",
+};
 
 function ResultsTab() {
   const [data, setData] = useState<ResultsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [rankFilter, setRankFilter] = useState<string | null>(null);
   const [page, setPage] = useState(0);
   const pageSize = 50;
@@ -235,13 +246,14 @@ function ResultsTab() {
     });
     if (rankFilter) params.set("rank_filter", rankFilter);
     fetch(`${API_URL}/ranking/results?${params}`, { headers: getAuthHeaders() })
-      .then((r) => r.json())
-      .then(setData)
-      .catch(() => null)
+      .then((r) => (r.ok ? (r.json() as Promise<ResultsData>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((next) => { setData(next); setHasLoadFailed(false); })
+      .catch(() => setHasLoadFailed(true))
       .finally(() => setLoading(false));
   }, [page, rankFilter]);
 
-  const breakdown = data?.breakdown;
+  const { data: breakdown } = useRankingStats();
+  const ranks = ranksInUse(breakdown?.rank_distribution ?? {});
 
   return (
     <div className="space-y-4">
@@ -255,7 +267,7 @@ function ResultsTab() {
             <p className="text-xs text-muted-foreground mb-1">Skills contribution</p>
             <p className="text-2xl font-bold text-foreground">{breakdown.avg_skill_pct}%</p>
           </div>
-          {["Rank 6", "Rank 5"].map((r) => (
+          {ranks.slice(0, 2).map((r) => (
             <div key={r} className="rounded-lg border border-border bg-card p-3 text-center">
               <p className={cn("text-xs mb-1", rankColor(r))}>{r}</p>
               <p className="text-2xl font-bold">{breakdown.rank_distribution[r] ?? 0}</p>
@@ -266,15 +278,10 @@ function ResultsTab() {
 
       {breakdown && (
         <div className="flex gap-1 h-2 rounded-full overflow-hidden">
-          {ALL_RANKS.map((r) => {
+          {ranks.map((r) => {
             const count = breakdown.rank_distribution[r] ?? 0;
-            const pct = data ? (count / data.total) * 100 : 0;
-            const colors: Record<string, string> = {
-              "Rank 6": "bg-yellow-500", "Rank 5": "bg-amber-500", "Rank 4": "bg-orange-500",
-              "Rank 3": "bg-blue-500", "Rank 2": "bg-green-500", "Rank 1": "bg-muted-foreground",
-              "No Rank": "bg-muted",
-            };
-            return <div key={r} className={cn("transition-all", colors[r])} style={{ width: `${pct}%` }} title={`${r}: ${count}`} />;
+            const pct = breakdown.total > 0 ? (count / breakdown.total) * 100 : 0;
+            return <div key={r} className={cn("transition-all", RANK_FILLS[r])} style={{ width: `${pct}%` }} title={`${r}: ${count}`} />;
           })}
         </div>
       )}
@@ -285,9 +292,9 @@ function ResultsTab() {
           className={cn("rounded-full px-3 py-1 text-xs font-medium transition-colors border",
             !rankFilter ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}
         >
-          All ({data?.total ?? 0})
+          All ({breakdown?.total ?? 0})
         </button>
-        {ALL_RANKS.map((r) => (
+        {ranks.map((r) => (
           <button
             key={r}
             onClick={() => { setRankFilter(r); setPage(0); }}
@@ -301,6 +308,8 @@ function ResultsTab() {
 
       {loading ? (
         <p className="text-sm text-muted-foreground">Loading…</p>
+      ) : hasLoadFailed ? (
+        <p className="text-sm text-destructive">Failed to load the ranking.</p>
       ) : (
         <div className="rounded-lg border border-border overflow-hidden">
           <table className="w-full text-sm">
@@ -396,8 +405,8 @@ function ConfigTab() {
 
   useEffect(() => {
     fetch(`${API_URL}/config/ranking`, { headers: getAuthHeaders() })
-      .then((r) => r.json())
-      .then((data: RankingConfig) => setConfig(data))
+      .then((r) => (r.ok ? (r.json() as Promise<RankingConfig>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then(setConfig)
       .catch(() => setError("Failed to load ranking config."))
       .finally(() => setLoading(false));
   }, []);
@@ -752,15 +761,10 @@ function ConfigTab() {
             </div>
 
             <div className="flex gap-1 h-1.5 rounded-full overflow-hidden">
-              {ALL_RANKS.map((r) => {
+              {ranksInUse(preview.breakdown.rank_distribution).map((r) => {
                 const count = preview.breakdown.rank_distribution[r] ?? 0;
                 const pct = preview.players.length > 0 ? (count / preview.players.length) * 100 : 0;
-                const colors: Record<string, string> = {
-                  "Rank 6": "bg-yellow-500", "Rank 5": "bg-amber-500", "Rank 4": "bg-orange-500",
-                  "Rank 3": "bg-blue-500", "Rank 2": "bg-green-500", "Rank 1": "bg-muted-foreground",
-                  "No Rank": "bg-muted",
-                };
-                return <div key={r} className={colors[r]} style={{ width: `${pct}%` }} title={`${r}: ${count}`} />;
+                return <div key={r} className={RANK_FILLS[r]} style={{ width: `${pct}%` }} title={`${r}: ${count}`} />;
               })}
             </div>
           </div>

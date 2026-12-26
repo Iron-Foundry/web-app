@@ -242,9 +242,9 @@ function AssignDialog({
     setSelected(null);
     setError(null);
     fetch(`${API_URL}/badges/${badge.id}/members`, { headers: authHeaders() })
-      .then((r) => r.ok ? r.json() as Promise<BadgeMember[]> : Promise.resolve([]))
+      .then((r) => r.ok ? r.json() as Promise<BadgeMember[]> : Promise.reject(new Error(`HTTP ${r.status}`)))
       .then(setMembers)
-      .catch(() => {})
+      .catch(() => { setMembers([]); setError("Failed to load the members of this badge."); })
       .finally(() => setLoadingMembers(false));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, badge]);
@@ -314,10 +314,11 @@ function AssignDialog({
 
   async function handleRevoke(userId: number) {
     if (!badge) return;
-    await fetch(`${API_URL}/badges/${badge.id}/assign/${userId}`, {
+    const r = await fetch(`${API_URL}/badges/${badge.id}/assign/${userId}`, {
       method: "DELETE",
       headers: authHeaders(),
     });
+    if (!r.ok) { setError(`Error ${r.status}`); return; }
     setMembers((prev) => prev.filter((m) => m.discord_user_id !== userId));
   }
 
@@ -405,6 +406,7 @@ export function BadgesPage() {
   const effectiveRoles = useEffectiveRoles(user?.effective_roles ?? []);
   const [badges, setBadges] = useState<BadgeEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<BadgeEntry | null>(null);
   const [assignTarget, setAssignTarget] = useState<BadgeEntry | null>(null);
@@ -416,9 +418,9 @@ export function BadgesPage() {
 
   useEffect(() => {
     fetch(`${API_URL}/badges`, { headers: authHeaders })
-      .then((r) => r.ok ? r.json() as Promise<BadgeEntry[]> : Promise.resolve([]))
+      .then((r) => r.ok ? r.json() as Promise<BadgeEntry[]> : Promise.reject(new Error(`HTTP ${r.status}`)))
       .then(setBadges)
-      .catch(() => {})
+      .catch(() => setHasLoadFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -456,6 +458,8 @@ export function BadgesPage() {
 
       {loading ? (
         <p className="text-sm text-muted-foreground">Loading…</p>
+      ) : hasLoadFailed ? (
+        <p className="text-sm text-destructive">Failed to load the badges.</p>
       ) : badges.length === 0 ? (
         <p className="text-sm text-muted-foreground">No badges created yet.</p>
       ) : (

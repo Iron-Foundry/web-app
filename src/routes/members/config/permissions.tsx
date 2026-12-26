@@ -111,6 +111,7 @@ export function PermissionsPage() {
   const [local, setLocal] = useState<PagePermissionsMap>({});
   const [adminBypassRoles, setAdminBypassRoles] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [roleOptions, setRoleOptions] = useState<{ id: string; label: string }[]>([]);
@@ -120,16 +121,15 @@ export function PermissionsPage() {
 
   useEffect(() => {
     const permissionsReq = fetch(`${API_URL}/config/page-permissions`, { headers: authHeaders })
-      .then((r) => (r.ok ? r.json() : Promise.resolve({ pages: {}, admin_bypass_roles: [] })))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((data: { pages: PagePermissionsMap; admin_bypass_roles?: string[] }) => {
         setSaved(data.pages ?? {});
         setLocal(data.pages ?? {});
         setAdminBypassRoles(data.admin_bypass_roles ?? []);
-      })
-      .catch(() => {});
+      });
 
     const rankMappingsReq = fetch(`${API_URL}/config/rank-mappings`, { headers: authHeaders })
-      .then((r) => (r.ok ? r.json() : Promise.resolve({ mappings: [] })))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((data: { mappings: { label: string; discord_role_id: string }[] }) => {
         const seen = new Set<string>();
         const opts = (data.mappings ?? [])
@@ -142,10 +142,11 @@ export function PermissionsPage() {
             return acc;
           }, []);
         if (opts.length > 0) setRoleOptions(opts);
-      })
-      .catch(() => {});
+      });
 
-    Promise.all([permissionsReq, rankMappingsReq]).finally(() => setLoading(false));
+    Promise.all([permissionsReq, rankMappingsReq])
+      .catch(() => setHasLoadFailed(true))
+      .finally(() => setLoading(false));
   }, []);
 
   function toggleRoleAction(
@@ -204,6 +205,8 @@ export function PermissionsPage() {
   if (loading) {
     return <p className="text-muted-foreground">Loading...</p>;
   }
+  // A save replaces all stored permissions, so a list that did not load gets no editor.
+  if (hasLoadFailed) return <p className="text-sm text-destructive">Failed to load the page permissions.</p>;
 
   return (
     <div className="mx-auto max-w-3xl w-full space-y-5 py-6">
