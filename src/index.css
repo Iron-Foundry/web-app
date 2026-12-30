@@ -16,6 +16,8 @@
 @import "../styles/calendar.css";
 @import "../styles/frenzy.css";
 @import "../styles/frenzy-board.css";
+@import "../styles/control-panel.css";
+@import "../styles/control-panel-pages.css";
 
 @layer base {
   html {

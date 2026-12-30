@@ -2,11 +2,7 @@ import { useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
 import type { SubmissionFilters } from "@/hooks/useFrenzySubmissions";
 
-const PAGE_SIZE = 50;
-
 export interface SubmissionFilterState {
-  page: number;
-  setPage: (p: number | ((prev: number) => number)) => void;
   search: string;
   setSearch: (v: string) => void;
   playerRsn: string;
@@ -32,11 +28,9 @@ export interface SubmissionFilterState {
   params: SubmissionFilters;
   activeFilterCount: number;
   clearAllFilters: () => void;
-  resetPage: () => void;
 }
 
 export function useSubmissionFilters(): SubmissionFilterState {
-  const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [playerRsn, setPlayerRsn] = useState("");
   const [teamFilter, setTeamFilter] = useState("");
@@ -52,8 +46,6 @@ export function useSubmissionFilters(): SubmissionFilterState {
   const debouncedPlayerRsn = useDebounce(playerRsn, 300);
 
   const params: SubmissionFilters = {
-    limit: PAGE_SIZE,
-    offset: page * PAGE_SIZE,
     ...(teamFilter && { team_id: Number(teamFilter) }),
     ...(statusFilter && { status: statusFilter }),
     ...(typeFilter && { submission_type: typeFilter }),
@@ -81,10 +73,6 @@ export function useSubmissionFilters(): SubmissionFilterState {
     debouncedPlayerRsn,
   ].filter(Boolean).length;
 
-  function resetPage() {
-    setPage(0);
-  }
-
   function clearAllFilters() {
     setTeamFilter("");
     setTypeFilter("");
@@ -95,12 +83,9 @@ export function useSubmissionFilters(): SubmissionFilterState {
     setSubmittedBefore("");
     setPlayerRsn("");
     setSearch("");
-    setPage(0);
   }
 
   return {
-    page,
-    setPage,
     search,
     setSearch,
     playerRsn,
@@ -126,8 +111,5 @@ export function useSubmissionFilters(): SubmissionFilterState {
     params,
     activeFilterCount,
     clearAllFilters,
-    resetPage,
   };
 }
-
-export { PAGE_SIZE };

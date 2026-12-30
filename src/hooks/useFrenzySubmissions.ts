@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { frenzySubmissionsApi, type SubmissionFilters, type SubmissionReview } from "@/api/frenzySubmissions";
 import { queryKeys } from "@/lib/queryKeys";
 
@@ -11,11 +11,15 @@ function submissionLists(eventId: number): readonly unknown[] {
   return queryKeys.frenzy.submissions(eventId).slice(0, 3);
 }
 
-export function useSubmissions(eventId: number, params?: SubmissionFilters) {
-  const paramsKey = JSON.stringify(params ?? {});
-  return useQuery({
-    queryKey: queryKeys.frenzy.submissions(eventId, paramsKey),
-    queryFn: () => frenzySubmissionsApi.listSubmissions(eventId, params),
+const PAGE_SIZE = 50;
+
+/** The submissions of an event that match the filters, 50 at a time. */
+export function useSubmissions(eventId: number, filters: SubmissionFilters) {
+  return useInfiniteQuery({
+    queryKey: queryKeys.frenzy.submissions(eventId, JSON.stringify(filters)),
+    queryFn: ({ pageParam }) => frenzySubmissionsApi.listSubmissions(eventId, { ...filters, limit: PAGE_SIZE, offset: pageParam }),
+    initialPageParam: 0,
+    getNextPageParam: ({ offset, total }) => (offset + PAGE_SIZE < total ? offset + PAGE_SIZE : undefined),
     staleTime: STALE_5M,
     enabled: eventId > 0,
   });

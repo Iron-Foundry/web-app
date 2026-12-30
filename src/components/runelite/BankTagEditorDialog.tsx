@@ -63,7 +63,7 @@ export function BankTagEditorDialog({ open, initial, onClose, onSaved }: Props) 
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-w-2xl space-y-4">
+      <DialogContent className="rl-editor max-w-2xl space-y-4">
         <DialogHeader>
           <DialogTitle>{initial ? "Edit Bank Tag Layout" : "New Bank Tag Layout"}</DialogTitle>
         </DialogHeader>

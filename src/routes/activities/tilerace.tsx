@@ -1,10 +1,9 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, useNavigate } from "@tanstack/react-router";
 import { rootRoute } from "../__root";
 import { registerPage } from "@/lib/permissions";
 import { useAuth } from "@/context/AuthContext";
 import { usePermissions } from "@/context/PermissionsContext";
 import { useEffectiveRoles } from "@/context/ViewAsContext";
-import { useControlPanel } from "@/context/ControlPanelContext";
 import { useQuery } from "@tanstack/react-query";
 import {
   useActiveTileraceEvent,
@@ -42,7 +41,7 @@ function TileRacePage(): JSX.Element {
   const { user } = useAuth();
   const effectiveRoles = useEffectiveRoles(user?.effective_roles ?? []);
   const { hasPermission } = usePermissions();
-  const { openPanel } = useControlPanel();
+  const navigate = useNavigate();
   const { data: event, isLoading } = useActiveTileraceEvent();
   const { mutate: signUp, isPending: signingUp } = useSignUp();
   const { mutate: changeSignup, isPending: changing } = useChangeSignup();
@@ -89,7 +88,7 @@ function TileRacePage(): JSX.Element {
         rollsPaused={!!event?.rolls_paused}
         nextEvent={recap?.next_event}
         daysLeft={daysLeft}
-        onManage={canManage ? () => openPanel("tilerace") : null}
+        onManage={canManage ? () => void navigate({ to: "/control-panel/$pageId", params: { pageId: "tilerace" } }) : null}
         signup={user && event && !isOnTeam && (
           <SignupPanel
             open={event.signups_open}

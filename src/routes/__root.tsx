@@ -11,8 +11,6 @@ import { AuthProvider } from "@/context/AuthContext";
 import { PermissionsProvider } from "@/context/PermissionsContext";
 import { ThemeProvider, useTheme } from "@/context/ThemeContext";
 import { ViewAsProvider } from "@/context/ViewAsContext";
-import { ControlPanelProvider, useControlPanel } from "@/context/ControlPanelContext";
-import { ControlPanel } from "@/components/members/ControlPanel";
 import { MusicProvider, useMusic } from "@/context/MusicContext";
 import { MiniPlayer } from "@/components/music/MiniPlayer";
 import { MusicPanel } from "@/components/music/MusicPanel";
@@ -23,37 +21,14 @@ function ThemedToaster() {
   return <Toaster position="bottom-right" richColors theme={theme} />;
 }
 
-/** Supports legacy `?cp=<pageId>` deep links by opening the panel and stripping the param. */
-function ControlPanelDeepLink() {
-  const { openPanel } = useControlPanel();
-  const search = useSearch({ strict: false }) as { cp?: string };
+/** An old `?cp=<pageId>` link on any page goes to that page of the Control Panel. */
+export function ControlPanelDeepLink(): null {
+  const { cp } = useSearch({ strict: false }) as { cp?: string };
   const navigate = useNavigate();
-
   useEffect(() => {
-    if (search.cp) {
-      openPanel(search.cp);
-      navigate({
-        search: ((prev: Record<string, unknown>) => ({ ...prev, cp: undefined })) as never,
-        replace: true,
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search.cp]);
-
+    if (cp) void navigate({ to: "/control-panel/$pageId", params: { pageId: cp }, search: {}, replace: true });
+  }, [cp, navigate]);
   return null;
-}
-
-function GlobalControlPanel() {
-  const { open, pageId, closePanel } = useControlPanel();
-  return (
-    <ControlPanel
-      open={open}
-      initialPageId={pageId}
-      onOpenChange={(next) => {
-        if (!next) closePanel();
-      }}
-    />
-  );
 }
 
 function GlobalMusicPanel() {
@@ -76,23 +51,20 @@ function Root() {
         <ViewAsProvider>
           <AuthProvider>
             <PermissionsProvider>
-              <ControlPanelProvider>
-                <MusicProvider>
-                  <ThemedToaster />
-                  <LayoutProvider>
-                    <RootLayout>
-                      <Outlet />
-                    </RootLayout>
-                  </LayoutProvider>
-                  <LinkRsnModal />
-                  <ReferralModal />
-                  <ControlPanelDeepLink />
-                  <GlobalControlPanel />
-                  <GlobalMusicPanel />
-                  <MiniPlayer />
-                  <ReactQueryDevtools initialIsOpen={false} />
-                </MusicProvider>
-              </ControlPanelProvider>
+              <MusicProvider>
+                <ThemedToaster />
+                <LayoutProvider>
+                  <RootLayout>
+                    <Outlet />
+                  </RootLayout>
+                </LayoutProvider>
+                <LinkRsnModal />
+                <ReferralModal />
+                <ControlPanelDeepLink />
+                <GlobalMusicPanel />
+                <MiniPlayer />
+                <ReactQueryDevtools initialIsOpen={false} />
+              </MusicProvider>
             </PermissionsProvider>
           </AuthProvider>
         </ViewAsProvider>

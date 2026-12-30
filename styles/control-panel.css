@@ -1,0 +1,174 @@
+/* The Control Panel in the lava look: the sidebar, the skin of its pages, and the parts the pages share */
+
+/* The sidebar. A phone opens the pages in a drawer. */
+.cp-drawer, .cp-lines button, .cp-back { cursor: pointer; text-align: left; }
+.cp-rail a { padding: 0.25rem 0 0.25rem 1rem; border-left: 1px solid var(--border); font-size: 1.05rem; color: var(--muted-foreground); transition: color 0.2s ease; }
+.cp-rail a:is(:hover, [aria-current]) { color: var(--foreground); }
+.cp-rail a[aria-current] { padding-left: calc(1rem - 2px); border-left: 3px solid #ff7a1c; }
+.cp-back, .cp-drawer { display: inline-flex; gap: 0.5rem; align-items: center; }
+.cp-back svg, .cp-drawer svg { width: 1.15rem; height: 1.15rem; }
+.lava-inner.cp-shell { max-width: 92rem; padding-top: 2rem; }
+.cp-shell > .cp-rail { display: none; }
+.cp-rail section { display: grid; margin-bottom: 1.25rem; }
+.cp-rail h2 { margin-bottom: 0.25rem; font-size: 0.95rem; color: var(--muted-foreground); }
+.cp-rail > p { margin-bottom: 1rem; font-size: 1.5rem; line-height: 1.1; color: var(--foreground); }
+.cp-rail.is-drawer { padding: 1rem; overflow-y: auto; }
+.cp-drawer { width: 100%; margin-bottom: 1.5rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; color: var(--foreground); }
+
+/* The pages: one title, one text size, square flat panels */
+.cp-body { --radius: 0rem; min-width: 0; font-size: 1rem; }
+.cp-body > * { max-width: none; margin: 0; padding-block: 0; }
+.cp-body h1, .cp-body > div > div:first-child > h2 { width: fit-content; padding-bottom: 0.12em; font-family: "RuneScape Bold", serif; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 400; line-height: 1; background: var(--lava-heat); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cp-body h1 + p { margin-top: 0.4rem; font-size: 1.05rem; color: var(--muted-foreground); }
+.cp-body :is(h2.uppercase, [data-slot="card-title"]) { font-family: "RuneScape Bold", serif; font-size: 1.6rem; font-weight: 400; line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--foreground); }
+.cp-body .text-sm { font-size: 1rem; }
+.cp-body :is(.text-xs, .text-\[11px\], .text-\[10px\]) { font-size: 0.95rem; }
+.cp-body :is([data-slot="card"], .rounded-lg.border, .rounded-xl.border) { border-radius: 0; box-shadow: none; }
+.cp-body [data-slot="card"] { background: color-mix(in srgb, var(--card) 88%, transparent); }
+.cp-body .overflow-hidden:has(> table) { overflow-x: auto; }
+.cp-body thead, .cp-body thead tr { background: var(--card); }
+.cp-body thead th { font-size: 0.95rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted-foreground); }
+
+/* State words and filters are plain text. A profile badge keeps its own colours, and a switch keeps its shape. */
+.cp-body :is([data-slot="badge"], .rounded-full.text-xs):not([style], [role="switch"]) { padding: 0; border: 0; border-radius: 0; background: none; font-size: 0.95rem; font-weight: 400; color: var(--muted-foreground); }
+.cp-body [data-slot="badge"][data-variant="default"] { color: #6fce7f; }
+.light .cp-body [data-slot="badge"][data-variant="default"] { color: #1e7a34; }
+.cp-body [data-slot="badge"][data-variant="destructive"] { color: var(--destructive); }
+.cp-body button.rounded-full.text-xs:not([role="switch"]) { margin-right: 0.75rem; padding: 0.25rem 0; border-bottom: 2px solid transparent; font-size: 1rem; }
+.cp-body button.rounded-full.text-xs:is(.bg-primary, .bg-primary\/10) { border-bottom-color: var(--primary); color: var(--foreground); }
+
+/* The tabs of a page in one form */
+.cp-body :is([role="tab"], button.border-b-2, .w-fit.border > button) { margin-right: 1.75rem; padding: 0.5rem 0; border-bottom: 2px solid transparent; background: none; font-size: 1.15rem; }
+.cp-body :is([role="tab"][data-state="active"], button.border-b-2.border-primary, .w-fit.border > button.bg-muted) { border-bottom-color: var(--primary); color: var(--foreground); }
+.cp-body .w-fit.border:has(> button) { border: 0; }
+.cp-body .w-\[480px\] { width: 30rem; max-width: 100%; }
+.cp-body .flex:has(> .w-\[480px\]) { flex-wrap: wrap; }
+.cp-body code { padding: 0.1rem 0.35rem; background: var(--muted); color: var(--foreground); }
+
+/* Parts of all pages */
+.cp-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; margin-bottom: 1.75rem; }
+.cp-new h2 { font-size: 1.85rem; line-height: 1.1; color: var(--foreground); }
+.cp-new .mb-facts { margin: 0; }
+.cp-stack { display: grid; gap: 1.25rem; align-content: start; justify-items: start; min-width: 0; }
+.cp-stack > :not(button) { width: 100%; min-width: 0; }
+.cp-section { margin-bottom: 2rem; }
+.cp-section h2 { margin-bottom: 0.75rem; }
+.cp-fold { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.cp-fold summary { font-size: 1.85rem; line-height: 1.1; cursor: pointer; color: var(--foreground); }
+.cp-fold[open] summary { margin-bottom: 1rem; }
+.cp-beside { display: grid; gap: 2rem; }
+.cp-beside > * { min-width: 0; }
+.cp-all { cursor: pointer; color: var(--primary); }
+.cp-acts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cp-ask { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; color: var(--destructive); }
+.cp-words { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.cp-words button { padding: 0.3rem 0; border-bottom: 2px solid transparent; font-size: 1.05rem; cursor: pointer; color: var(--muted-foreground); }
+.cp-words button:hover, .cp-words [aria-pressed="true"] { color: var(--foreground); }
+.cp-words [aria-pressed="true"] { border-bottom-color: var(--primary); }
+.cp-part-titles { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-bottom: 1.25rem; }
+.cp-part-titles button { font-size: 1.6rem; line-height: 1.2; cursor: pointer; color: var(--muted-foreground); }
+.cp-part-titles button:hover, .cp-part-titles [aria-current] { color: var(--foreground); }
+.cp-search { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cp-search > input { flex: 1; min-width: 12rem; }
+.cp-search > .cp-words { align-items: center; }
+.cp-dialog { max-height: 90vh; overflow-y: auto; border-radius: 0; }
+.cp-dialog > h2 { font-size: 1.85rem; line-height: 1.1; color: var(--foreground); }
+.cp-dialog > *, .rl-editor > * { min-width: 0; }
+
+/* The save bar, and the words for a good and a bad result */
+.cp-savebar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: flex-end; margin-top: 2rem; padding: 0.9rem 0; border-top: 1px solid var(--border); background: var(--background); }
+.cp-savebar span { margin-right: auto; color: var(--destructive); }
+.cp-savebar [data-plain] { color: var(--muted-foreground); }
+.cp-save { display: flex; gap: 1rem; align-items: center; color: var(--destructive); }
+:is(.cp-save, .cp-savebar) [data-ok] { color: #6fce7f; }
+.light :is(.cp-save, .cp-savebar) [data-ok] { color: #1e7a34; }
+
+/* The fields */
+.cp-body .cp-num { width: 100%; height: 2.1rem; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.cp-body .is-short { width: 7rem; }
+.cp-remove { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; cursor: pointer; color: var(--muted-foreground); }
+.cp-remove:hover { color: var(--destructive); }
+.cp-remove:disabled { opacity: 0.3; pointer-events: none; }
+.cp-remove svg { width: 1.1rem; height: 1.1rem; }
+.cp-setting { display: grid; gap: 0.4rem 1.5rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--border); }
+.cp-setting > * { min-width: 0; }
+.cp-setting b { display: block; font-weight: 600; color: var(--foreground); }
+.cp-setting > div:first-child > span { font-size: 0.95rem; color: var(--muted-foreground); }
+.cp-setting .flex:has(> button + button) { flex-wrap: wrap; }
+.cp-feature { display: flex; gap: 0.75rem; align-items: start; max-width: 52rem; cursor: pointer; }
+.cp-feature > button { margin-top: 0.25rem; }
+.cp-feature b { display: block; font-weight: 600; color: var(--foreground); }
+.cp-welcome { display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; margin-bottom: 0.5rem; }
+.cp-welcome > span { font-size: 1.5rem; line-height: 1.1; color: var(--foreground); }
+.cp-welcome > .cp-save { font-size: 1rem; }
+.cp-grant { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--border); cursor: pointer; color: var(--muted-foreground); transition: border-color 0.2s ease; }
+.cp-grant:hover { border-color: var(--primary); }
+.cp-grant[aria-pressed="true"] { border-color: color-mix(in srgb, var(--primary) 40%, transparent); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+.cp-grant svg { width: 1.1rem; height: 1.1rem; }
+.cp-kinds { display: grid; width: 100%; }
+.cp-kinds button { display: block; width: 100%; padding: 0.55rem 0.5rem; border-top: 1px solid var(--border); text-align: left; cursor: pointer; }
+.cp-kinds button:disabled { opacity: 0.5; pointer-events: none; }
+.cp-kinds b { display: block; font-weight: 600; color: var(--foreground); }
+.cp-kinds button:hover b { color: var(--primary); }
+.cp-kinds span { font-size: 0.95rem; color: var(--muted-foreground); }
+
+/* The tables */
+.cp-table { overflow-x: auto; }
+.cp-table table { width: 100%; }
+.cp-table :is(th, td) { padding: 0.35rem 0.5rem 0.35rem 0; text-align: left; }
+.cp-table tbody tr { border-top: 1px solid var(--border); }
+.cp-table tbody th { font-weight: 400; }
+.cp-table td:has(> .cp-num) { width: 7rem; min-width: 5.5rem; }
+.cp-table .is-head th { padding-top: 1.25rem; font-size: 1.05rem; color: var(--foreground); }
+.cp-table .is-head td { padding-top: 1.25rem; }
+.cp-metric { display: inline-flex; gap: 0.6rem; align-items: center; color: var(--foreground); }
+.cp-metric img { flex: none; width: 1.6rem; height: 1.6rem; object-fit: contain; }
+
+/* A list beside the open entry. A narrow screen shows one of the two. */
+.cp-lines button { display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; width: 100%; padding: 0.7rem 0.75rem; border-top: 1px solid var(--border); }
+.cp-lines li:first-child button { border-top: 0; }
+.cp-lines b { font-size: 1.1rem; font-weight: 600; color: var(--foreground); }
+.cp-lines span { font-size: 0.95rem; color: var(--muted-foreground); }
+.cp-lines button:hover b { color: var(--primary); }
+.cp-lines img { flex: none; align-self: center; width: 1.5rem; height: 1.5rem; object-fit: contain; }
+.cp-lines .cp-all { padding: 0.7rem 0.75rem; }
+.cp-back.is-shown { margin-bottom: 1.25rem; color: var(--muted-foreground); }
+:is(.cp-reader, .cp-roles) > section { min-width: 0; }
+
+/* Long lists scroll in a box that ends at the fold */
+.cp-body .vl-box:not([data-above], [data-below]) { padding-right: 0; }
+:is(.cp-reader, .cp-roles) > section .vl-head { background: color-mix(in srgb, var(--card) 88%, var(--background)); }
+.cp-line-head { display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; padding: 1rem 0 0.4rem; }
+.cp-body .cp-line-head h2 { font-size: 1.4rem; line-height: 1.1; color: var(--foreground); }
+.cp-body li:first-child > .cp-line-head { padding-top: 0.25rem; }
+.cp-card-row { display: grid; gap: 1.25rem; padding-bottom: 1.5rem; }
+.cp-card-row > div { min-width: 0; }
+
+@media (max-width: 47.99rem) {
+  .cp-body :is(.justify-between, .gap-6) { flex-wrap: wrap; }
+}
+@media (max-width: 63.99rem) {
+  :is(.cp-reader, .cp-roles):not([data-detail]) > section, :is(.cp-reader, .cp-roles)[data-detail] > .cp-lines { display: none; }
+  :is(.cp-reader, .cp-roles) .cp-back { margin-bottom: 1rem; color: var(--muted-foreground); }
+}
+@media (min-width: 48rem) {
+  .cp-shell { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+  /* The rail is about 48rem tall. In a lower window it sticks by its foot. */
+  .cp-shell > .cp-rail { position: sticky; top: min(1.5rem, calc(100vh - 54rem)); display: block; }
+  .cp-drawer { display: none; }
+  .cp-setting { grid-template-columns: minmax(0, 15rem) minmax(0, 26rem); }
+}
+.cp-dialog .cp-setting { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) {
+  :is(.cp-reader, .cp-roles) { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  :is(.cp-reader, .cp-roles) .cp-back { display: none; }
+  :is(.cp-reader, .cp-roles) > section { padding: 1.25rem 1.5rem; border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 88%, transparent); }
+  .cp-lines [aria-current] { background: color-mix(in srgb, var(--card) 88%, transparent); }
+}
+@media (min-width: 80rem) {
+  .cp-beside { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .cp-dialog.is-large { max-width: 60rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-rail a, .cp-grant { transition: none; }
+}

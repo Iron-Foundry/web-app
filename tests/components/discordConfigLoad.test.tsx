@@ -1,6 +1,6 @@
 import { afterEach, expect, spyOn, test } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
-import { DiscordConfigPage } from "@/routes/members/config/discord-config";
+import { DiscordConfigPage } from "@/components/control-panel/discord/DiscordConfigPage";
 
 afterEach(cleanup);
 

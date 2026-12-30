@@ -3,7 +3,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AuthProvider } from "@/context/AuthContext";
 import { PermissionsProvider } from "@/context/PermissionsContext";
-import { ServicesPage } from "@/routes/members/config/services";
+import { ServicesPage } from "@/components/control-panel/services/ServicesPage";
+import { giveBoxesHeight } from "../boxHeight";
 
 const SERVICE = { service_name: "discord-utils", is_healthy: true, last_seen: new Date().toISOString(), version: null, uptime_seconds: 60, summary_metrics: {} };
 const BODIES: [string, unknown][] = [
@@ -13,7 +14,8 @@ const BODIES: [string, unknown][] = [
   ["/metrics/history", { records: [], modules: ["music"] }],
 ];
 const calls = spyOn(globalThis, "fetch");
-afterEach(() => { cleanup(); calls.mockRestore(); });
+const removeHeight = giveBoxesHeight(600);
+afterEach(() => { cleanup(); calls.mockRestore(); removeHeight(); });
 
 test("a service opens on its own module", async () => {
   calls.mockImplementation((async (input: RequestInfo | URL) => Response.json(BODIES.find(([path]) => String(input).includes(path))?.[1] ?? {})) as typeof fetch);

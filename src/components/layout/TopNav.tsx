@@ -9,12 +9,11 @@ import {
 } from "@/components/ui/navigation-menu";
 import { MobileNav } from "./MobileNav";
 import { ProfileMenu } from "./ProfileMenu";
-import { hasControlPanelAccess } from "@/components/members/controlPanelPages";
+import { hasControlPanelAccess } from "@/components/control-panel/pages";
 import { NAV_SECTIONS, STAFF_SECTION, getSectionForPath } from "@/lib/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { usePermissions } from "@/context/PermissionsContext";
 import { useEffectiveRoles } from "@/context/ViewAsContext";
-import { useControlPanel } from "@/context/ControlPanelContext";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/LogoTSPSmall-320x320.png";
 
@@ -34,7 +33,6 @@ export function TopNav() {
   const { user, logout } = useAuth();
   const { hasPermission } = usePermissions();
   const effectiveRoles = useEffectiveRoles(user?.effective_roles ?? []);
-  const { openPanel } = useControlPanel();
   const { pathname } = useLocation();
   const activeTab = getSectionForPath(pathname);
   const navigate = useNavigate();
@@ -101,13 +99,7 @@ export function TopNav() {
           )}
         </div>
 
-        <MobileNav
-          user={user}
-          logout={logout}
-          hasStaffAccess={hasStaffAccess}
-          showControlPanel={showControlPanel}
-          openPanel={() => openPanel()}
-        />
+        <MobileNav user={user} logout={logout} hasStaffAccess={hasStaffAccess} showControlPanel={showControlPanel} />
       </div>
     </header>
   );

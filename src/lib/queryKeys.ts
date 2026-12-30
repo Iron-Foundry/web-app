@@ -71,6 +71,7 @@ export const queryKeys = {
   },
   ranking: {
     status: () => ["ranking", "status"] as const,
+    resultsAll: () => ["ranking", "results"] as const,
     results: (params: string) => ["ranking", "results", params] as const,
     stats: () => ["ranking", "stats"] as const,
     breakdown: (rsn: string) => ["ranking", "breakdown", rsn] as const,

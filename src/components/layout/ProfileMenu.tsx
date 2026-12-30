@@ -8,12 +8,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { hasControlPanelAccess } from "@/components/members/controlPanelPages";
+import { hasControlPanelAccess } from "@/components/control-panel/pages";
 import { ViewAsMenuItem } from "@/components/members/ViewAsControls";
 import { ViewAsUserDialog } from "@/components/members/ViewAsUserDialog";
 import { API_URL, getAuthToken, useAuth, type AuthUser } from "@/context/AuthContext";
 import { usePermissions } from "@/context/PermissionsContext";
-import { useControlPanel } from "@/context/ControlPanelContext";
 import { useMusic } from "@/context/MusicContext";
 import { useEffectiveRoles } from "@/context/ViewAsContext";
 import { highestRoleDisplay, ROLE_BADGE_CLASS } from "@/lib/ranks";
@@ -32,7 +31,6 @@ export function ProfileMenu({ user, logout }: { user: AuthUser; logout: () => vo
   const { realRoles } = useAuth();
   const effectiveRoles = useEffectiveRoles(user.effective_roles);
   const [fetchedAvatarUrl, setFetchedAvatarUrl] = useState<string | null>(null);
-  const { openPanel } = useControlPanel();
   const { openPanel: openMusic } = useMusic();
   const [viewAsUserOpen, setViewAsUserOpen] = useState(false);
 
@@ -75,9 +73,11 @@ export function ProfileMenu({ user, logout }: { user: AuthUser; logout: () => vo
             </Link>
           </DropdownMenuItem>
           {showControlPanel && (
-            <DropdownMenuItem onSelect={() => openPanel()}>
-              <SlidersHorizontal className="h-4 w-4" />
-              Control Panel
+            <DropdownMenuItem asChild>
+              <Link to="/control-panel">
+                <SlidersHorizontal className="h-4 w-4" />
+                Control Panel
+              </Link>
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={() => openMusic()}>

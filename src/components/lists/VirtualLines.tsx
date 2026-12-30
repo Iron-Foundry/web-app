@@ -16,16 +16,25 @@ interface Props<T> {
   head?: ReactNode;
   /** The line to keep in view. */
   openKey?: string | null;
+  /** A change of it starts the list at its top. Without it, another set or order of lines does. */
+  listKey?: string;
+  /** Asks for the lines after the last one, when the last one is drawn. */
+  fetchMore?: () => void;
 }
 
 /** A long list in its own scroll box, with only the lines in view drawn. The box ends at the fold, or fills its place beside a panel (`.vl-fill`). */
-export function VirtualLines<T>({ items, keyOf, size, children, head, openKey }: Props<T>): React.ReactElement {
+export function VirtualLines<T>({ items, keyOf, size, children, head, openKey, listKey, fetchMore }: Props<T>): React.ReactElement {
   const box = useRef<HTMLDivElement>(null);
   const fold = useFold(box, LEAST);
   const lines = useVirtualizer({ count: items.length, estimateSize: () => size, getScrollElement: () => box.current, getItemKey: (i) => keyOf(items[i]!), overscan: 3 });
   /* Another set or order of lines starts at its top. The same lines in a new array keep their place. */
-  const order = items.map(keyOf).join("\n");
+  const order = listKey ?? items.map(keyOf).join("\n");
   useEffect(() => { if (box.current) box.current.scrollTop = 0; }, [order]);
+  const isAtEnd = lines.getVirtualItems().at(-1)?.index === items.length - 1;
+  useEffect(() => {
+    if (isAtEnd) fetchMore?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAtEnd, items.length]);
   /* The box can change its height with the open line, and that line stays in view. */
   const shownHeight = lines.scrollRect?.height;
   useEffect(() => {

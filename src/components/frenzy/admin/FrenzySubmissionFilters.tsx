@@ -38,28 +38,27 @@ function Chip({ label, onRemove }: { label: string; onRemove: () => void }): Rea
 
 /** The Filters panel of the staff submission table. */
 export function FrenzySubmissionFilterPanel({ f, teams }: Props): React.ReactElement {
-  const set = (fn: (v: string) => void) => (v: string) => { fn(v); f.resetPage(); };
   return (
     <div className="rounded-lg border bg-muted/20 p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
       <div className="flex flex-col gap-1">
         <label className="text-xs font-medium text-muted-foreground">Player RSN</label>
-        <Input className="h-8 text-sm" placeholder="e.g. Zezima" value={f.playerRsn} onChange={(e) => set(f.setPlayerRsn)(e.target.value)} />
+        <Input className="h-8 text-sm" placeholder="e.g. Zezima" value={f.playerRsn} onChange={(e) => f.setPlayerRsn(e.target.value)} />
       </div>
-      <FilterSelect label="Team" value={f.teamFilter} onChange={set(f.setTeamFilter)} options={teams.map((t) => ({ value: String(t.id), label: t.name }))} />
-      <FilterSelect label="Type" value={f.typeFilter} onChange={set(f.setTypeFilter)}
+      <FilterSelect label="Team" value={f.teamFilter} onChange={f.setTeamFilter} options={teams.map((t) => ({ value: String(t.id), label: t.name }))} />
+      <FilterSelect label="Type" value={f.typeFilter} onChange={f.setTypeFilter}
         options={[{ value: "item", label: "Item" }, { value: "activity", label: "Activity" }, { value: "milestone", label: "Milestone" }]} />
-      <FilterSelect label="Source" value={f.sourceFilter} onChange={set(f.setSourceFilter)} options={SOURCE_OPTIONS} />
-      <FilterSelect label="Auto-approved" value={f.autoApprovedFilter} onChange={set(f.setAutoApprovedFilter)}
+      <FilterSelect label="Source" value={f.sourceFilter} onChange={f.setSourceFilter} options={SOURCE_OPTIONS} />
+      <FilterSelect label="Auto-approved" value={f.autoApprovedFilter} onChange={f.setAutoApprovedFilter}
         options={[{ value: "true", label: "Yes" }, { value: "false", label: "No" }]} />
-      <FilterSelect label="Likely duplicates" value={f.likelyDuplicateFilter} onChange={set(f.setLikelyDuplicateFilter)}
+      <FilterSelect label="Likely duplicates" value={f.likelyDuplicateFilter} onChange={f.setLikelyDuplicateFilter}
         options={[{ value: "true", label: "Only" }]} />
       <div className="flex flex-col gap-1">
         <label className="text-xs font-medium text-muted-foreground">Submitted after</label>
-        <input type="date" className="text-sm border rounded px-2 py-1.5 bg-background h-8" value={f.submittedAfter} onChange={(e) => set(f.setSubmittedAfter)(e.target.value)} />
+        <input type="date" className="text-sm border rounded px-2 py-1.5 bg-background h-8" value={f.submittedAfter} onChange={(e) => f.setSubmittedAfter(e.target.value)} />
       </div>
       <div className="flex flex-col gap-1">
         <label className="text-xs font-medium text-muted-foreground">Submitted before</label>
-        <input type="date" className="text-sm border rounded px-2 py-1.5 bg-background h-8" value={f.submittedBefore} onChange={(e) => set(f.setSubmittedBefore)(e.target.value)} />
+        <input type="date" className="text-sm border rounded px-2 py-1.5 bg-background h-8" value={f.submittedBefore} onChange={(e) => f.setSubmittedBefore(e.target.value)} />
       </div>
     </div>
   );
@@ -69,7 +68,7 @@ export function FrenzySubmissionFilterPanel({ f, teams }: Props): React.ReactEle
 export function FrenzySubmissionFilterChips({ f, teams }: Props): React.ReactElement | null {
   if (f.activeFilterCount === 0) return null;
   const teamName = teams.find((t) => String(t.id) === f.teamFilter)?.name ?? f.teamFilter;
-  const clear = (fn: (v: string) => void) => () => { fn(""); f.resetPage(); };
+  const clear = (fn: (v: string) => void) => () => fn("");
   return (
     <div className="flex flex-wrap gap-1.5">
       {f.teamFilter && <Chip label={`Team: ${teamName}`} onRemove={clear(f.setTeamFilter)} />}

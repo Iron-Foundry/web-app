@@ -20,11 +20,10 @@ interface Props {
   logout: () => void;
   hasStaffAccess: boolean;
   showControlPanel: boolean;
-  openPanel: () => void;
 }
 
 /** The menu sheet that carries all sections and account links under md. */
-export function MobileNav({ user, logout, hasStaffAccess, showControlPanel, openPanel }: Props): React.ReactElement {
+export function MobileNav({ user, logout, hasStaffAccess, showControlPanel }: Props): React.ReactElement {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const close = (): void => setOpen(false);
@@ -50,11 +49,7 @@ export function MobileNav({ user, logout, hasStaffAccess, showControlPanel, open
               <div>
                 <p className={KICKER}>Account</p>
                 <Link to={MEMBERS_TAB.to} onClick={close} className={ACCOUNT_LINK}>{MEMBERS_TAB.label}</Link>
-                {showControlPanel && (
-                  <button type="button" onClick={() => { close(); openPanel(); }} className={cn(ACCOUNT_LINK, "text-left")}>
-                    Control Panel
-                  </button>
-                )}
+                {showControlPanel && <Link to="/control-panel" onClick={close} className={ACCOUNT_LINK}>Control Panel</Link>}
                 <Link to="/members/settings" onClick={close} className={ACCOUNT_LINK}>Settings</Link>
               </div>
             )}

@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useAuth } from "@/context/AuthContext";
-import { useControlPanel } from "@/context/ControlPanelContext";
 import { usePermissions } from "@/context/PermissionsContext";
 import { useEffectiveRoles } from "@/context/ViewAsContext";
 import { useActiveEvent } from "@/hooks/useFrenzy";
@@ -45,7 +44,6 @@ export function FrenzyFrame({ isEvent = false, children }: { isEvent?: boolean; 
   const { user } = useAuth();
   const roles = useEffectiveRoles(user?.effective_roles ?? []);
   const canManage = usePermissions().hasPermission("frenzy.admin", "edit", roles);
-  const { openPanel } = useControlPanel();
   const { data: event, isLoading } = useActiveEvent();
   const { data: draft } = useFrenzyDraft(event?.id);
   const isPlaying = event ? hasTeamsPlaying(event.signups_open, draft) : false;
@@ -61,7 +59,7 @@ export function FrenzyFrame({ isEvent = false, children }: { isEvent?: boolean; 
             </div>
             <div className="fz-acts">
               {user && event && <FrenzySignup event={event} draft={draft} />}
-              {canManage && <button type="button" className="text-primary hover:underline" onClick={() => openPanel("frenzy")}>Manage</button>}
+              {canManage && <Link to="/control-panel/$pageId" params={{ pageId: "frenzy" }} className="text-primary hover:underline">Manage</Link>}
             </div>
             <Pages isPlaying={isPlaying} hasDraft={Boolean(draft)} />
           </header>

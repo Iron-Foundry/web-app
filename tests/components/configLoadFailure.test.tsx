@@ -1,8 +1,8 @@
 import { afterEach, expect, spyOn, test } from "bun:test";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, render, screen } from "@testing-library/react";
-import { PermissionsPage } from "@/routes/members/config/permissions";
-import { RankMappingsPage } from "@/routes/members/config/rank-mappings";
+import { PermissionsPage } from "@/components/control-panel/permissions/PermissionsPage";
+import { RankMappingsPage } from "@/components/control-panel/ranks/RankMappingsPage";
 
 afterEach(cleanup);
 

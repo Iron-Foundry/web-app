@@ -49,6 +49,7 @@ component. Entries land under Unreleased until then.
 
 ### Changed
 
+- The Control Panel is a page at `/control-panel` in the lava look, with all its pages in a sidebar and an address for each page. An old `?cp=` link opens the same page. Its pages have new layouts, and one save bar with Undo covers all changes of a page. On Permissions, one save covers the page rights and the admin bypass of a role. Long lists scroll in a box that ends at the fold, and the staff frenzy submissions load more as you scroll. Info Panel shows its message as Discord posts it. Tile Race and Tile Repository keep their layout.
 - The Staff page has a Tickets & Support team with SplinterTwin, Akili and Dawnblush, and lists LD Blowie under Senior Moderators.
 - The staff portal, Staff, About, Clan Rules, Login, the Feedback Board, the members area, Resources & Guides, Plugins, Staff Resources, the competitions and PVM Frenzy have the lava look of Home.
 - The PVM Frenzy board is one table with a row for each boss. All items show with their image and their own value, and an item that the team does not hold is grey. The event page compares the teams in it. The milestones and the multipliers stand in two lists under it, and a milestone opens its tiers in a dialog.

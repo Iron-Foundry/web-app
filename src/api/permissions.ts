@@ -13,7 +13,7 @@ interface AdminBypassResponse {
 export const permissionsApi = {
   getPagePermissions: () => apiFetch<PagePermissionsResponse>("/config/page-permissions"),
 
-  updatePagePermissions: (data: PagePermissionsResponse) =>
+  updatePagePermissions: (data: Pick<PagePermissionsResponse, "pages">) =>
     apiFetch<void>("/config/page-permissions", {
       method: "PUT",
       body: JSON.stringify(data),

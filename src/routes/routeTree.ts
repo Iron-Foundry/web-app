@@ -40,6 +40,7 @@ import { membersBugsRoute } from "./members/bugs";
 import { feedbackRoute } from "./feedback";
 import { surveyDetailRoute } from "./members/surveys.$templateId";
 import { applicationDetailRoute } from "./members/applications.$templateId";
+import { controlPanelPageRoute, controlPanelRoute } from "./control-panel";
 import { staffPortalLayoutRoute } from "./staff-portal/_layout";
 import { staffPortalIndexRoute } from "./staff-portal/index";
 import { staffPortalMembersRoute } from "./staff-portal/members";
@@ -110,4 +111,6 @@ export const routeTree = rootRoute.addChildren([
   resourcesTree,
   membersTree,
   staffPortalTree,
+  controlPanelRoute,
+  controlPanelPageRoute,
 ]);
